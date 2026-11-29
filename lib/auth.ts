@@ -44,6 +44,20 @@ export function useCurrentCustomer() {
         }
         return;
       }
+      // تحقق من الجلسة لدى الخادم: جلسة محلية لحساب محذوف (أو رمز
+      // منتهٍ غير قابل للتجديد) تبدو مسجّلة محلياً لكن getUser يرفضها.
+      // بدون هذا التحقق يبقى المستخدم عالقاً: صفحتا الدخول والتسجيل
+      // تحوّلانه للرئيسية بينما الهيدر يراه ضيفاً ولا زر خروج يظهر.
+      const { data: checked } = await supabase.auth.getUser();
+      if (!checked.user || checked.user.id !== u.id) {
+        await supabase.auth.signOut();
+        if (alive) {
+          setUser(null);
+          setCustomer(null);
+          setLoading(false);
+        }
+        return;
+      }
       const c = await fetchCustomerByAuthId(u.id);
       if (!alive) return;
       setUser(u);

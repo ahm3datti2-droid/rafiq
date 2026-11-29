@@ -5,14 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import CustomerFields, { emptyCustomer, type CustomerFormState } from "@/components/CustomerFields";
 import { signUpWithAccount, useCurrentCustomer } from "@/lib/auth";
-import { isSupabaseConfigured } from "@/lib/supabase";
+import { insertCustomerToSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { PHOTOS } from "@/lib/photos";
 
 const inputCls = "mt-1 w-full rounded-xl border border-ice-200 bg-white px-3 py-2.5 text-base text-ink";
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { user, loading } = useCurrentCustomer();
+  const { user, customer, loading } = useCurrentCustomer();
   const [form, setForm] = useState<CustomerFormState>(emptyCustomer);
   const [password, setPassword] = useState("");
   const [password2, setPassword2] = useState("");
@@ -24,11 +24,13 @@ export default function RegisterPage() {
   // قبل انتهاء الإدخال فيفشل حفظ البيانات بصمت.
   const [submitted, setSubmitted] = useState(false);
 
-  // من سجّل دخوله أصلاً لا يحتاج التسجيل من جديد — ما لم يكن هو من
-  // أرسل النموذج للتو (عندها يبقى ليرى شاشة النجاح).
+  // من سجّل دخوله أصلاً وعنده صف عميل لا يحتاج التسجيل من جديد —
+  // ما لم يكن هو من أرسل النموذج للتو (عندها يبقى ليرى شاشة النجاح).
+  // مسجّل دخول بلا صف عميل (مثلاً فشل حفظ سابق) يبقى في النموذج
+  // ليكمل بياناته بدل أن يُحوَّل للرئيسية ويعلق بلا زر خروج.
   useEffect(() => {
-    if (!loading && user && !submitted) router.replace("/");
-  }, [loading, user, submitted, router]);
+    if (!loading && user && customer && !submitted) router.replace("/");
+  }, [loading, user, customer, submitted, router]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -47,6 +49,18 @@ export default function RegisterPage() {
     }
     setBusy(true);
     setSubmitted(true);
+    // مسجّل دخول أصلاً بلا صف عميل: لا ننشئ حساباً جديداً (البريد
+    // مسجل) بل نحفظ بيانات العميل على الحساب الحالي مباشرة.
+    if (user) {
+      const c = await insertCustomerToSupabase({ ...form }, user.id);
+      setBusy(false);
+      if (!c) {
+        setError("تعذّر حفظ بيانات العميل — حاول تاني.");
+        return;
+      }
+      setDone(true);
+      return;
+    }
     const res = await signUpWithAccount({ ...form, password });
     setBusy(false);
     if ("error" in res) {
