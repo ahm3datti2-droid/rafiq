@@ -13,7 +13,7 @@ export const PHOTOS = {
   dogPug: U("1517849845537-4d257902454a", 1200),
   dogPortrait: U("1537151625747-768eb6cf92b2", 1200),
   dogCatTogether: U("1601758228041-f3b2795255f1", 1200),
-  catSofa: U("1533738363-b7f9aef128ce", 1200),
+  catSunglasses: U("1533738363-b7f9aef128ce", 1200),
   catWindow: U("1592194996308-7b43878e84a6", 1200),
   catPortrait: U("1573865526739-10659fec78a5", 1200),
   catKitten: U("1518791841217-8f162f1e1131", 1200),
@@ -27,7 +27,7 @@ export const PHOTOS = {
 
 const CAT_PHOTOS = [
   PHOTOS.heroCat,
-  PHOTOS.catSofa,
+  PHOTOS.catSunglasses,
   PHOTOS.catWindow,
   PHOTOS.catPortrait,
   PHOTOS.catKitten,

@@ -49,7 +49,7 @@ export default function HostsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold text-ink">المضيفون الموثّقون</h1>
+      <h1 className="font-display text-3xl font-bold text-ink">{todayOnly ? "مضيفون متاحون اليوم" : "المضيفون الموثّقون"}</h1>
       <p className="mt-1 text-base text-muted">
         مضيفون في كل محافظات مصر، موثّقين بالبطاقة والعنوان. اختار الأقرب ليك والأنسب لحيوانك.
       </p>
@@ -94,7 +94,7 @@ export default function HostsPage() {
             ctaLabel="ابقى أول مضيف"
             ctaHref="/become-host"
             image={PHOTOS.dogHome}
-            imagePosition="object-[50%_18%]"
+            imagePosition="object-[50%_35%]"
           />
         </div>
       )}

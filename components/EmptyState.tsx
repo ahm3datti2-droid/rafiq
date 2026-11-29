@@ -19,8 +19,10 @@ export default function EmptyState({
   return (
     <div className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-ice-200">
       {image && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt="" className={`h-60 w-full object-cover ${imagePosition}`} />
+        <div className="px-6 pt-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image} alt="" className={`mx-auto h-60 w-full max-w-lg rounded-3xl object-cover ${imagePosition}`} />
+        </div>
       )}
       <div className="px-6 py-10 text-center">
         <p className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-2xl text-blue-600">

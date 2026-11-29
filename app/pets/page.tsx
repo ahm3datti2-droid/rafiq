@@ -77,7 +77,7 @@ export default function PetsPage() {
             ctaLabel="اعرض حيوانك"
             ctaHref="/new-pet"
             image={PHOTOS.heroCat}
-            imagePosition="object-[50%_22%]"
+            imagePosition="object-[50%_25%]"
           />
         </div>
       )}
