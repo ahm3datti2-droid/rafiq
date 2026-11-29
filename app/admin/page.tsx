@@ -18,6 +18,14 @@ const ADMIN_EMAIL = "ahm3datti2@gmail.com";
 const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "";
 const ADMIN_SESSION_KEY = "rafiq-admin-authed";
 
+// جوجل بيتجاهل النقط في بريد جيميل (ahm3d.atti2 هو نفسه ahm3datti2) —
+// فنشيل النقط من الجزء قبل @ عند المقارنة عشان الدخول يشتغل بالصيغتين.
+function normaliseEmail(v: string) {
+  const [local, domain] = v.trim().toLowerCase().split("@");
+  if (!domain) return v.trim().toLowerCase();
+  return (domain === "gmail.com" ? local.replace(/\./g, "") : local) + "@" + domain;
+}
+
 type Tab = "overview" | "customers" | "hosts" | "pets" | "bookings" | "reviews";
 
 const TABS: { id: Tab; label: string }[] = [
@@ -102,7 +110,7 @@ export default function AdminPage() {
       setLoginError("لم يتم ضبط كلمة سر الأدمن بعد — ضع NEXT_PUBLIC_ADMIN_PASSWORD في متغيرات بيئة Vercel.");
       return;
     }
-    if (email.trim().toLowerCase() === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+    if (normaliseEmail(email) === normaliseEmail(ADMIN_EMAIL) && password === ADMIN_PASSWORD) {
       try {
         localStorage.setItem(ADMIN_SESSION_KEY, "1");
       } catch {
