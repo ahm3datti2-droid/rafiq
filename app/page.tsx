@@ -29,8 +29,8 @@ const GUARANTEES = [
 const CHIPS = [
   { label: "قطط", href: "/pets?type=cat" },
   { label: "كلاب", href: "/pets?type=dog" },
-  { label: "مضيف موثّق", href: "/hosts" },
-  { label: "استضافة اليوم", href: "/hosts" },
+  { label: "مضيف موثّق", href: "/hosts?verified=1" },
+  { label: "استضافة اليوم", href: "/hosts?today=1" },
 ];
 
 export default function HomePage() {

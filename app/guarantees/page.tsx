@@ -16,7 +16,7 @@ export default function GuaranteesPage() {
   return (
     <div className="mx-auto max-w-3xl">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={PHOTOS.dogCatTogether} alt="كلب وقطة معاً في بيت آمن" className="h-64 w-full rounded-3xl object-cover shadow" />
+      <img src={PHOTOS.catSofa} alt="قطة مستريحة على كنبة في بيت آمن" className="h-64 w-full rounded-3xl object-cover shadow" />
       <h1 className="font-display text-3xl font-bold text-ink">الضمانات والأمان</h1>
       <p className="mt-1 text-base leading-relaxed text-muted">
         الضمانات مش ميزة إضافية في رفيق — هي أساس الفكرة. صاحب الحيوان بيسيب أليفه عند حد غريب،

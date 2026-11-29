@@ -6,18 +6,21 @@ export default function EmptyState({
   ctaLabel,
   ctaHref,
   image,
+  imagePosition = "object-center",
 }: {
   title: string;
   text: string;
   ctaLabel?: string;
   ctaHref?: string;
   image?: string;
+  // موضع الصورة داخل البانر — مهم عشان راس الحيوان متتقصّش في العرض العريض
+  imagePosition?: string;
 }) {
   return (
     <div className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-ice-200">
       {image && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt="" className="h-52 w-full object-cover" />
+        <img src={image} alt="" className={`h-60 w-full object-cover ${imagePosition}`} />
       )}
       <div className="px-6 py-10 text-center">
         <p className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-2xl text-blue-600">

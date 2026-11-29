@@ -65,6 +65,7 @@ export default function BookingsPage() {
             ctaLabel="تصفّح المضيفين"
             ctaHref="/hosts"
             image={PHOTOS.dogPark}
+            imagePosition="object-[50%_35%]"
           />
         </div>
       ) : (

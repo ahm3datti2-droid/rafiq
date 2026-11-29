@@ -17,6 +17,7 @@ export default function HostsPage() {
   const [type, setType] = useState<"" | PetType>("");
   const [maxPrice, setMaxPrice] = useState("");
   const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [todayOnly, setTodayOnly] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -29,17 +30,22 @@ export default function HostsPage() {
     const q = new URLSearchParams(window.location.search);
     if (q.get("gov")) setGov(q.get("gov") || "");
     if (q.get("type") === "cat" || q.get("type") === "dog") setType(q.get("type") as PetType);
+    if (q.get("verified") === "1") setVerifiedOnly(true);
+    if (q.get("today") === "1") setTodayOnly(true);
   }, []);
 
   const filtered = useMemo(() => {
+    // تاريخ اليوم بصيغة YYYY-MM-DD حسب توقيت جهاز المستخدم
+    const today = new Date().toLocaleDateString("en-CA");
     return hosts.filter((h) => {
       if (gov && h.governorate !== gov) return false;
       if (type && !h.accepts.includes(type)) return false;
       if (maxPrice && h.pricePerDay > Number(maxPrice)) return false;
       if (verifiedOnly && !(h.idVerified && h.addressVerified)) return false;
+      if (todayOnly && !(h.availableFrom <= today && today <= h.availableTo)) return false;
       return true;
     });
-  }, [hosts, gov, type, maxPrice, verifiedOnly]);
+  }, [hosts, gov, type, maxPrice, verifiedOnly, todayOnly]);
 
   return (
     <div>
@@ -75,6 +81,11 @@ export default function HostsPage() {
       </div>
 
       <p className="mt-4 text-base font-bold text-muted">{loaded ? `${filtered.length} مضيف متاح` : "جارٍ التحميل..."}</p>
+      {todayOnly && (
+        <p className="mt-2 inline-block rounded-full bg-blue-50 px-4 py-1.5 text-sm font-bold text-blue-700 ring-1 ring-blue-100">
+          يعرض المضيفين المتاحين اليوم فقط — <button type="button" onClick={() => setTodayOnly(false)} className="underline">عرض الكل</button>
+        </p>
+      )}
       {loaded && filtered.length === 0 && (
         <div className="mt-4">
           <EmptyState
@@ -83,6 +94,7 @@ export default function HostsPage() {
             ctaLabel="ابقى أول مضيف"
             ctaHref="/become-host"
             image={PHOTOS.dogHome}
+            imagePosition="object-[50%_18%]"
           />
         </div>
       )}
