@@ -81,6 +81,7 @@ export function useRequireLogin(next: string) {
 function friendlyAuthError(message: string): string {
   const m = message.toLowerCase();
   if (m.includes("already registered") || m.includes("already exists")) return "البريد الإلكتروني ده مسجل قبل كده — سجّل دخولك بدل التسجيل.";
+  if (m.includes("email not confirmed")) return "الحساب ده لسه ما اتأكدش — افتح بريدك واضغط رابط التأكيد.";
   if (m.includes("invalid login credentials")) return "البريد أو كلمة السر غير صحيحة.";
   if (m.includes("password") && m.includes("6")) return "كلمة السر لازم تكون 6 حروف أو أكثر.";
   if (m.includes("invalid email")) return "صيغة البريد الإلكتروني غير صحيحة.";
@@ -96,6 +97,11 @@ export async function signUpWithAccount(data: SignUpData): Promise<{ customer: C
   const { data: auth, error } = await supabase.auth.signUp({ email: data.email.trim(), password: data.password });
   if (error || !auth.user) {
     return { error: friendlyAuthError(error?.message || "signup failed") };
+  }
+  // بلا جلسة يعني المشروع يطلب تأكيد البريد: الإدخال بعدها سيُرفض من RLS
+  // (سياسات customers للمستخدمين المسجّلين فقط)، فلا نكمل بإدخال سيفشل حتماً.
+  if (!auth.session) {
+    return { error: "الحساب اتعمل، بس محتاج تأكيد البريد — افتح بريدك واضغط رابط التأكيد، وبعدها سجّل دخولك." };
   }
   const customer = await insertCustomerToSupabase(
     {
