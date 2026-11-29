@@ -50,7 +50,7 @@ export default function ContactPage() {
         </form>
       )}
       <div className="mt-6 rounded-3xl bg-coral-600 p-6 text-white shadow-xl">
-        <h2 className="font-display text-lg font-black">طوارئ أثناء استضافة؟</h2>
+        <h2 className="font-display text-lg font-black text-white!">طوارئ أثناء استضافة؟</h2>
         <p className="mt-1 text-sm leading-relaxed text-white">
           لو حيوانك في استضافة حالياً وحصل طارئ، تواصل مع المضيف مباشرة من صفحة الحجز،
           ومع الدكتور البيطري المسجّل في العقد فوراً.

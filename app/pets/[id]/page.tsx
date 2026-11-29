@@ -75,7 +75,7 @@ export default function PetDetailPage({ params }: { params: Promise<{ id: string
       </div>
       <div>
         <div className="rounded-3xl bg-coral-600 p-6 text-white shadow-xl">
-          <h2 className="font-display text-xl font-black">عايز تستضيف {pet.name}؟</h2>
+          <h2 className="font-display text-xl font-black text-white!">عايز تستضيف {pet.name}؟</h2>
           <p className="mt-2 text-sm leading-relaxed text-white">
             الفترة: من {formatDate(pet.from)} إلى {formatDate(pet.to)}.
             سجّل كمضيف الأول، وبعدها تواصل مع صاحب الحيوان واعمل زيارة تعارف قبل الاستلام.

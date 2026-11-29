@@ -51,36 +51,46 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  background-color: var(--color-cream-50);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  font-weight: 700;
-}
+/*
+ * كل قواعد العناصر الأساسية داخل @layer base عمداً:
+ * في Tailwind v4 أي CSS غير مُطبَّق (unlayered) يتغلّب على كلاسات الأدوات
+ * (utilities) مهما كانت خصوصيتها — ولهذا كان `h1 { color: ink }` و
+ * `button { color: ink }` يحوّلان عنوان الهيرو الأبيض وكل الأزرار البيضاء
+ * إلى بني غامق على الخلفيات الخضراء/المرجانية. داخل @layer base تبقى
+ * هذه القواعد افتراضياً فقط، وكلاسات مثل text-white تتغلّب عليها.
+ */
+@layer base {
+  body {
+    background-color: var(--color-cream-50);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 700;
+  }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  font-weight: 900;
-  color: var(--color-ink);
-}
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    color: var(--color-ink);
+  }
 
-p, span, li, dt, dd, label, td, th {
-  font-weight: 700;
-}
+  p, span, li, dt, dd, label, td, th {
+    font-weight: 700;
+  }
 
-input, select, textarea, button {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  color: var(--color-ink);
-}
+  input, select, textarea, button {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
 
-input::placeholder, textarea::placeholder {
-  color: #5c3d2e;
-  opacity: 1;
-  font-weight: 700;
-}
+  input::placeholder, textarea::placeholder {
+    color: #5c3d2e;
+    opacity: 1;
+    font-weight: 700;
+  }
 
-::selection {
-  background: var(--color-coral-600);
-  color: #fff;
+  ::selection {
+    background: var(--color-coral-600);
+    color: #fff;
+  }
 }

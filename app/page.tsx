@@ -86,10 +86,10 @@ export default function HomePage() {
           }}
         />
         <div className="relative px-6 py-10 sm:px-10 sm:py-14">
-          <h1 className="font-display text-4xl font-black leading-[1.25] text-white sm:text-5xl sm:leading-[1.25]">
+          <h1 className="font-display text-4xl font-black leading-[1.25] text-white! sm:text-5xl sm:leading-[1.25]">
             سافر وانت مطمّن،
             <br />
-            أليفك مع <span className="text-emerald-300">رفيق</span>
+            أليفك مع <span className="text-emerald-300!">رفيق</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base font-bold leading-relaxed text-white">
             قطط وكلاب تستضاف في بيوت مضيفين موثّقين في كل مصر — بالبطاقة والعنوان والعقد والدفع الآمن.
@@ -98,10 +98,10 @@ export default function HomePage() {
           {/* شريط بحث أبيض */}
           <form onSubmit={search} className="mt-8">
             <div className="mb-3 flex gap-2">
-              <button type="button" onClick={() => setTab("hosts")} className={`flex-1 rounded-full py-2.5 text-sm font-extrabold sm:flex-none sm:px-6 ${tab === "hosts" ? "bg-white text-emerald-700" : "bg-white/15 text-white"}`}>
+              <button type="button" onClick={() => setTab("hosts")} className={`flex-1 rounded-full py-2.5 text-sm font-extrabold sm:flex-none sm:px-6 ${tab === "hosts" ? "bg-white text-emerald-700" : "bg-white/25 text-white! ring-1 ring-white/50"}`}>
                 أدوّر على مضيف
               </button>
-              <button type="button" onClick={() => setTab("pets")} className={`flex-1 rounded-full py-2.5 text-sm font-extrabold sm:flex-none sm:px-6 ${tab === "pets" ? "bg-white text-emerald-700" : "bg-white/15 text-white"}`}>
+              <button type="button" onClick={() => setTab("pets")} className={`flex-1 rounded-full py-2.5 text-sm font-extrabold sm:flex-none sm:px-6 ${tab === "pets" ? "bg-white text-emerald-700" : "bg-white/25 text-white! ring-1 ring-white/50"}`}>
                 أدوّر على حيوان أستضيفه
               </button>
             </div>
@@ -121,7 +121,7 @@ export default function HomePage() {
                   <option value="dog">كلاب</option>
                 </select>
               </label>
-              <button type="submit" className="rounded-full bg-emerald-600 px-8 py-3 text-sm font-extrabold text-white shadow hover:bg-emerald-700">
+              <button type="submit" className="rounded-full bg-emerald-600 px-8 py-3 text-sm font-extrabold text-white! shadow hover:bg-emerald-700">
                 ابحث
               </button>
             </div>
@@ -267,7 +267,7 @@ export default function HomePage() {
 
       {/* ===== (هـ) دعوة أخيرة ===== */}
       <section className="mt-12 overflow-hidden rounded-[2rem] bg-gradient-to-b from-emerald-600 to-emerald-800 px-6 py-10 text-center text-white shadow-xl sm:px-10">
-        <h2 className="font-display text-2xl font-black text-white sm:text-3xl">حيوانك يستاهل بيت تاني آمن وانت مسافر</h2>
+        <h2 className="font-display text-2xl font-black text-white! sm:text-3xl">حيوانك يستاهل بيت تاني آمن وانت مسافر</h2>
         <p className="mx-auto mt-2 max-w-xl text-sm font-bold leading-relaxed text-white">
           سجّل كعميل في دقيقة، وبعدها اعرض حيوانك أو ابقى مضيف — كل حجز محمي بالبطاقة والعنوان والعقد والدفع الآمن.
         </p>
