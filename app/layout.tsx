@@ -110,6 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <li><Link href="/about" className="hover:text-blue-600">عن رفيق</Link></li>
                 <li><Link href="/faq" className="hover:text-blue-600">الأسئلة الشائعة</Link></li>
                 <li><Link href="/contact" className="hover:text-blue-600">تواصل معنا</Link></li>
+                <li><a href="https://web.facebook.com/rafiiqqq" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">فيسبوك رفيق</a></li>
               </ul>
             </div>
             <div>
