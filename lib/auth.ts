@@ -36,6 +36,7 @@ export function useCurrentCustomer() {
   useEffect(() => {
     let alive = true;
     async function load(u: User | null) {
+      if (!supabase) return;
       if (!u) {
         if (alive) {
           setUser(null);
