@@ -1,25 +1,26 @@
-// طبقة البيانات — Supabase أولاً عند توفر متغيرات البيئة، والبديل الدائم:
-// بيانات أولية + حفظ محلي في المتصفح (localStorage).
-// ربط Supabase: شغّل supabase/schema.sql في SQL Editor بمشروع رفيق، ثم ضع
-// NEXT_PUBLIC_SUPABASE_URL و NEXT_PUBLIC_SUPABASE_ANON_KEY في Vercel.
-// بدون المتغيرات يعمل الموقع كاملاً بالبديل المحلي، ولا يتعطل أبداً.
-// مخطط Cloudflare D1 القديم في db/schema.sql (ملغى بقرار أحمد 2026-11-29).
-import type { Booking, BookingStatus, Host, Pet } from "./types";
-import { SEED_HOSTS, SEED_PETS } from "./data";
+// طبقة البيانات — Supabase هو مصدر الحقيقة الوحيد.
+// لا توجد أي بيانات تجريبية: القوائم فاضية لحد ما يسجّل عملاء حقيقيون.
+// عند غياب متغيرات البيئة تظهر القوائم فاضية، والنماذج تعرض رسالة واضحة.
+// النسخة المحلية (localStorage) تُستخدم فقط لتسجيلات هذا المتصفح نفسه
+// كنسخة احتياطية مؤقتة لطلباته هو، ولا تظهر لأي زائر آخر.
+import type { Booking, BookingStatus, Customer, Host, Pet } from "./types";
 import {
+  fetchBookingsFromSupabase,
   fetchHostByIdFromSupabase,
   fetchHostsFromSupabase,
   fetchPetByIdFromSupabase,
   fetchPetsFromSupabase,
   insertBookingToSupabase,
+  insertCustomerToSupabase,
   insertHostToSupabase,
   insertPetToSupabase,
   isSupabaseConfigured,
 } from "./supabase";
 
-const HOSTS_KEY = "rafiq_hosts_v1";
-const PETS_KEY = "rafiq_pets_v1";
-const BOOKINGS_KEY = "rafiq_bookings_v1";
+const HOSTS_KEY = "rafiq_hosts_v2";
+const PETS_KEY = "rafiq_pets_v2";
+const BOOKINGS_KEY = "rafiq_bookings_v2";
+const CUSTOMER_KEY = "rafiq_customer_v1";
 
 function read<T>(key: string): T[] {
   if (typeof window === "undefined") return [];
@@ -41,24 +42,26 @@ function write<T>(key: string, items: T[]): void {
   }
 }
 
-export function getHosts(): Host[] {
-  return [...read<Host>(HOSTS_KEY), ...SEED_HOSTS];
+export function getLocalCustomer(): Customer | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(CUSTOMER_KEY);
+    return raw ? (JSON.parse(raw) as Customer) : null;
+  } catch {
+    return null;
+  }
 }
 
-export function getPets(): Pet[] {
-  return [...read<Pet>(PETS_KEY), ...SEED_PETS];
+export function saveLocalCustomer(c: Customer): void {
+  try {
+    window.localStorage.setItem(CUSTOMER_KEY, JSON.stringify(c));
+  } catch {
+    // تجاهل
+  }
 }
 
 export function getBookings(): Booking[] {
   return read<Booking>(BOOKINGS_KEY);
-}
-
-export function addHost(host: Host): void {
-  write(HOSTS_KEY, [host, ...read<Host>(HOSTS_KEY)]);
-}
-
-export function addPet(pet: Pet): void {
-  write(PETS_KEY, [pet, ...read<Pet>(PETS_KEY)]);
 }
 
 export function addBooking(booking: Booking): void {
@@ -66,42 +69,46 @@ export function addBooking(booking: Booking): void {
 }
 
 export function setBookingStatus(id: string, status: BookingStatus): void {
-  const list = read<Booking>(BOOKINGS_KEY).map((b) =>
-    b.id === id ? { ...b, status } : b,
-  );
+  const list = read<Booking>(BOOKINGS_KEY).map((b) => (b.id === id ? { ...b, status } : b));
   write(BOOKINGS_KEY, list);
 }
 
 export function newId(prefix: string): string {
-  return `${prefix}_${Date.now().toString(36)}_${Math.random()
-    .toString(36)
-    .slice(2, 7)}`;
+  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
 }
 
-// ---------- نسخ Supabase مع بديل محلي ----------
-// كل دالة تحاول Supabase أولاً، وعند أي فشل (أو غياب المتغيرات) ترجع
-// للبيانات المحلية — فالموقع يشتغل قبل الربط وبعده بنفس الواجهة.
+// ---------- Supabase مع بديل محلي لطلبات هذا المتصفح فقط ----------
+
+function mergeLocal<T extends { id: string }>(remote: T[], local: T[]): T[] {
+  const ids = new Set(remote.map((r) => r.id));
+  return [...local.filter((l) => !ids.has(l.id)), ...remote];
+}
 
 export async function getHostsAsync(): Promise<Host[]> {
+  const local = read<Host>(HOSTS_KEY);
   if (isSupabaseConfigured) {
     const remote = await fetchHostsFromSupabase();
-    if (remote && remote.length > 0) {
-      const local = read<Host>(HOSTS_KEY);
-      return [...local, ...remote];
-    }
+    if (remote !== null) return mergeLocal(remote, local);
   }
-  return getHosts();
+  return local;
 }
 
 export async function getPetsAsync(): Promise<Pet[]> {
+  const local = read<Pet>(PETS_KEY);
   if (isSupabaseConfigured) {
     const remote = await fetchPetsFromSupabase();
-    if (remote && remote.length > 0) {
-      const local = read<Pet>(PETS_KEY);
-      return [...local, ...remote];
-    }
+    if (remote !== null) return mergeLocal(remote, local);
   }
-  return getPets();
+  return local;
+}
+
+export async function getBookingsAsync(): Promise<Booking[]> {
+  const local = read<Booking>(BOOKINGS_KEY);
+  if (isSupabaseConfigured) {
+    const remote = await fetchBookingsFromSupabase();
+    if (remote !== null) return mergeLocal(remote, local);
+  }
+  return local;
 }
 
 export async function getHostByIdAsync(id: string): Promise<Host | null> {
@@ -109,7 +116,7 @@ export async function getHostByIdAsync(id: string): Promise<Host | null> {
     const remote = await fetchHostByIdFromSupabase(id);
     if (remote) return remote;
   }
-  return getHosts().find((h) => h.id === id) || null;
+  return [...read<Host>(HOSTS_KEY)].find((h) => h.id === id) || null;
 }
 
 export async function getPetByIdAsync(id: string): Promise<Pet | null> {
@@ -117,34 +124,50 @@ export async function getPetByIdAsync(id: string): Promise<Pet | null> {
     const remote = await fetchPetByIdFromSupabase(id);
     if (remote) return remote;
   }
-  return getPets().find((p) => p.id === id) || null;
+  return [...read<Pet>(PETS_KEY)].find((p) => p.id === id) || null;
 }
 
-// تُحفظ محلياً دائماً (فورياً في الواجهة)، وتُرسل لـ Supabase عند توفره.
-// ترجع النسخة التي تُعرض (من Supabase إن نجح، وإلا المحلية).
-export async function addHostAsync(host: Host): Promise<Host> {
-  addHost(host);
+export async function registerCustomerAsync(
+  c: Omit<Customer, "id" | "createdAt" | "idVerified" | "verificationStatus">,
+): Promise<Customer | null> {
+  const saved = await insertCustomerToSupabase(c);
+  if (saved) {
+    saveLocalCustomer(saved);
+    return saved;
+  }
+  return null;
+}
+
+export async function addHostAsync(host: Host): Promise<Host | null> {
   if (isSupabaseConfigured) {
     const saved = await insertHostToSupabase(host);
     if (saved) return saved;
+    return null;
   }
+  write(HOSTS_KEY, [host, ...read<Host>(HOSTS_KEY)]);
   return host;
 }
 
-export async function addPetAsync(pet: Pet): Promise<Pet> {
-  addPet(pet);
+export async function addPetAsync(pet: Pet): Promise<Pet | null> {
   if (isSupabaseConfigured) {
     const saved = await insertPetToSupabase(pet);
     if (saved) return saved;
+    return null;
   }
+  write(PETS_KEY, [pet, ...read<Pet>(PETS_KEY)]);
   return pet;
 }
 
-export async function addBookingAsync(booking: Booking): Promise<Booking> {
-  addBooking(booking);
+export async function addBookingAsync(booking: Booking): Promise<Booking | null> {
   if (isSupabaseConfigured) {
     const remoteId = await insertBookingToSupabase(booking);
-    if (remoteId) return { ...booking, id: remoteId };
+    if (remoteId) {
+      const saved = { ...booking, id: remoteId };
+      addBooking(saved);
+      return saved;
+    }
+    return null;
   }
+  addBooking(booking);
   return booking;
 }

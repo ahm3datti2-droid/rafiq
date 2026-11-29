@@ -1,7 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-cairo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-readex), "Readex Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-tajawal), "Tajawal", ui-sans-serif, system-ui, sans-serif;
+
+  /* رفيق — ثيم واحد ثابت في كل الصفحات: بترولي عميق + رملي دافئ + كهرماني */
+  --color-petrol-950: #0a2625;
+  --color-petrol-900: #0e3b3a;
+  --color-petrol-800: #114947;
+  --color-petrol-700: #155e5a;
+  --color-petrol-600: #1a726c;
+  --color-petrol-100: #d9ebe7;
+  --color-petrol-50: #eef6f4;
+
+  --color-sand-50: #faf6ee;
+  --color-sand-100: #f3ede0;
+  --color-sand-200: #e7dcc6;
+  --color-sand-300: #d8c8a6;
+
+  --color-amber-brand: #c97a1a;
+  --color-amber-deep: #a8620f;
+
+  --color-ink: #1d2b2a;
+  --color-muted: #5d6f6d;
 }
 
 html {
@@ -9,7 +30,16 @@ html {
 }
 
 body {
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: var(--color-sand-50);
+  color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: var(--color-petrol-700);
+  color: #fff;
 }

@@ -1,131 +1,133 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import type { Host, PetType } from "@/lib/types";
-import { COMMISSION_RATE, daysBetween, formatDate } from "@/lib/data";
-import { addBookingAsync, newId } from "@/lib/store";
+import Link from "next/link";
+import type { Host } from "@/lib/types";
+import { addBookingAsync, getLocalCustomer } from "@/lib/store";
+import { newId } from "@/lib/store";
+
+const inputCls = "mt-1 w-full rounded-xl border border-sand-200 bg-white px-3 py-2.5 text-sm text-ink";
 
 export default function BookingForm({ host }: { host: Host }) {
-  const router = useRouter();
+  const [from, setFrom] = useState(host.availableFrom || "");
+  const [to, setTo] = useState(host.availableTo || "");
+  const [petName, setPetName] = useState("");
+  const [petType, setPetType] = useState<"cat" | "dog">("cat");
   const [ownerName, setOwnerName] = useState("");
   const [ownerPhone, setOwnerPhone] = useState("");
-  const [petName, setPetName] = useState("");
-  const [petType, setPetType] = useState<PetType>("cat");
-  const [from, setFrom] = useState(host.availableFrom);
-  const [to, setTo] = useState(host.availableTo);
   const [notes, setNotes] = useState("");
-  const [error, setError] = useState("");
   const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  const days = useMemo(() => daysBetween(from, to), [from, to]);
-  const subtotal = days * host.pricePerDay;
-  const commission = Math.round(subtotal * COMMISSION_RATE);
-  const total = subtotal + commission;
+  const calc = useMemo(() => {
+    if (!from || !to) return null;
+    const days = Math.max(1, Math.round((new Date(to).getTime() - new Date(from).getTime()) / 86400000) + 1);
+    const subtotal = days * host.pricePerDay;
+    const commission = Math.round(subtotal * 0.1);
+    return { days, subtotal, commission, total: subtotal + commission };
+  }, [from, to, host.pricePerDay]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!ownerName.trim() || !ownerPhone.trim() || !petName.trim()) {
-      setError("من فضلك املأ الاسم ورقم الموبايل واسم الحيوان.");
-      return;
-    }
-    if (days <= 0) {
-      setError("تاريخ النهاية لازم يكون بعد تاريخ البداية.");
-      return;
-    }
-    await addBookingAsync({
-      id: newId("b"),
+    setError("");
+    if (!calc) return;
+    setBusy(true);
+    const customer = getLocalCustomer();
+    const saved = await addBookingAsync({
+      id: newId("booking"),
+      customerId: customer?.id,
       hostId: host.id,
       hostName: host.name,
-      petName: petName.trim(),
+      petName,
       petType,
-      ownerName: ownerName.trim(),
-      ownerPhone: ownerPhone.trim(),
+      ownerName,
+      ownerPhone,
       from,
       to,
-      days,
+      days: calc.days,
       pricePerDay: host.pricePerDay,
-      subtotal,
-      commission,
-      total,
-      notes: notes.trim(),
+      subtotal: calc.subtotal,
+      commission: calc.commission,
+      total: calc.total,
+      notes,
       status: "pending",
       createdAt: new Date().toISOString(),
     });
+    setBusy(false);
+    if (!saved) {
+      setError("تعذّر إرسال طلب الحجز — قاعدة البيانات لسه بتتفعل، جرّب تاني بعد دقائق.");
+      return;
+    }
     setDone(true);
   }
 
   if (done) {
     return (
-      <div className="rounded-2xl bg-emerald-50 p-6 text-center ring-1 ring-emerald-200">
-        <p className="text-2xl">✓</p>
-        <h3 className="mt-2 text-lg font-extrabold text-emerald-900">تم إرسال طلب الحجز!</h3>
-        <p className="mt-1 text-sm leading-relaxed text-emerald-800">
-          طلبك عند {host.name} من {formatDate(from)} إلى {formatDate(to)} — الإجمالي {total} ج.م
-          (شامل عمولة رفيق 10%). الفلوس بتتحجز عندنا ومبتوصلش للمضيف غير بعد ما الاستضافة تخلص سليمة.
+      <div className="rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-sand-200">
+        <h2 className="font-display text-xl font-bold text-ink">طلبك اتبعت للمضيف</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          طلب استضافة {petName} عند {host.name} بانتظار تأكيد المضيف.
+          الفلوس بتتحجز عند رفيق ومبتوصلش للمضيف غير بعد انتهاء الاستضافة سليمة.
         </p>
-        <button
-          onClick={() => router.push("/bookings")}
-          className="mt-4 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
-        >
-          شوف حجوزاتي
-        </button>
+        <Link href="/bookings" className="mt-4 inline-block rounded-full bg-petrol-800 px-5 py-2.5 text-sm font-extrabold text-white">تابع حجوزاتي</Link>
       </div>
     );
   }
 
   return (
-    <form onSubmit={submit} className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-      <h3 className="text-lg font-extrabold text-slate-900">اطلب استضافة عند {host.name}</h3>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+    <form onSubmit={submit} className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-sand-200">
+      <h2 className="font-display text-xl font-bold text-ink">اطلب استضافة</h2>
+      <p className="mt-1 text-sm text-muted">
+        {host.pricePerDay} ج.م / اليوم • عمولة رفيق 10% • الدفع بيتحجز لحد نهاية الاستضافة.
+      </p>
+      <div className="mt-4 space-y-3">
+        <div className="grid grid-cols-2 gap-3">
+          <label className="block">
+            <span className="text-xs font-bold text-muted">من تاريخ *</span>
+            <input required type="date" value={from} onChange={(e) => setFrom(e.target.value)} className={inputCls} />
+          </label>
+          <label className="block">
+            <span className="text-xs font-bold text-muted">إلى تاريخ *</span>
+            <input required type="date" value={to} onChange={(e) => setTo(e.target.value)} className={inputCls} />
+          </label>
+        </div>
         <label className="block">
-          <span className="text-sm font-bold text-slate-700">اسمك *</span>
-          <input value={ownerName} onChange={(e) => setOwnerName(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="اسم صاحب الحيوان" />
+          <span className="text-xs font-bold text-muted">اسم الحيوان *</span>
+          <input required value={petName} onChange={(e) => setPetName(e.target.value)} placeholder="اسم حيوانك" className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-sm font-bold text-slate-700">رقم الموبايل *</span>
-          <input value={ownerPhone} onChange={(e) => setOwnerPhone(e.target.value)} inputMode="tel" className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="01xxxxxxxxx" />
-        </label>
-        <label className="block">
-          <span className="text-sm font-bold text-slate-700">اسم الحيوان *</span>
-          <input value={petName} onChange={(e) => setPetName(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="مثال: لولو" />
-        </label>
-        <label className="block">
-          <span className="text-sm font-bold text-slate-700">نوع الحيوان</span>
-          <select value={petType} onChange={(e) => setPetType(e.target.value as PetType)} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+          <span className="text-xs font-bold text-muted">نوع الحيوان *</span>
+          <select value={petType} onChange={(e) => setPetType(e.target.value as "cat" | "dog")} className={inputCls}>
             <option value="cat">قطة</option>
             <option value="dog">كلب</option>
           </select>
         </label>
         <label className="block">
-          <span className="text-sm font-bold text-slate-700">من تاريخ</span>
-          <input type="date" value={from} min={host.availableFrom} max={host.availableTo} onChange={(e) => setFrom(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+          <span className="text-xs font-bold text-muted">اسمك *</span>
+          <input required value={ownerName} onChange={(e) => setOwnerName(e.target.value)} placeholder="اسم صاحب الحيوان" className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-sm font-bold text-slate-700">إلى تاريخ</span>
-          <input type="date" value={to} min={host.availableFrom} max={host.availableTo} onChange={(e) => setTo(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+          <span className="text-xs font-bold text-muted">رقم موبايلك *</span>
+          <input required dir="ltr" type="tel" value={ownerPhone} onChange={(e) => setOwnerPhone(e.target.value)} placeholder="01xxxxxxxxx" className={inputCls} />
+        </label>
+        <label className="block">
+          <span className="text-xs font-bold text-muted">ملاحظات للمضيف</span>
+          <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="الأكل، الأدوية، العادات..." className={inputCls} />
         </label>
       </div>
-      <label className="mt-3 block">
-        <span className="text-sm font-bold text-slate-700">ملاحظات للمضيف (أكل، أدوية، عادات)</span>
-        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="اكتب أي تفاصيل مهمة عن حيوانك" />
-      </label>
-
-      <div className="mt-4 rounded-xl bg-teal-50 p-4 text-sm leading-loose ring-1 ring-teal-100">
-        <div className="flex justify-between"><span>عدد الأيام</span><b>{days} يوم</b></div>
-        <div className="flex justify-between"><span>سعر اليوم × {days}</span><b>{subtotal} ج.م</b></div>
-        <div className="flex justify-between"><span>عمولة رفيق (10%)</span><b>{commission} ج.م</b></div>
-        <div className="mt-1 flex justify-between border-t border-teal-200 pt-2 text-base"><span>الإجمالي</span><b>{total} ج.م</b></div>
-        <p className="mt-2 text-xs text-teal-800">الدفع آمن: المبلغ بيتحجز لحد نهاية الاستضافة، وبيوصل للمضيف بعد ما تتأكد إن حيوانك بخير.</p>
-      </div>
-
-      {error && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-bold text-red-700 ring-1 ring-red-200">{error}</p>}
-      <button type="submit" className="mt-4 w-full rounded-full bg-teal-700 px-5 py-3 text-base font-extrabold text-white hover:bg-teal-800">
-        أرسل طلب الحجز
+      {calc && (
+        <div className="mt-4 rounded-2xl bg-sand-50 p-4 text-sm">
+          <p className="flex justify-between"><span className="text-muted">{calc.days} يوم × {host.pricePerDay} ج.م</span><b>{calc.subtotal} ج.م</b></p>
+          <p className="mt-1 flex justify-between"><span className="text-muted">عمولة رفيق (10%)</span><b>{calc.commission} ج.م</b></p>
+          <p className="mt-2 flex justify-between border-t border-sand-200 pt-2 font-display text-base font-bold"><span>الإجمالي</span><span>{calc.total} ج.م</span></p>
+        </div>
+      )}
+      {error && <p className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700 ring-1 ring-red-200">{error}</p>}
+      <button disabled={busy || !calc} className="mt-4 w-full rounded-full bg-petrol-800 py-3 text-sm font-extrabold text-white shadow hover:bg-petrol-900 disabled:opacity-60">
+        {busy ? "جارٍ الإرسال..." : "ابعت طلب الحجز"}
       </button>
-      <p className="mt-2 text-center text-xs text-slate-500">
-        بإرسالك الطلب أنت موافق على عقد الاستضافة وشروط الضمان في رفيق.
-      </p>
+      <p className="mt-2 text-center text-[11px] text-muted">لو مش مسجّل كعميل، سجّل من <Link href="/register" className="font-bold text-petrol-700 underline">هنا</Link> الأول عشان طلبك يتربط بحسابك.</p>
     </form>
   );
 }

@@ -1,124 +1,177 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import type { PetType } from "@/lib/types";
-import { GOVERNORATES } from "@/lib/data";
-import { addHostAsync, newId } from "@/lib/store";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import CustomerFields, { emptyCustomer, type CustomerFormState } from "@/components/CustomerFields";
+import { addHostAsync, getLocalCustomer, registerCustomerAsync } from "@/lib/store";
+import { isSupabaseConfigured } from "@/lib/supabase";
+import { newId } from "@/lib/store";
+import type { Host } from "@/lib/types";
+
+const inputCls = "mt-1 w-full rounded-xl border border-sand-200 bg-white px-3 py-2.5 text-sm text-ink";
 
 export default function BecomeHostPage() {
-  const router = useRouter();
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [gov, setGov] = useState("القاهرة");
-  const [city, setCity] = useState("");
-  const [area, setArea] = useState("");
+  const [customer, setCustomer] = useState<CustomerFormState>({ ...emptyCustomer, userType: "host" });
   const [price, setPrice] = useState("");
+  const [area, setArea] = useState("");
+  const [homeType, setHomeType] = useState("شقة");
   const [experience, setExperience] = useState("");
   const [acceptsCats, setAcceptsCats] = useState(true);
   const [acceptsDogs, setAcceptsDogs] = useState(true);
   const [hasOtherPets, setHasOtherPets] = useState(false);
   const [hasKids, setHasKids] = useState(false);
-  const [homeType, setHomeType] = useState("");
   const [about, setAbout] = useState("");
+  const [photoUrl, setPhotoUrl] = useState("");
+  const [homePhotoUrl, setHomePhotoUrl] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
-  const [agree, setAgree] = useState(false);
+  const [done, setDone] = useState(false);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const c = getLocalCustomer();
+    if (c) {
+      setCustomer({
+        fullName: c.fullName, phone: c.phone, email: c.email,
+        userType: "host", governorate: c.governorate, city: c.city,
+        address: c.address, idLast4: c.idLast4,
+      });
+    }
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !phone.trim() || !city.trim() || !price || !from || !to) {
-      setError("من فضلك املأ كل الحقول المطلوبة (*).");
+    setError("");
+    setBusy(true);
+    const savedCustomer = await registerCustomerAsync({ ...customer, userType: customer.userType === "owner" ? "both" : customer.userType });
+    if (!savedCustomer && isSupabaseConfigured) {
+      setBusy(false);
+      setError("تعذّر حفظ بيانات العميل — اتأكد من رقم الموبايل وحاول تاني.");
       return;
     }
-    if (!acceptsCats && !acceptsDogs) {
-      setError("اختار نوع حيوان واحد على الأقل بتقبل تستضيفه.");
-      return;
-    }
-    if (!agree) {
-      setError("لازم توافق على شروط التوثيق والضمان (بطاقة + عنوان + تحديث يومي) قبل التسجيل.");
-      return;
-    }
-    const accepts: PetType[] = [];
-    if (acceptsCats) accepts.push("cat");
-    if (acceptsDogs) accepts.push("dog");
-    await addHostAsync({
-      id: newId("h"),
-      name: name.trim(),
-      governorate: gov,
-      city: city.trim(),
-      area: area.trim() || city.trim(),
-      phone: phone.trim(),
+    const host: Host = {
+      id: newId("host"),
+      customerId: savedCustomer?.id,
+      name: customer.fullName,
+      governorate: customer.governorate,
+      city: customer.city,
+      area,
+      phone: customer.phone,
       pricePerDay: Number(price),
       rating: 5,
       reviewsCount: 0,
-      accepts,
-      experienceYears: Number(experience) || 0,
+      accepts: [...(acceptsCats ? ["cat" as const] : []), ...(acceptsDogs ? ["dog" as const] : [])],
+      experienceYears: Number(experience),
       hasOtherPets,
       hasKids,
-      homeType: homeType.trim() || "شقة",
-      about: about.trim() || "مضيف جديد بيحب الحيوانات ومستعد يهتم بضيفه.",
-      photo: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&q=80",
-      homePhoto: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80",
+      homeType,
+      about,
+      photo: photoUrl,
+      homePhoto: homePhotoUrl,
       idVerified: false,
       addressVerified: false,
+      status: "pending",
       availableFrom: from,
       availableTo: to,
       reviews: [],
-    });
-    router.push("/hosts");
+    };
+    const saved = await addHostAsync(host);
+    setBusy(false);
+    if (!saved) {
+      setError("تعذّر حفظ ملف المضيف — قاعدة البيانات لسه بتتفعل، جرّب تاني بعد دقائق.");
+      return;
+    }
+    setDone(true);
   }
 
-  const input = "mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm";
-  const label = "text-sm font-bold text-slate-700";
+  if (done) {
+    return (
+      <div className="mx-auto max-w-xl rounded-[2rem] bg-white p-8 text-center shadow-sm ring-1 ring-sand-200">
+        <h1 className="font-display text-2xl font-bold text-ink">طلبك اتبعت للمراجعة</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          ملف المضيف بتاعك قيد المراجعة والتوثيق بالبطاقة والعنوان. أول ما الإدارة تعتمده،
+          هيظهر في قائمة المضيفين ويبدأ يوصلك طلبات استضافة.
+        </p>
+        <Link href="/hosts" className="mt-5 inline-block rounded-full bg-petrol-800 px-5 py-3 text-sm font-extrabold text-white">شوف المضيفين</Link>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="text-2xl font-extrabold text-slate-900">ابقى مضيف في رفيق</h1>
-      <p className="mt-1 text-sm leading-relaxed text-slate-600">
-        بتحب القطط والكلاب بس مش عايز التزام العمر كله؟ استضيف حيوان فترة محددة في بيتك واكسب بسعر اليوم.
-        التسجيل هنا بيظهرك في قائمة المضيفين فوراً، والتوثيق بالبطاقة والعنوان بيتم بعدها من فريق رفيق.
+      <h1 className="font-display text-3xl font-bold text-ink">ابقى مضيف في رفيق</h1>
+      <p className="mt-1 text-sm leading-relaxed text-muted">
+        سجّل بياناتك كمضيف — بياناتك بتتحفظ كعميل أولاً، وبعدها ملف المضيف بيروح للمراجعة
+        والتوثيق بالبطاقة والعنوان قبل ما يظهر لصاحب الحيوان.
       </p>
-      <form onSubmit={submit} className="mt-5 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block"><span className={label}>اسمك *</span><input value={name} onChange={(e) => setName(e.target.value)} className={input} placeholder="اسمك الكامل" /></label>
-          <label className="block"><span className={label}>رقم الموبايل *</span><input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" className={input} placeholder="01xxxxxxxxx" /></label>
-          <label className="block"><span className={label}>المحافظة *</span>
-            <select value={gov} onChange={(e) => setGov(e.target.value)} className={`${input} bg-white`}>
-              {GOVERNORATES.map((g) => <option key={g} value={g}>{g}</option>)}
-            </select>
-          </label>
-          <label className="block"><span className={label}>المدينة *</span><input value={city} onChange={(e) => setCity(e.target.value)} className={input} placeholder="مثال: المنصورة" /></label>
-          <label className="block"><span className={label}>المنطقة / الحي</span><input value={area} onChange={(e) => setArea(e.target.value)} className={input} placeholder="مثال: حي الجامعة" /></label>
-          <label className="block"><span className={label}>سعر اليوم (ج.م) *</span><input type="number" min={0} value={price} onChange={(e) => setPrice(e.target.value)} className={input} placeholder="مثال: 150" /></label>
-          <label className="block"><span className={label}>سنوات الخبرة مع الحيوانات</span><input type="number" min={0} value={experience} onChange={(e) => setExperience(e.target.value)} className={input} placeholder="مثال: 3" /></label>
-          <label className="block"><span className={label}>نوع السكن</span><input value={homeType} onChange={(e) => setHomeType(e.target.value)} className={input} placeholder="مثال: شقة واسعة ببلكونة آمنة" /></label>
-          <label className="block"><span className={label}>متاح من تاريخ *</span><input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className={input} /></label>
-          <label className="block"><span className={label}>متاح إلى تاريخ *</span><input type="date" value={to} onChange={(e) => setTo(e.target.value)} className={input} /></label>
+      <form onSubmit={submit} className="mt-6 space-y-5 rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-sand-200">
+        <div>
+          <h2 className="font-display font-bold text-petrol-800">بياناتك كعميل</h2>
+          <div className="mt-3"><CustomerFields value={customer} onChange={(p) => setCustomer({ ...customer, ...p })} showUserType={false} /></div>
         </div>
-        <div className="mt-4 grid gap-2 sm:grid-cols-2">
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold">
-            <input type="checkbox" checked={acceptsCats} onChange={(e) => setAcceptsCats(e.target.checked)} className="h-4 w-4 accent-teal-700" /> أقبل القطط
-          </label>
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold">
-            <input type="checkbox" checked={acceptsDogs} onChange={(e) => setAcceptsDogs(e.target.checked)} className="h-4 w-4 accent-teal-700" /> أقبل الكلاب
-          </label>
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold">
-            <input type="checkbox" checked={hasOtherPets} onChange={(e) => setHasOtherPets(e.target.checked)} className="h-4 w-4 accent-teal-700" /> عندي حيوانات تانية في البيت
-          </label>
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold">
-            <input type="checkbox" checked={hasKids} onChange={(e) => setHasKids(e.target.checked)} className="h-4 w-4 accent-teal-700" /> عندي أطفال في البيت
-          </label>
+        <div>
+          <h2 className="font-display font-bold text-petrol-800">ملف المضيف</h2>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <label className="block">
+              <span className="text-xs font-bold text-muted">سعر اليوم (ج.م) *</span>
+              <input required type="number" min={1} value={price} onChange={(e) => setPrice(e.target.value)} placeholder="مثال: 150" className={inputCls} />
+            </label>
+            <label className="block">
+              <span className="text-xs font-bold text-muted">الحي / المنطقة *</span>
+              <input required value={area} onChange={(e) => setArea(e.target.value)} placeholder="مثال: الحي الثامن" className={inputCls} />
+            </label>
+            <label className="block">
+              <span className="text-xs font-bold text-muted">نوع البيت *</span>
+              <select value={homeType} onChange={(e) => setHomeType(e.target.value)} className={inputCls}>
+                <option>شقة</option><option>فيلا</option><option>بيت دورين</option><option>شقة أرضي بحديقة</option>
+              </select>
+            </label>
+            <label className="block">
+              <span className="text-xs font-bold text-muted">سنوات الخبرة مع الحيوانات *</span>
+              <input required type="number" min={0} value={experience} onChange={(e) => setExperience(e.target.value)} placeholder="مثال: 5" className={inputCls} />
+            </label>
+            <label className="block">
+              <span className="text-xs font-bold text-muted">متاح من تاريخ *</span>
+              <input required type="date" value={from} onChange={(e) => setFrom(e.target.value)} className={inputCls} />
+            </label>
+            <label className="block">
+              <span className="text-xs font-bold text-muted">متاح إلى تاريخ *</span>
+              <input required type="date" value={to} onChange={(e) => setTo(e.target.value)} className={inputCls} />
+            </label>
+            <label className="block">
+              <span className="text-xs font-bold text-muted">رابط صورة شخصية (اختياري)</span>
+              <input dir="ltr" type="url" value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} placeholder="https://..." className={inputCls} />
+            </label>
+            <label className="block">
+              <span className="text-xs font-bold text-muted">رابط صورة البيت (اختياري)</span>
+              <input dir="ltr" type="url" value={homePhotoUrl} onChange={(e) => setHomePhotoUrl(e.target.value)} placeholder="https://..." className={inputCls} />
+            </label>
+            <label className="col-span-2 flex items-center gap-2 text-sm font-bold text-ink">
+              <input type="checkbox" checked={acceptsCats} onChange={(e) => setAcceptsCats(e.target.checked)} className="h-4 w-4 accent-[#155e5a]" /> أقبل القطط
+            </label>
+            <label className="col-span-2 flex items-center gap-2 text-sm font-bold text-ink">
+              <input type="checkbox" checked={acceptsDogs} onChange={(e) => setAcceptsDogs(e.target.checked)} className="h-4 w-4 accent-[#155e5a]" /> أقبل الكلاب
+            </label>
+            <label className="col-span-2 flex items-center gap-2 text-sm font-bold text-ink">
+              <input type="checkbox" checked={hasOtherPets} onChange={(e) => setHasOtherPets(e.target.checked)} className="h-4 w-4 accent-[#155e5a]" /> عندي حيوانات أخرى في البيت
+            </label>
+            <label className="col-span-2 flex items-center gap-2 text-sm font-bold text-ink">
+              <input type="checkbox" checked={hasKids} onChange={(e) => setHasKids(e.target.checked)} className="h-4 w-4 accent-[#155e5a]" /> عندي أطفال في البيت
+            </label>
+            <label className="col-span-2 block">
+              <span className="text-xs font-bold text-muted">عنك وعن بيتك *</span>
+              <textarea required rows={3} value={about} onChange={(e) => setAbout(e.target.value)} placeholder="اكتب خبرتك مع الحيوانات، ووصف بيتك..." className={inputCls} />
+            </label>
+          </div>
         </div>
-        <label className="mt-4 block"><span className={label}>عرّف نفسك للمضيفين (خبرتك، بيتك، أسلوبك)</span><textarea value={about} onChange={(e) => setAbout(e.target.value)} rows={3} className={input} placeholder="اكتب نبذة قصيرة عنك وعن بيتك" /></label>
-        <label className="mt-4 flex cursor-pointer items-start gap-2 rounded-xl bg-teal-50 p-3 text-sm leading-relaxed text-teal-900 ring-1 ring-teal-100">
-          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 accent-teal-700" />
-          أوافق على التوثيق بالبطاقة والعنوان لحد البيت، وعلى عقد الاستضافة، وعلى إرسال تحديث يومي (صورة وفيديو) لصاحب الحيوان طول فترة الاستضافة.
+        <label className="flex items-start gap-2 text-sm leading-relaxed text-muted">
+          <input required type="checkbox" className="mt-1 h-4 w-4 accent-[#155e5a]" />
+          أوافق على التوثيق بالبطاقة والعنوان لحد البيت، والتحديث اليومي بالصور والفيديو، وشروط الاستضافة.
         </label>
-        {error && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-bold text-red-700 ring-1 ring-red-200">{error}</p>}
-        <button type="submit" className="mt-5 w-full rounded-full bg-amber-500 px-5 py-3 text-base font-extrabold text-white hover:bg-amber-600">
-          سجّلني كمضيف
+        {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700 ring-1 ring-red-200">{error}</p>}
+        <button disabled={busy} className="w-full rounded-full bg-petrol-800 py-3.5 text-sm font-extrabold text-white shadow hover:bg-petrol-900 disabled:opacity-60">
+          {busy ? "جارٍ الحفظ..." : "ابعت طلب المضيف للمراجعة"}
         </button>
       </form>
     </div>

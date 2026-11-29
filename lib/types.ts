@@ -1,5 +1,24 @@
 export type PetType = "cat" | "dog";
 
+export type UserType = "owner" | "host" | "both";
+
+export type VerificationStatus = "pending" | "verified" | "rejected";
+
+export interface Customer {
+  id: string;
+  fullName: string;
+  phone: string;
+  email: string;
+  userType: UserType;
+  governorate: string;
+  city: string;
+  address: string;
+  idLast4: string;
+  idVerified: boolean;
+  verificationStatus: VerificationStatus;
+  createdAt: string;
+}
+
 export interface Review {
   id: string;
   author: string;
@@ -10,6 +29,7 @@ export interface Review {
 
 export interface Host {
   id: string;
+  customerId?: string;
   name: string;
   governorate: string;
   city: string;
@@ -28,20 +48,22 @@ export interface Host {
   homePhoto: string;
   idVerified: boolean;
   addressVerified: boolean;
+  status: "pending" | "approved" | "rejected";
   availableFrom: string;
   availableTo: string;
   reviews: Review[];
-  demo?: boolean;
 }
 
 export interface Pet {
   id: string;
+  customerId?: string;
   name: string;
   type: PetType;
   breed: string;
   age: string;
   gender: string;
   ownerName: string;
+  ownerPhone: string;
   governorate: string;
   city: string;
   from: string;
@@ -54,15 +76,17 @@ export interface Pet {
   vetPhone: string;
   about: string;
   photo: string;
-  demo?: boolean;
+  status: "open" | "pending" | "approved" | "rejected" | "closed";
 }
 
 export type BookingStatus = "pending" | "confirmed" | "completed" | "cancelled";
 
 export interface Booking {
   id: string;
+  customerId?: string;
   hostId: string;
   hostName: string;
+  petId?: string;
   petName: string;
   petType: PetType;
   ownerName: string;
