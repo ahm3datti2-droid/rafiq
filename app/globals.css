@@ -35,6 +35,16 @@
   /* نص بني غامق جداً — لا يوجد أي نص باهت أو رمادي في الموقع */
   --color-ink: #241611;
   --color-muted: #5c3d2e;
+
+  /* أخضر زمردي غامق — هيرو وشريط البحث السفلي على طريقة خدمات التل الكبير */
+  --color-emerald-50: #e9f7ef;
+  --color-emerald-100: #c8ecd8;
+  --color-emerald-200: #a5e3c3;
+  --color-emerald-300: #86efac;
+  --color-emerald-500: #0e7a55;
+  --color-emerald-600: #0b6b4a;
+  --color-emerald-700: #0a5c40;
+  --color-emerald-800: #084d35;
 }
 
 html {

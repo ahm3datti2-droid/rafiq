@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Cairo } from "next/font/google";
+import BottomNav from "@/components/BottomNav";
 import "./globals.css";
 
 // Cairo عريض — نفس خط خدمات التل الكبير
@@ -35,36 +36,51 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl">
       <body className={`${cairo.variable} min-h-screen font-sans antialiased`}>
+        {/* شريط علوي أبيض — على طريقة خدمات التل الكبير: يمين الشعار، شمال أيقونات */}
         <header className="sticky top-0 z-40 border-b border-cream-200 bg-white/95 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-coral-500 text-white shadow">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow">
                 <PawMark className="h-6 w-6" />
               </span>
               <span className="leading-tight">
-                <span className="block font-display text-2xl font-black text-coral-600">رفيق</span>
-                <span className="block text-[11px] font-bold text-coral-600">سافر وانت مطمّن، أليفك مع رفيق</span>
+                <span className="block font-display text-2xl font-black text-ink">رفيق</span>
+                <span className="block text-[11px] font-bold text-muted">استضافة مؤقتة للقطط والكلاب</span>
               </span>
             </Link>
-            <nav className="hidden items-center gap-1 lg:flex">
-              {NAV.map((item) => (
-                <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-sm font-bold text-ink hover:bg-coral-50 hover:text-coral-700">
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
             <div className="flex items-center gap-2">
-              <Link href="/register" className="hidden rounded-full bg-coral-500 px-4 py-2 text-sm font-extrabold text-white shadow hover:bg-coral-600 sm:inline-block">
-                سجّل كعميل
+              <Link href="/hosts" aria-label="بحث" className="flex h-11 w-11 items-center justify-center rounded-full bg-cream-100 text-ink hover:bg-cream-200">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" className="h-5 w-5" aria-hidden>
+                  <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+                </svg>
               </Link>
-              <Link href="/new-pet" className="rounded-full bg-coral-500 px-4 py-2 text-sm font-extrabold text-white shadow hover:bg-coral-600">
-                اعرض حيوانك
+              <Link href="/register" aria-label="حسابي" className="flex h-11 w-11 items-center justify-center rounded-full bg-cream-100 text-ink hover:bg-cream-200">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" className="h-5 w-5" aria-hidden>
+                  <circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" />
+                </svg>
               </Link>
+              <details className="relative">
+                <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full bg-cream-100 text-ink hover:bg-cream-200 [&::-webkit-details-marker]:hidden" aria-label="القائمة">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" className="h-5 w-5" aria-hidden>
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                  </svg>
+                </summary>
+                <nav className="absolute left-0 top-12 w-64 rounded-3xl bg-white p-2 shadow-xl ring-1 ring-cream-200">
+                  {NAV.map((item) => (
+                    <Link key={item.href} href={item.href} className="block rounded-2xl px-4 py-3 text-sm font-extrabold text-ink hover:bg-cream-100">
+                      {item.label}
+                    </Link>
+                  ))}
+                  <Link href="/admin" className="block rounded-2xl px-4 py-3 text-sm font-extrabold text-ink hover:bg-cream-100">
+                    لوحة الأدمن
+                  </Link>
+                </nav>
+              </details>
             </div>
           </div>
-          <nav className="flex gap-1 overflow-x-auto border-t border-cream-100 px-4 py-2 lg:hidden">
+          <nav className="mx-auto hidden max-w-6xl items-center gap-1 px-4 pb-2 lg:flex">
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} className="shrink-0 rounded-full bg-cream-100 px-3 py-1.5 text-xs font-bold text-ink">
+              <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-sm font-bold text-ink hover:bg-cream-100 hover:text-emerald-700">
                 {item.label}
               </Link>
             ))}
@@ -73,7 +89,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <main className="mx-auto min-h-[60vh] max-w-6xl px-4 py-6">{children}</main>
 
-        <footer className="mt-12 border-t border-cream-200 bg-white text-ink">
+        <BottomNav />
+
+        <footer className="mt-12 border-t border-cream-200 bg-white pb-24 text-ink lg:pb-0">
           <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-4">
             <div>
               <p className="flex items-center gap-2 font-display text-xl font-black">
