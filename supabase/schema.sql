@@ -240,3 +240,19 @@ drop policy if exists "daily_updates_delete" on public.daily_updates;
 create policy "daily_updates_delete" on public.daily_updates for delete to anon, authenticated using (true);
 
 -- لا توجد أي بيانات تجريبية في هذا الملف — عمداً.
+
+-- ---------- صلاحيات PostgREST (GRANTs) ----------
+-- RLS وحدها لا تكفي: PostgREST (واجهة الـ API التي يناديها الموقع بمفتاح anon)
+-- يحتاج GRANT صريحاً على الجداول حتى يصل إليها أصلاً. بدون هذه الصلاحيات
+-- كل قراءة/كتابة من الموقع تفشل بصمت (خطأ 42501 permission denied) حتى لو
+-- سياسات RLS تسمح — وهذا كان سبب فشل التسجيل الحي 2026-11-29
+-- («تعذّر حفظ التسجيل») رغم أن فحص SQL Editor أظهر الجداول فاضية وسليمة،
+-- لأن SQL Editor يعمل كمستخدم postgres فيتجاوز RLS والصلاحيات.
+-- هذا الملف آمن للتكرار: GRANT يعيد منح نفس الصلاحية دون ضرر.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.customers to anon, authenticated;
+grant select, insert, update, delete on public.hosts to anon, authenticated;
+grant select, insert, update, delete on public.pets to anon, authenticated;
+grant select, insert, update, delete on public.bookings to anon, authenticated;
+grant select, insert, update, delete on public.reviews to anon, authenticated;
+grant select, insert, update, delete on public.daily_updates to anon, authenticated;

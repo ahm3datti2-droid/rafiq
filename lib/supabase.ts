@@ -254,9 +254,13 @@ export async function insertCustomerToSupabase(
       })
       .select()
       .single();
-    if (error || !data) return null;
+    if (error || !data) {
+      if (error) console.error("[supabase] insert customers failed:", error.message, "code:", error.code, error.details ?? "");
+      return null;
+    }
     return customerRowToCustomer(data as CustomerRow);
-  } catch {
+  } catch (e) {
+    console.error("[supabase] insert customers threw:", e);
     return null;
   }
 }
