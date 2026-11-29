@@ -75,8 +75,8 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* ===== الهيرو — أخضر زمردي غامق بنقاط، على طريقة خدمات التل الكبير ===== */}
-      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-emerald-600 via-emerald-700 to-emerald-800 text-white shadow-xl">
+      {/* ===== الهيرو — أزرق تلجي غامق بنقاط، على طريقة خدمات التل الكبير ===== */}
+      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-blue-600 via-blue-700 to-blue-800 text-white shadow-xl">
         <div
           aria-hidden
           className="absolute inset-0 opacity-100"
@@ -89,7 +89,7 @@ export default function HomePage() {
           <h1 className="font-display text-4xl font-black leading-[1.25] text-white! sm:text-5xl sm:leading-[1.25]">
             سافر وانت مطمّن،
             <br />
-            أليفك مع <span className="text-emerald-300!">رفيق</span>
+            أليفك مع <span className="text-blue-200!">رفيق</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base font-bold leading-relaxed text-white">
             قطط وكلاب تستضاف في بيوت مضيفين موثّقين في كل مصر — بالبطاقة والعنوان والعقد والدفع الآمن.
@@ -98,10 +98,10 @@ export default function HomePage() {
           {/* شريط بحث أبيض */}
           <form onSubmit={search} className="mt-8">
             <div className="mb-3 flex gap-2">
-              <button type="button" onClick={() => setTab("hosts")} className={`flex-1 rounded-full py-2.5 text-base font-extrabold sm:flex-none sm:px-6 ${tab === "hosts" ? "bg-white text-emerald-700" : "bg-white/25 text-white! ring-1 ring-white/50"}`}>
+              <button type="button" onClick={() => setTab("hosts")} className={`flex-1 rounded-full py-2.5 text-base font-extrabold sm:flex-none sm:px-6 ${tab === "hosts" ? "bg-white text-blue-700" : "bg-white/25 text-white! ring-1 ring-white/50"}`}>
                 أدوّر على مضيف
               </button>
-              <button type="button" onClick={() => setTab("pets")} className={`flex-1 rounded-full py-2.5 text-base font-extrabold sm:flex-none sm:px-6 ${tab === "pets" ? "bg-white text-emerald-700" : "bg-white/25 text-white! ring-1 ring-white/50"}`}>
+              <button type="button" onClick={() => setTab("pets")} className={`flex-1 rounded-full py-2.5 text-base font-extrabold sm:flex-none sm:px-6 ${tab === "pets" ? "bg-white text-blue-700" : "bg-white/25 text-white! ring-1 ring-white/50"}`}>
                 أدوّر على حيوان أستضيفه
               </button>
             </div>
@@ -121,7 +121,7 @@ export default function HomePage() {
                   <option value="dog">كلاب</option>
                 </select>
               </label>
-              <button type="submit" className="rounded-full bg-emerald-600 px-8 py-3 text-base font-extrabold text-white! shadow hover:bg-emerald-700">
+              <button type="submit" className="rounded-full bg-blue-600 px-8 py-3 text-base font-extrabold text-white! shadow hover:bg-blue-700">
                 ابحث
               </button>
             </div>
@@ -138,7 +138,7 @@ export default function HomePage() {
 
           {/* أزرار رئيسية */}
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/new-pet" className="rounded-full bg-sunny-500 px-7 py-3.5 text-base font-black text-ink shadow-lg hover:bg-sunny-200">
+            <Link href="/new-pet" className="rounded-full bg-blue-600 px-7 py-3.5 text-base font-black text-white! shadow-lg hover:bg-blue-700">
               اعرض حيوانك
             </Link>
             <Link href="/become-host" className="rounded-full border-2 border-white/70 px-7 py-3.5 text-base font-black text-white hover:bg-white/10">
@@ -159,12 +159,12 @@ export default function HomePage() {
       </section>
 
       {/* ===== دلوقتي في رفيق — بطاقة حية ===== */}
-      <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200 sm:p-6">
+      <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ice-200 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <h2 className="flex items-center gap-2 font-display text-lg font-black text-ink sm:text-xl">
             <span className="relative flex h-3 w-3">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint-500 opacity-60" />
-              <span className="relative inline-flex h-3 w-3 rounded-full bg-mint-500" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-500 opacity-60" />
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-sky-500" />
             </span>
             دلوقتي في رفيق
           </h2>
@@ -181,7 +181,7 @@ export default function HomePage() {
       <section className="mt-12">
         <div className="flex items-end justify-between gap-3">
           <h2 className="font-display text-2xl font-black text-ink sm:text-3xl">مضيفون موثّقون</h2>
-          <Link href="/hosts" className="text-base font-bold text-emerald-600 hover:underline">شوف كل المضيفين ←</Link>
+          <Link href="/hosts" className="text-base font-bold text-blue-600 hover:underline">شوف كل المضيفين ←</Link>
         </div>
         <div className="mt-5">
           {!loaded ? (
@@ -206,7 +206,7 @@ export default function HomePage() {
       <section className="mt-12">
         <div className="flex items-end justify-between gap-3">
           <h2 className="font-display text-2xl font-black text-ink sm:text-3xl">حيوانات محتاجة استضافة</h2>
-          <Link href="/pets" className="text-base font-bold text-emerald-600 hover:underline">شوف كل الحيوانات ←</Link>
+          <Link href="/pets" className="text-base font-bold text-blue-600 hover:underline">شوف كل الحيوانات ←</Link>
         </div>
         <div className="mt-5">
           {!loaded ? (
@@ -233,16 +233,16 @@ export default function HomePage() {
         <p className="mt-1 text-base font-bold text-muted">ثلاث خطوات بس، وتبدأ.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {STEPS.map((s) => (
-            <div key={s.n} className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-cream-200">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-600 font-display text-lg font-black text-white">{s.n}</span>
+            <div key={s.n} className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ice-200">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 font-display text-lg font-black text-white">{s.n}</span>
               <p className="mt-4 font-display text-lg font-black text-ink">{s.t}</p>
               <p className="mt-1 text-base leading-relaxed text-muted">{s.d}</p>
             </div>
           ))}
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-mint-50 p-5 ring-1 ring-mint-100">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-sky-50 p-5 ring-1 ring-sky-100">
           <p className="font-extrabold text-ink">بتحب الحيوانات وعايز تكسب من الاستضافة من غير التزام دائم؟</p>
-          <Link href="/become-host" className="rounded-full bg-emerald-600 px-6 py-3 text-base font-extrabold text-white hover:bg-emerald-700">
+          <Link href="/become-host" className="rounded-full bg-blue-600 px-6 py-3 text-base font-extrabold text-white hover:bg-blue-700">
             ابقى مضيف
           </Link>
         </div>
@@ -252,12 +252,12 @@ export default function HomePage() {
       <section className="mt-12">
         <div className="flex items-end justify-between gap-3">
           <h2 className="font-display text-2xl font-black text-ink sm:text-3xl">الضمانات — أساس رفيق</h2>
-          <Link href="/guarantees" className="text-base font-bold text-emerald-600 hover:underline">اعرف التفاصيل ←</Link>
+          <Link href="/guarantees" className="text-base font-bold text-blue-600 hover:underline">اعرف التفاصيل ←</Link>
         </div>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {GUARANTEES.map((g) => (
-            <div key={g.t} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-mint-100 font-display text-base font-black text-emerald-700">✓</span>
+            <div key={g.t} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ice-200">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 font-display text-base font-black text-blue-700">✓</span>
               <p className="mt-3 font-display font-black text-ink">{g.t}</p>
               <p className="mt-1 text-base leading-relaxed text-muted">{g.d}</p>
             </div>
@@ -266,13 +266,13 @@ export default function HomePage() {
       </section>
 
       {/* ===== (هـ) دعوة أخيرة ===== */}
-      <section className="mt-12 overflow-hidden rounded-[2rem] bg-gradient-to-b from-emerald-600 to-emerald-800 px-6 py-10 text-center text-white shadow-xl sm:px-10">
+      <section className="mt-12 overflow-hidden rounded-[2rem] bg-gradient-to-b from-blue-600 to-blue-800 px-6 py-10 text-center text-white shadow-xl sm:px-10">
         <h2 className="font-display text-2xl font-black text-white! sm:text-3xl">حيوانك يستاهل بيت تاني آمن وانت مسافر</h2>
         <p className="mx-auto mt-2 max-w-xl text-base font-bold leading-relaxed text-white">
           سجّل كعميل في دقيقة، وبعدها اعرض حيوانك أو ابقى مضيف — كل حجز محمي بالبطاقة والعنوان والعقد والدفع الآمن.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/register" className="rounded-full bg-sunny-500 px-7 py-3 text-base font-black text-ink shadow-lg hover:bg-sunny-200">سجّل كعميل</Link>
+          <Link href="/register" className="rounded-full bg-blue-600 px-7 py-3 text-base font-black text-white! shadow-lg hover:bg-blue-700">سجّل كعميل</Link>
           <Link href="/guarantees" className="rounded-full border-2 border-white/70 px-7 py-3 text-base font-black text-white hover:bg-white/10">اقرأ الضمانات</Link>
         </div>
       </section>

@@ -8,7 +8,7 @@ import { GOVERNORATES } from "@/lib/data";
 import { getPetsAsync } from "@/lib/store";
 import { PHOTOS } from "@/lib/photos";
 
-const inputCls = "mt-1 w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-base text-ink";
+const inputCls = "mt-1 w-full rounded-xl border border-ice-200 bg-white px-3 py-2.5 text-base text-ink";
 
 export default function PetsPage() {
   const [pets, setPets] = useState<Pet[]>([]);
@@ -46,7 +46,7 @@ export default function PetsPage() {
         أصحابها مسافرين أو مشغولين فترة محددة، ومحتاجين بيت آمن يهتم بيهم لحد ما يرجعوا.
       </p>
 
-      <div className="mt-5 grid gap-3 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-cream-200 sm:grid-cols-3">
+      <div className="mt-5 grid gap-3 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-ice-200 sm:grid-cols-3">
         <label className="block">
           <span className="text-sm font-bold text-muted">المحافظة</span>
           <select value={gov} onChange={(e) => setGov(e.target.value)} className={inputCls}>

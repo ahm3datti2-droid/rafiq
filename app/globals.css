@@ -24,46 +24,35 @@
   --font-display: "Amiri", "Cairo", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Amiri", "Cairo", ui-sans-serif, system-ui, sans-serif;
 
-  /* رفيق — ألوان قوية مشبعة وعالية التباين، مش باهتة: أبيض دافئ + برتقالي مرجاني حي + أخضر نعناعي عميق + أصفر ذهبي + وردي حي */
-  --color-cream-50: #fffdf8;
-  --color-cream-100: #fff3e6;
-  --color-cream-200: #ffe3c2;
-  --color-cream-300: #ffd0a0;
+  /* رفيق — ثيم تلجي أزرق وأبيض: خلفية ثلجية زرقاء فاتحة + أزرق عميق
+     واضح للهيرو والأزرار + سماوي فاتح للمسات، ونص كحلي غامق جداً —
+     لا أخضر ولا أصفر ولا مرجاني ولا وردي في الموقع */
+  --color-ice-50: #f4faff;
+  --color-ice-100: #eaf5ff;
+  --color-ice-200: #dff0fe;
+  --color-ice-300: #bfe3fb;
 
-  --color-coral-50: #fff0e8;
-  --color-coral-100: #ffe0d0;
-  --color-coral-500: #ff5a1f;
-  --color-coral-600: #f04e23;
-  --color-coral-700: #d63e14;
+  /* أزرق عميق — الهيرو والأزرار الرئيسية والعناوين المميزة */
+  --color-blue-50: #eaf5ff;
+  --color-blue-100: #dff0fe;
+  --color-blue-200: #bfe3fb;
+  --color-blue-300: #7cc4f5;
+  --color-blue-500: #1280d6;
+  --color-blue-600: #0b5fa5;
+  --color-blue-700: #084c85;
+  --color-blue-800: #0a3d68;
 
-  --color-mint-50: #e6f7f0;
-  --color-mint-100: #c8f0e0;
-  --color-mint-200: #2dd4a8;
-  --color-mint-500: #14b88a;
-  --color-mint-700: #0e9f7a;
+  /* سماوي فاتح — شارات التوثيق والحالات والخلفيات الخفيفة */
+  --color-sky-50: #eaf5ff;
+  --color-sky-100: #dff0fe;
+  --color-sky-200: #bfe3fb;
+  --color-sky-300: #7cc4f5;
+  --color-sky-500: #1280d6;
+  --color-sky-700: #084c85;
 
-  --color-sunny-100: #fff3c4;
-  --color-sunny-200: #ffe28a;
-  --color-sunny-500: #ffb800;
-  --color-sunny-700: #7a4d00;
-
-  --color-pink-50: #fff0f5;
-  --color-pink-100: #ffd6e2;
-  --color-pink-500: #e75480;
-
-  /* نص بني غامق جداً — لا يوجد أي نص باهت أو رمادي في الموقع */
-  --color-ink: #241611;
-  --color-muted: #5c3d2e;
-
-  /* أخضر زمردي غامق — هيرو وشريط البحث السفلي على طريقة خدمات التل الكبير */
-  --color-emerald-50: #e9f7ef;
-  --color-emerald-100: #c8ecd8;
-  --color-emerald-200: #a5e3c3;
-  --color-emerald-300: #86efac;
-  --color-emerald-500: #0e7a55;
-  --color-emerald-600: #0b6b4a;
-  --color-emerald-700: #0a5c40;
-  --color-emerald-800: #084d35;
+  /* نص كحلي غامق جداً — لا يوجد أي نص باهت أو رمادي في الموقع */
+  --color-ink: #0f2a44;
+  --color-muted: #33506e;
 }
 
 html {
@@ -75,12 +64,12 @@ html {
  * في Tailwind v4 أي CSS غير مُطبَّق (unlayered) يتغلّب على كلاسات الأدوات
  * (utilities) مهما كانت خصوصيتها — ولهذا كان `h1 { color: ink }` و
  * `button { color: ink }` يحوّلان عنوان الهيرو الأبيض وكل الأزرار البيضاء
- * إلى بني غامق على الخلفيات الخضراء/المرجانية. داخل @layer base تبقى
+ * إلى كحلي غامق على الخلفيات الزرقاء. داخل @layer base تبقى
  * هذه القواعد افتراضياً فقط، وكلاسات مثل text-white تتغلّب عليها.
  */
 @layer base {
   body {
-    background-color: var(--color-cream-50);
+    background-color: var(--color-ice-50);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 1.125rem;
@@ -104,13 +93,13 @@ html {
   }
 
   input::placeholder, textarea::placeholder {
-    color: #5c3d2e;
+    color: #33506e;
     opacity: 1;
     font-weight: 700;
   }
 
   ::selection {
-    background: var(--color-coral-600);
+    background: var(--color-blue-600);
     color: #fff;
   }
 }

@@ -18,14 +18,14 @@ export default function FaqPage() {
       <p className="mt-1 text-base text-muted">كل اللي محتاج تعرفه قبل أول استضافة في رفيق.</p>
       <div className="mt-6 space-y-3">
         {FAQS.map((f) => (
-          <details key={f.q} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
+          <details key={f.q} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ice-200">
             <summary className="cursor-pointer font-display font-black text-ink">{f.q}</summary>
             <p className="mt-2 text-base leading-relaxed text-muted">{f.a}</p>
           </details>
         ))}
       </div>
       <p className="mt-6 text-base text-muted">
-        سؤال تاني؟ <Link href="/contact" className="font-bold text-coral-600 underline">تواصل معنا</Link>
+        سؤال تاني؟ <Link href="/contact" className="font-bold text-blue-600 underline">تواصل معنا</Link>
       </p>
     </div>
   );

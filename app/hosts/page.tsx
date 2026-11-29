@@ -8,7 +8,7 @@ import { GOVERNORATES } from "@/lib/data";
 import { getHostsAsync } from "@/lib/store";
 import { PHOTOS } from "@/lib/photos";
 
-const inputCls = "mt-1 w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-base text-ink";
+const inputCls = "mt-1 w-full rounded-xl border border-ice-200 bg-white px-3 py-2.5 text-base text-ink";
 
 export default function HostsPage() {
   const [hosts, setHosts] = useState<Host[]>([]);
@@ -48,7 +48,7 @@ export default function HostsPage() {
         مضيفون في كل محافظات مصر، موثّقين بالبطاقة والعنوان. اختار الأقرب ليك والأنسب لحيوانك.
       </p>
 
-      <div className="mt-5 grid gap-3 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-cream-200 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-5 grid gap-3 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-ice-200 sm:grid-cols-2 lg:grid-cols-4">
         <label className="block">
           <span className="text-sm font-bold text-muted">المحافظة</span>
           <select value={gov} onChange={(e) => setGov(e.target.value)} className={inputCls}>
@@ -69,7 +69,7 @@ export default function HostsPage() {
           <input type="number" min={0} value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="مثال: 150" className={inputCls} />
         </label>
         <label className="mt-5 flex cursor-pointer items-center gap-2 text-base font-bold text-ink">
-          <input type="checkbox" checked={verifiedOnly} onChange={(e) => setVerifiedOnly(e.target.checked)} className="h-4 w-4 accent-[#FF7A59]" />
+          <input type="checkbox" checked={verifiedOnly} onChange={(e) => setVerifiedOnly(e.target.checked)} className="h-4 w-4 accent-[#0B5FA5]" />
           موثّق بطاقة وعنوان فقط
         </label>
       </div>

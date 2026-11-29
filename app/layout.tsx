@@ -35,10 +35,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ar" dir="rtl">
       <body className="min-h-screen font-sans antialiased">
         {/* شريط علوي أبيض — على طريقة خدمات التل الكبير: يمين الشعار، شمال أيقونات */}
-        <header className="sticky top-0 z-40 border-b border-cream-200 bg-white/95 backdrop-blur">
+        <header className="sticky top-0 z-40 border-b border-ice-200 bg-white/95 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-white shadow">
                 <PawMark className="h-6 w-6" />
               </span>
               <span className="leading-tight">
@@ -47,29 +47,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
             </Link>
             <div className="flex items-center gap-2">
-              <Link href="/hosts" aria-label="بحث" className="flex h-11 w-11 items-center justify-center rounded-full bg-cream-100 text-ink hover:bg-cream-200">
+              <Link href="/hosts" aria-label="بحث" className="flex h-11 w-11 items-center justify-center rounded-full bg-ice-100 text-ink hover:bg-ice-200">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" className="h-5 w-5" aria-hidden>
                   <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
                 </svg>
               </Link>
-              <Link href="/register" aria-label="حسابي" className="flex h-11 w-11 items-center justify-center rounded-full bg-cream-100 text-ink hover:bg-cream-200">
+              <Link href="/register" aria-label="حسابي" className="flex h-11 w-11 items-center justify-center rounded-full bg-ice-100 text-ink hover:bg-ice-200">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" className="h-5 w-5" aria-hidden>
                   <circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" />
                 </svg>
               </Link>
               <details className="relative">
-                <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full bg-cream-100 text-ink hover:bg-cream-200 [&::-webkit-details-marker]:hidden" aria-label="القائمة">
+                <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full bg-ice-100 text-ink hover:bg-ice-200 [&::-webkit-details-marker]:hidden" aria-label="القائمة">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" className="h-5 w-5" aria-hidden>
                     <path d="M4 7h16M4 12h16M4 17h16" />
                   </svg>
                 </summary>
-                <nav className="absolute left-0 top-12 w-64 rounded-3xl bg-white p-2 shadow-xl ring-1 ring-cream-200">
+                <nav className="absolute left-0 top-12 w-64 rounded-3xl bg-white p-2 shadow-xl ring-1 ring-ice-200">
                   {NAV.map((item) => (
-                    <Link key={item.href} href={item.href} className="block rounded-2xl px-4 py-3 text-base font-extrabold text-ink hover:bg-cream-100">
+                    <Link key={item.href} href={item.href} className="block rounded-2xl px-4 py-3 text-base font-extrabold text-ink hover:bg-ice-100">
                       {item.label}
                     </Link>
                   ))}
-                  <Link href="/admin" className="block rounded-2xl px-4 py-3 text-base font-extrabold text-ink hover:bg-cream-100">
+                  <Link href="/admin" className="block rounded-2xl px-4 py-3 text-base font-extrabold text-ink hover:bg-ice-100">
                     لوحة الأدمن
                   </Link>
                 </nav>
@@ -78,7 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <nav className="mx-auto hidden max-w-6xl items-center gap-1 px-4 pb-2 lg:flex">
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-base font-bold text-ink hover:bg-cream-100 hover:text-emerald-700">
+              <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-base font-bold text-ink hover:bg-ice-100 hover:text-blue-700">
                 {item.label}
               </Link>
             ))}
@@ -89,11 +89,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <BottomNav />
 
-        <footer className="mt-12 border-t border-cream-200 bg-white pb-24 text-ink lg:pb-0">
+        <footer className="mt-12 border-t border-ice-200 bg-white pb-24 text-ink lg:pb-0">
           <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-4">
             <div>
               <p className="flex items-center gap-2 font-display text-xl font-black">
-                <PawMark className="h-6 w-6 text-coral-700" /> رفيق
+                <PawMark className="h-6 w-6 text-blue-700" /> رفيق
               </p>
               <p className="mt-2 text-base leading-relaxed text-muted">
                 استضافة مؤقتة للقطط والكلاب في بيت مضيف موثّق، في كل محافظات مصر.
@@ -102,19 +102,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div>
               <p className="font-display font-black">المنصة</p>
               <ul className="mt-2 space-y-1.5 text-base text-muted">
-                <li><Link href="/hosts" className="hover:text-coral-600">تصفّح المضيفين</Link></li>
-                <li><Link href="/pets" className="hover:text-coral-600">حيوانات محتاجة استضافة</Link></li>
-                <li><Link href="/register" className="hover:text-coral-600">سجّل كعميل</Link></li>
-                <li><Link href="/bookings" className="hover:text-coral-600">حجوزاتي</Link></li>
+                <li><Link href="/hosts" className="hover:text-blue-600">تصفّح المضيفين</Link></li>
+                <li><Link href="/pets" className="hover:text-blue-600">حيوانات محتاجة استضافة</Link></li>
+                <li><Link href="/register" className="hover:text-blue-600">سجّل كعميل</Link></li>
+                <li><Link href="/bookings" className="hover:text-blue-600">حجوزاتي</Link></li>
               </ul>
             </div>
             <div>
               <p className="font-display font-black">الثقة والأمان</p>
               <ul className="mt-2 space-y-1.5 text-base text-muted">
-                <li><Link href="/guarantees" className="hover:text-coral-600">الضمانات</Link></li>
-                <li><Link href="/about" className="hover:text-coral-600">عن رفيق</Link></li>
-                <li><Link href="/faq" className="hover:text-coral-600">الأسئلة الشائعة</Link></li>
-                <li><Link href="/contact" className="hover:text-coral-600">تواصل معنا</Link></li>
+                <li><Link href="/guarantees" className="hover:text-blue-600">الضمانات</Link></li>
+                <li><Link href="/about" className="hover:text-blue-600">عن رفيق</Link></li>
+                <li><Link href="/faq" className="hover:text-blue-600">الأسئلة الشائعة</Link></li>
+                <li><Link href="/contact" className="hover:text-blue-600">تواصل معنا</Link></li>
               </ul>
             </div>
             <div>
@@ -124,7 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </p>
             </div>
           </div>
-          <p className="border-t border-cream-200 py-4 text-center text-sm text-muted">
+          <p className="border-t border-ice-200 py-4 text-center text-sm text-muted">
             رفيق © 2026 — عمولة المنصة 10% من سعر الاستضافة • جميع الحقوق محفوظة
           </p>
         </footer>

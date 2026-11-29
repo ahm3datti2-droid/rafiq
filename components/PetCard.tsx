@@ -8,12 +8,12 @@ export default function PetCard({ pet }: { pet: Pet }) {
   return (
     <Link
       href={`/pets/${pet.id}`}
-      className="block overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-cream-200 transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-coral-500/40"
+      className="block overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-ice-200 transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-blue-500/40"
     >
       <div className="relative">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img} alt={pet.name} className="h-48 w-full object-cover" loading="lazy" />
-        <span className="absolute right-3 top-3 rounded-full bg-pink-100 px-3 py-1 text-base font-extrabold text-ink shadow ring-1 ring-pink-500/40">
+        <span className="absolute right-3 top-3 rounded-full bg-sky-100 px-3 py-1 text-base font-extrabold text-ink shadow ring-1 ring-sky-500/40">
           {typeLabel(pet.type)} — {pet.breed}
         </span>
       </div>
@@ -25,7 +25,7 @@ export default function PetCard({ pet }: { pet: Pet }) {
               {pet.governorate} — {pet.city} • {pet.age} • {pet.gender}
             </p>
           </div>
-          <span className="shrink-0 rounded-full bg-coral-50 px-2 py-1 text-base font-extrabold text-coral-700 ring-1 ring-coral-100">
+          <span className="shrink-0 rounded-full bg-blue-50 px-2 py-1 text-base font-extrabold text-blue-700 ring-1 ring-blue-100">
             {pet.dailyBudget} ج.م / اليوم
           </span>
         </div>

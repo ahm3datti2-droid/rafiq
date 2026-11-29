@@ -6,7 +6,7 @@ import type { Host } from "@/lib/types";
 import { addBookingAsync, getLocalCustomer } from "@/lib/store";
 import { newId } from "@/lib/store";
 
-const inputCls = "mt-1 w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-base text-ink";
+const inputCls = "mt-1 w-full rounded-xl border border-ice-200 bg-white px-3 py-2.5 text-base text-ink";
 
 export default function BookingForm({ host }: { host: Host }) {
   const [from, setFrom] = useState(host.availableFrom || "");
@@ -64,19 +64,19 @@ export default function BookingForm({ host }: { host: Host }) {
 
   if (done) {
     return (
-      <div className="rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-cream-200">
+      <div className="rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-ice-200">
         <h2 className="font-display text-xl font-black text-ink">طلبك اتبعت للمضيف</h2>
         <p className="mt-2 text-base leading-relaxed text-muted">
           طلب استضافة {petName} عند {host.name} بانتظار تأكيد المضيف.
           الفلوس بتتحجز عند رفيق ومبتوصلش للمضيف غير بعد انتهاء الاستضافة سليمة.
         </p>
-        <Link href="/bookings" className="mt-4 inline-block rounded-full bg-coral-500 px-5 py-2.5 text-base font-extrabold text-white">تابع حجوزاتي</Link>
+        <Link href="/bookings" className="mt-4 inline-block rounded-full bg-blue-500 px-5 py-2.5 text-base font-extrabold text-white">تابع حجوزاتي</Link>
       </div>
     );
   }
 
   return (
-    <form onSubmit={submit} className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-cream-200">
+    <form onSubmit={submit} className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ice-200">
       <h2 className="font-display text-xl font-black text-ink">اطلب استضافة</h2>
       <p className="mt-1 text-base text-muted">
         {host.pricePerDay} ج.م / اليوم • عمولة رفيق 10% • الدفع بيتحجز لحد نهاية الاستضافة.
@@ -117,17 +117,17 @@ export default function BookingForm({ host }: { host: Host }) {
         </label>
       </div>
       {calc && (
-        <div className="mt-4 rounded-2xl bg-cream-50 p-4 text-base">
+        <div className="mt-4 rounded-2xl bg-ice-50 p-4 text-base">
           <p className="flex justify-between"><span className="text-muted">{calc.days} يوم × {host.pricePerDay} ج.م</span><b>{calc.subtotal} ج.م</b></p>
           <p className="mt-1 flex justify-between"><span className="text-muted">عمولة رفيق (10%)</span><b>{calc.commission} ج.م</b></p>
-          <p className="mt-2 flex justify-between border-t border-cream-200 pt-2 font-display text-base font-bold"><span>الإجمالي</span><span>{calc.total} ج.م</span></p>
+          <p className="mt-2 flex justify-between border-t border-ice-200 pt-2 font-display text-base font-bold"><span>الإجمالي</span><span>{calc.total} ج.م</span></p>
         </div>
       )}
       {error && <p className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-base font-bold text-red-700 ring-1 ring-red-200">{error}</p>}
-      <button disabled={busy || !calc} className="mt-4 w-full rounded-full bg-coral-500 py-3 text-base font-extrabold text-white shadow hover:bg-coral-600 disabled:opacity-60">
+      <button disabled={busy || !calc} className="mt-4 w-full rounded-full bg-blue-500 py-3 text-base font-extrabold text-white shadow hover:bg-blue-600 disabled:opacity-60">
         {busy ? "جارٍ الإرسال..." : "ابعت طلب الحجز"}
       </button>
-      <p className="mt-2 text-center text-sm text-muted">لو مش مسجّل كعميل، سجّل من <Link href="/register" className="font-bold text-coral-600 underline">هنا</Link> الأول عشان طلبك يتربط بحسابك.</p>
+      <p className="mt-2 text-center text-sm text-muted">لو مش مسجّل كعميل، سجّل من <Link href="/register" className="font-bold text-blue-600 underline">هنا</Link> الأول عشان طلبك يتربط بحسابك.</p>
     </form>
   );
 }

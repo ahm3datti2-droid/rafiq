@@ -42,30 +42,30 @@ export default function BottomNav() {
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-cream-200 bg-white shadow-[0_-4px_24px_rgba(36,22,17,0.10)] lg:hidden" aria-label="التنقل السفلي">
+    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-ice-200 bg-white shadow-[0_-4px_24px_rgba(15,42,68,0.10)] lg:hidden" aria-label="التنقل السفلي">
       <div className="mx-auto grid max-w-lg grid-cols-5 items-end px-2 pb-2 pt-1">
-        <Link href={ITEMS[0].href} className={`flex flex-col items-center gap-0.5 py-1 text-sm font-extrabold ${isActive(ITEMS[0].href) ? "text-emerald-600" : "text-muted"}`}>
+        <Link href={ITEMS[0].href} className={`flex flex-col items-center gap-0.5 py-1 text-sm font-extrabold ${isActive(ITEMS[0].href) ? "text-blue-600" : "text-muted"}`}>
           <Icon name={ITEMS[0].icon} className="h-6 w-6" />
           {ITEMS[0].label}
         </Link>
-        <Link href={ITEMS[1].href} className={`flex flex-col items-center gap-0.5 py-1 text-sm font-extrabold ${isActive(ITEMS[1].href) ? "text-emerald-600" : "text-muted"}`}>
+        <Link href={ITEMS[1].href} className={`flex flex-col items-center gap-0.5 py-1 text-sm font-extrabold ${isActive(ITEMS[1].href) ? "text-blue-600" : "text-muted"}`}>
           <Icon name={ITEMS[1].icon} className="h-6 w-6" />
           {ITEMS[1].label}
         </Link>
         {/* زر البحث الدائري في المنتصف — على طريقة التل الكبير */}
         <Link href="/hosts" aria-label="بحث" className="flex flex-col items-center">
-          <span className="-mt-7 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg ring-4 ring-white">
+          <span className="-mt-7 flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg ring-4 ring-white">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" className="h-7 w-7" aria-hidden>
               <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
             </svg>
           </span>
           <span className="mt-0.5 text-sm font-extrabold text-ink">بحث</span>
         </Link>
-        <Link href={ITEMS[2].href} className={`flex flex-col items-center gap-0.5 py-1 text-sm font-extrabold ${isActive(ITEMS[2].href) ? "text-emerald-600" : "text-muted"}`}>
+        <Link href={ITEMS[2].href} className={`flex flex-col items-center gap-0.5 py-1 text-sm font-extrabold ${isActive(ITEMS[2].href) ? "text-blue-600" : "text-muted"}`}>
           <Icon name={ITEMS[2].icon} className="h-6 w-6" />
           {ITEMS[2].label}
         </Link>
-        <Link href={ITEMS[3].href} className={`flex flex-col items-center gap-0.5 py-1 text-sm font-extrabold ${isActive(ITEMS[3].href) ? "text-emerald-600" : "text-muted"}`}>
+        <Link href={ITEMS[3].href} className={`flex flex-col items-center gap-0.5 py-1 text-sm font-extrabold ${isActive(ITEMS[3].href) ? "text-blue-600" : "text-muted"}`}>
           <Icon name={ITEMS[3].icon} className="h-6 w-6" />
           {ITEMS[3].label}
         </Link>
