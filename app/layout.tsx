@@ -12,10 +12,11 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
 };
 
-const NAV = [
+const NAV: { href: string; label: string; login?: boolean }[] = [
   { href: "/hosts", label: "المضيفون" },
   { href: "/pets", label: "حيوانات محتاجة استضافة" },
   { href: "/register", label: "سجّل كعميل" },
+  { href: "/admin", label: "تسجيل الدخول", login: true },
   { href: "/new-pet", label: "اعرض حيوانك" },
   { href: "/become-host", label: "ابقى مضيف" },
   { href: "/bookings", label: "حجوزاتي" },
@@ -65,20 +66,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </summary>
                 <nav className="absolute left-0 top-12 w-64 rounded-3xl bg-white p-2 shadow-xl ring-1 ring-ice-200">
                   {NAV.map((item) => (
-                    <Link key={item.href} href={item.href} className="block rounded-2xl px-4 py-3 text-base font-semibold text-ink hover:bg-ice-100">
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={
+                        item.login
+                          ? "mt-1 block rounded-2xl bg-blue-600 px-4 py-3 text-center text-base font-semibold text-white hover:bg-blue-700"
+                          : "block rounded-2xl px-4 py-3 text-base font-semibold text-ink hover:bg-ice-100"
+                      }
+                    >
                       {item.label}
                     </Link>
                   ))}
-                  <Link href="/admin" className="block rounded-2xl px-4 py-3 text-base font-semibold text-ink hover:bg-ice-100">
-                    لوحة الأدمن
-                  </Link>
                 </nav>
               </details>
             </div>
           </div>
           <nav className="mx-auto hidden max-w-6xl items-center gap-1 px-4 pb-2 lg:flex">
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-base font-bold text-ink hover:bg-ice-100 hover:text-blue-700">
+              <Link
+                key={item.href}
+                href={item.href}
+                className={
+                  item.login
+                    ? "rounded-full bg-blue-600 px-4 py-2 text-base font-bold text-white hover:bg-blue-700"
+                    : "rounded-full px-3 py-2 text-base font-bold text-ink hover:bg-ice-100 hover:text-blue-700"
+                }
+              >
                 {item.label}
               </Link>
             ))}
@@ -105,6 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <li><Link href="/hosts" className="hover:text-blue-600">تصفّح المضيفين</Link></li>
                 <li><Link href="/pets" className="hover:text-blue-600">حيوانات محتاجة استضافة</Link></li>
                 <li><Link href="/register" className="hover:text-blue-600">سجّل كعميل</Link></li>
+                <li><Link href="/admin" className="font-bold text-blue-700 hover:text-blue-600">تسجيل الدخول</Link></li>
                 <li><Link href="/bookings" className="hover:text-blue-600">حجوزاتي</Link></li>
               </ul>
             </div>

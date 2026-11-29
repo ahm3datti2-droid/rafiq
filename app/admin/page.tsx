@@ -16,6 +16,7 @@ import {
 
 const ADMIN_EMAIL = "ahm3datti2@gmail.com";
 const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "";
+const ADMIN_SESSION_KEY = "rafiq-admin-authed";
 
 type Tab = "overview" | "customers" | "hosts" | "pets" | "bookings" | "reviews";
 
@@ -82,6 +83,15 @@ export default function AdminPage() {
     setLoaded(true);
   }
 
+  // استعادة جلسة الأدمن المحفوظة (دخول من القائمة يفتح اللوحة مباشرة)
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(ADMIN_SESSION_KEY) === "1") setAuthed(true);
+    } catch {
+      // تجاهل — التخزين المحلي غير متاح
+    }
+  }, []);
+
   useEffect(() => {
     if (authed) loadAll();
   }, [authed]);
@@ -93,11 +103,27 @@ export default function AdminPage() {
       return;
     }
     if (email.trim().toLowerCase() === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+      try {
+        localStorage.setItem(ADMIN_SESSION_KEY, "1");
+      } catch {
+        // تجاهل — التخزين المحلي غير متاح
+      }
       setAuthed(true);
       setLoginError("");
     } else {
       setLoginError("البريد أو كلمة السر غير صحيحة.");
     }
+  }
+
+  function logout() {
+    try {
+      localStorage.removeItem(ADMIN_SESSION_KEY);
+    } catch {
+      // تجاهل — التخزين المحلي غير متاح
+    }
+    setAuthed(false);
+    setEmail("");
+    setPassword("");
   }
 
   async function act(table: string, id: string, patch: Record<string, unknown> | null, label: string) {
@@ -158,7 +184,10 @@ export default function AdminPage() {
           <h1 className="font-display text-3xl font-bold text-ink">لوحة أدمن رفيق</h1>
           <p className="mt-1 text-base text-muted">كل البيانات من Supabase مباشرة — لا توجد بيانات تجريبية.</p>
         </div>
-        <button onClick={loadAll} className="rounded-full bg-blue-600 px-5 py-2.5 text-base font-semibold text-white hover:bg-blue-700">تحديث البيانات</button>
+        <div className="flex gap-2">
+          <button onClick={loadAll} className="rounded-full bg-blue-600 px-5 py-2.5 text-base font-semibold text-white hover:bg-blue-700">تحديث البيانات</button>
+          <button onClick={logout} className="rounded-full bg-white px-5 py-2.5 text-base font-semibold text-red-700 ring-1 ring-red-200 hover:bg-red-50">تسجيل الخروج</button>
+        </div>
       </div>
 
       <div className="mt-5 flex gap-2 overflow-x-auto pb-1">
