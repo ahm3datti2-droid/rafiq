@@ -9,7 +9,8 @@
 -- بعدها ضع في Vercel (مشروع rafiq):
 --   NEXT_PUBLIC_SUPABASE_URL=https://gonwnriwcnequxsppskl.supabase.co
 --   NEXT_PUBLIC_SUPABASE_ANON_KEY=<مفتاح anon من Settings → API — لا يُكتب هنا أبداً>
---   NEXT_PUBLIC_ADMIN_PASSWORD=<كلمة سر لوحة الأدمن — لا تُكتب هنا أبداً>
+--   (دخول الأدمن الآن بحساب Supabase Auth معلَّم is_admin — كلمة سر
+--   NEXT_PUBLIC_ADMIN_PASSWORD القديمة لم تعد مستخدمة.)
 -- ملحوظة: مخطط Cloudflare D1 القديم في db/schema.sql (SQLite) ملغى بقرار
 -- أحمد 2026-11-29، ولا يعمل على Postgres — هذا الملف هو المعتمد.
 
@@ -19,6 +20,8 @@ create extension if not exists pgcrypto;
 
 create table if not exists public.customers (
   id uuid primary key default gen_random_uuid(),
+  auth_user_id uuid unique references auth.users(id) on delete cascade,
+  is_admin boolean not null default false,
   full_name text not null,
   phone text not null unique,
   email text,
@@ -138,6 +141,12 @@ create table if not exists public.daily_updates (
 -- ---------- أعمدة جديدة على جداول قديمة (آمنة للتكرار) ----------
 
 do $$ begin
+  if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'customers' and column_name = 'auth_user_id') then
+    alter table public.customers add column auth_user_id uuid unique references auth.users(id) on delete cascade;
+  end if;
+  if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'customers' and column_name = 'is_admin') then
+    alter table public.customers add column is_admin boolean not null default false;
+  end if;
   if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'hosts' and column_name = 'customer_id') then
     alter table public.hosts add column customer_id uuid references public.customers(id);
   end if;
@@ -158,6 +167,7 @@ end $$;
 -- ---------- الفهارس ----------
 
 create index if not exists idx_customers_phone on public.customers(phone);
+create index if not exists idx_customers_auth_user on public.customers(auth_user_id);
 create index if not exists idx_customers_governorate on public.customers(governorate);
 create index if not exists idx_hosts_governorate on public.hosts(governorate);
 create index if not exists idx_hosts_status on public.hosts(status);
@@ -171,15 +181,16 @@ create index if not exists idx_bookings_customer on public.bookings(customer_id)
 create index if not exists idx_reviews_host on public.reviews(host_id);
 create index if not exists idx_daily_updates_booking on public.daily_updates(booking_id);
 
--- ---------- Row Level Security ----------
--- القراءة عامة للقوائم، والإضافة مفتوحة للمجهول (anon) لأن الموقع بلا تسجيل دخول
--- بحساب في النسخة الأولى — نفس سلوك النماذج الحالية.
--- سياسات update/delete موجودة لأن لوحة الأدمن (/admin) تعمل بمفتاح anon نفسه
--- بعد بوابة دخول بالبريد وكلمة السر: بدونها الأدمن مش هيقدر يعتمد أو يحذف.
--- مقايضة أمنية معروفة: أي حد معاه مفتاح anon يقدر تقنياً ينادي update/delete
--- مباشرة — الحل النهائي (في مرحلة لاحقة) هو Supabase Auth + service_role
--- على خادم، أو نقل إدارة الأدمن لخادم API. لحد ما يحصل ده، لا تنشر مفتاح anon
--- في أي مكان غير الكود العام للموقع.
+-- ---------- Row Level Security (حسابات Supabase Auth — 2026-11-29) ----------
+-- الدخول بحساب (بريد + كلمة سر) عبر Supabase Auth؛ تأكيد البريد مغلق.
+-- القراءة العامة تبقى مفتوحة للدليل فقط (hosts/pets/reviews/daily_updates).
+-- customers: كل مستخدم يرى/يعدّل صفه هو فقط (مع منع تغيير is_admin و
+-- auth_user_id من سياسة التعديل الخاصة به)؛ الأدمن يرى/يعدّل الكل.
+-- hosts/pets: الكتابة لصاحب الصف أو الأدمن فقط. bookings: كل طرف
+-- (صاحب الحيوان أو المضيف) يرى حجوزاته هو فقط. daily_updates: الإضافة
+-- لطرفي الحجز فقط. الحذف للأدمن فقط (عدا hosts/pets: صاحبهما أيضاً).
+-- ملحوظة: كلمة سر الأدمن القديمة (NEXT_PUBLIC_ADMIN_PASSWORD) لم تعد
+-- مستخدمة — دخول /admin الآن بحساب Supabase Auth معلَّم is_admin.
 alter table public.customers enable row level security;
 alter table public.hosts enable row level security;
 alter table public.pets enable row level security;
@@ -187,57 +198,158 @@ alter table public.bookings enable row level security;
 alter table public.reviews enable row level security;
 alter table public.daily_updates enable row level security;
 
-drop policy if exists "customers_read" on public.customers;
-create policy "customers_read" on public.customers for select to anon, authenticated using (true);
-drop policy if exists "customers_insert" on public.customers;
-create policy "customers_insert" on public.customers for insert to anon, authenticated with check (true);
-drop policy if exists "customers_update" on public.customers;
-create policy "customers_update" on public.customers for update to anon, authenticated using (true) with check (true);
-drop policy if exists "customers_delete" on public.customers;
-create policy "customers_delete" on public.customers for delete to anon, authenticated using (true);
+-- دوال مساعدة SECURITY DEFINER (تتجاوز RLS فلا يحدث استدعاء متكرر)
+create or replace function public.is_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from public.customers
+    where auth_user_id = auth.uid() and is_admin = true
+  );
+$$;
 
-drop policy if exists "hosts_read" on public.hosts;
-create policy "hosts_read" on public.hosts for select to anon, authenticated using (true);
-drop policy if exists "hosts_insert" on public.hosts;
-create policy "hosts_insert" on public.hosts for insert to anon, authenticated with check (true);
-drop policy if exists "hosts_update" on public.hosts;
-create policy "hosts_update" on public.hosts for update to anon, authenticated using (true) with check (true);
-drop policy if exists "hosts_delete" on public.hosts;
-create policy "hosts_delete" on public.hosts for delete to anon, authenticated using (true);
+create or replace function public.my_customer_id() returns uuid
+language sql stable security definer set search_path = public as $$
+  select id from public.customers where auth_user_id = auth.uid() limit 1;
+$$;
 
-drop policy if exists "pets_read" on public.pets;
-create policy "pets_read" on public.pets for select to anon, authenticated using (true);
-drop policy if exists "pets_insert" on public.pets;
-create policy "pets_insert" on public.pets for insert to anon, authenticated with check (true);
-drop policy if exists "pets_update" on public.pets;
-create policy "pets_update" on public.pets for update to anon, authenticated using (true) with check (true);
-drop policy if exists "pets_delete" on public.pets;
-create policy "pets_delete" on public.pets for delete to anon, authenticated using (true);
+grant execute on function public.is_admin() to anon, authenticated;
+grant execute on function public.my_customer_id() to anon, authenticated;
 
-drop policy if exists "bookings_read" on public.bookings;
-create policy "bookings_read" on public.bookings for select to anon, authenticated using (true);
-drop policy if exists "bookings_insert" on public.bookings;
-create policy "bookings_insert" on public.bookings for insert to anon, authenticated with check (true);
-drop policy if exists "bookings_update" on public.bookings;
-create policy "bookings_update" on public.bookings for update to anon, authenticated using (true) with check (true);
-drop policy if exists "bookings_delete" on public.bookings;
-create policy "bookings_delete" on public.bookings for delete to anon, authenticated using (true);
+-- customers
+drop policy if exists "customers_select_own" on public.customers;
+create policy "customers_select_own" on public.customers for select to authenticated
+  using (auth.uid() = auth_user_id or public.is_admin());
+drop policy if exists "customers_insert_self" on public.customers;
+create policy "customers_insert_self" on public.customers for insert to authenticated
+  with check (auth_user_id = auth.uid());
+drop policy if exists "customers_update_own" on public.customers;
+create policy "customers_update_own" on public.customers for update to authenticated
+  using (auth.uid() = auth_user_id)
+  with check (auth_user_id = auth.uid() and is_admin = false);
+drop policy if exists "customers_update_admin" on public.customers;
+create policy "customers_update_admin" on public.customers for update to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+drop policy if exists "customers_delete_admin" on public.customers;
+create policy "customers_delete_admin" on public.customers for delete to authenticated
+  using (public.is_admin());
 
-drop policy if exists "reviews_read" on public.reviews;
-create policy "reviews_read" on public.reviews for select to anon, authenticated using (true);
-drop policy if exists "reviews_insert" on public.reviews;
-create policy "reviews_insert" on public.reviews for insert to anon, authenticated with check (true);
-drop policy if exists "reviews_update" on public.reviews;
-create policy "reviews_update" on public.reviews for update to anon, authenticated using (true) with check (true);
-drop policy if exists "reviews_delete" on public.reviews;
-create policy "reviews_delete" on public.reviews for delete to anon, authenticated using (true);
+-- hosts (القراءة عامة)
+drop policy if exists "hosts_select_public" on public.hosts;
+create policy "hosts_select_public" on public.hosts for select to anon, authenticated using (true);
+drop policy if exists "hosts_insert_own" on public.hosts;
+create policy "hosts_insert_own" on public.hosts for insert to authenticated
+  with check (customer_id = public.my_customer_id() or public.is_admin());
+drop policy if exists "hosts_update_own" on public.hosts;
+create policy "hosts_update_own" on public.hosts for update to authenticated
+  using (customer_id = public.my_customer_id() or public.is_admin())
+  with check (customer_id = public.my_customer_id() or public.is_admin());
+drop policy if exists "hosts_delete_own" on public.hosts;
+create policy "hosts_delete_own" on public.hosts for delete to authenticated
+  using (customer_id = public.my_customer_id() or public.is_admin());
 
-drop policy if exists "daily_updates_read" on public.daily_updates;
-create policy "daily_updates_read" on public.daily_updates for select to anon, authenticated using (true);
-drop policy if exists "daily_updates_insert" on public.daily_updates;
-create policy "daily_updates_insert" on public.daily_updates for insert to anon, authenticated with check (true);
-drop policy if exists "daily_updates_delete" on public.daily_updates;
-create policy "daily_updates_delete" on public.daily_updates for delete to anon, authenticated using (true);
+-- pets (القراءة عامة)
+drop policy if exists "pets_select_public" on public.pets;
+create policy "pets_select_public" on public.pets for select to anon, authenticated using (true);
+drop policy if exists "pets_insert_own" on public.pets;
+create policy "pets_insert_own" on public.pets for insert to authenticated
+  with check (customer_id = public.my_customer_id() or public.is_admin());
+drop policy if exists "pets_update_own" on public.pets;
+create policy "pets_update_own" on public.pets for update to authenticated
+  using (customer_id = public.my_customer_id() or public.is_admin())
+  with check (customer_id = public.my_customer_id() or public.is_admin());
+drop policy if exists "pets_delete_own" on public.pets;
+create policy "pets_delete_own" on public.pets for delete to authenticated
+  using (customer_id = public.my_customer_id() or public.is_admin());
+
+-- bookings (كل طرف يرى حجوزاته فقط)
+drop policy if exists "bookings_select_own" on public.bookings;
+create policy "bookings_select_own" on public.bookings for select to authenticated
+  using (
+    customer_id = public.my_customer_id()
+    or public.is_admin()
+    or exists (
+      select 1 from public.hosts h
+      where h.id = bookings.host_id and h.customer_id = public.my_customer_id()
+    )
+  );
+drop policy if exists "bookings_insert_own" on public.bookings;
+create policy "bookings_insert_own" on public.bookings for insert to authenticated
+  with check (customer_id = public.my_customer_id());
+drop policy if exists "bookings_update_party" on public.bookings;
+create policy "bookings_update_party" on public.bookings for update to authenticated
+  using (
+    customer_id = public.my_customer_id()
+    or public.is_admin()
+    or exists (
+      select 1 from public.hosts h
+      where h.id = bookings.host_id and h.customer_id = public.my_customer_id()
+    )
+  )
+  with check (
+    customer_id = public.my_customer_id()
+    or public.is_admin()
+    or exists (
+      select 1 from public.hosts h
+      where h.id = bookings.host_id and h.customer_id = public.my_customer_id()
+    )
+  );
+drop policy if exists "bookings_delete_admin" on public.bookings;
+create policy "bookings_delete_admin" on public.bookings for delete to authenticated
+  using (public.is_admin());
+
+-- reviews (القراءة عامة)
+drop policy if exists "reviews_select_public" on public.reviews;
+create policy "reviews_select_public" on public.reviews for select to anon, authenticated using (true);
+drop policy if exists "reviews_insert_auth" on public.reviews;
+create policy "reviews_insert_auth" on public.reviews for insert to authenticated with check (true);
+drop policy if exists "reviews_update_admin" on public.reviews;
+create policy "reviews_update_admin" on public.reviews for update to authenticated
+  using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "reviews_delete_admin" on public.reviews;
+create policy "reviews_delete_admin" on public.reviews for delete to authenticated
+  using (public.is_admin());
+
+-- daily_updates (القراءة عامة، الإضافة لطرفي الحجز)
+drop policy if exists "daily_updates_select_public" on public.daily_updates;
+create policy "daily_updates_select_public" on public.daily_updates for select to anon, authenticated using (true);
+drop policy if exists "daily_updates_insert_party" on public.daily_updates;
+create policy "daily_updates_insert_party" on public.daily_updates for insert to authenticated
+  with check (
+    public.is_admin()
+    or exists (
+      select 1 from public.bookings b
+      where b.id = booking_id
+      and (
+        b.customer_id = public.my_customer_id()
+        or exists (
+          select 1 from public.hosts h
+          where h.id = b.host_id and h.customer_id = public.my_customer_id()
+        )
+      )
+    )
+  );
+drop policy if exists "daily_updates_update_admin" on public.daily_updates;
+create policy "daily_updates_update_admin" on public.daily_updates for update to authenticated
+  using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "daily_updates_delete_admin" on public.daily_updates;
+create policy "daily_updates_delete_admin" on public.daily_updates for delete to authenticated
+  using (public.is_admin());
+
+-- باكت تخزين صور الحيوانات والمضيفين (قراءة عامة، رفع صور فقط)
+insert into storage.buckets (id, name, public)
+values ('pet-photos', 'pet-photos', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "pet_photos_read" on storage.objects;
+create policy "pet_photos_read" on storage.objects for select to anon, authenticated
+  using (bucket_id = 'pet-photos');
+drop policy if exists "pet_photos_upload" on storage.objects;
+create policy "pet_photos_upload" on storage.objects for insert to anon, authenticated
+  with check (bucket_id = 'pet-photos' and name ~* '\.(jpg|jpeg|png|webp|gif)$');
+drop policy if exists "pet_photos_admin_delete" on storage.objects;
+create policy "pet_photos_admin_delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'pet-photos' and public.is_admin());
 
 -- لا توجد أي بيانات تجريبية في هذا الملف — عمداً.
 
@@ -256,3 +368,12 @@ grant select, insert, update, delete on public.pets to anon, authenticated;
 grant select, insert, update, delete on public.bookings to anon, authenticated;
 grant select, insert, update, delete on public.reviews to anon, authenticated;
 grant select, insert, update, delete on public.daily_updates to anon, authenticated;
+
+grant usage on schema storage to anon, authenticated;
+grant select, insert, update, delete on storage.objects to anon, authenticated;
+grant select on storage.buckets to anon, authenticated;
+
+-- تعليم صف الأدمن (بريد ahm3d.atti2@gmail.com بصيغتيه) — 0 صفوف إن لم يوجد بعد،
+-- أعد تشغيل هذه الجملة وحدها بعد إنشاء حساب الأدمن من /register.
+update public.customers set is_admin = true
+where lower(email) in ('ahm3d.atti2@gmail.com', 'ahm3datti2@gmail.com');

@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useCurrentCustomer } from "@/lib/auth";
 
 const ITEMS = [
   { href: "/", label: "الرئيسية", icon: "home" },
   { href: "/hosts", label: "المضيفون", icon: "grid" },
   { href: "/pets", label: "الحيوانات", icon: "paw" },
-  { href: "/register", label: "حسابي", icon: "user" },
 ] as const;
 
 function Icon({ name, className }: { name: string; className?: string }) {
@@ -38,8 +38,12 @@ function Icon({ name, className }: { name: string; className?: string }) {
 
 export default function BottomNav() {
   const pathname = usePathname();
+  const { customer } = useCurrentCustomer();
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+
+  // «حسابي»: الضيف يروح لصفحة الدخول، والمسجّل يروح لحجوزاته.
+  const accountHref = customer ? "/bookings" : "/login";
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-ice-200 bg-white shadow-[0_-4px_24px_rgba(15,42,68,0.10)] lg:hidden" aria-label="التنقل السفلي">
@@ -65,9 +69,9 @@ export default function BottomNav() {
           <Icon name={ITEMS[2].icon} className="h-6 w-6" />
           {ITEMS[2].label}
         </Link>
-        <Link href={ITEMS[3].href} className={`flex flex-col items-center gap-0.5 py-1 text-sm font-semibold ${isActive(ITEMS[3].href) ? "text-blue-600" : "text-muted"}`}>
-          <Icon name={ITEMS[3].icon} className="h-6 w-6" />
-          {ITEMS[3].label}
+        <Link href={accountHref} className={`flex flex-col items-center gap-0.5 py-1 text-sm font-semibold ${isActive(accountHref) ? "text-blue-600" : "text-muted"}`}>
+          <Icon name="user" className="h-6 w-6" />
+          حسابي
         </Link>
       </div>
     </nav>

@@ -1,17 +1,19 @@
+// التسجيل كمضيف — يتطلب تسجيل الدخول، وبيانات العميل تتاخد من الحساب.
+// لو كان نوع الحساب «صاحب حيوان» فقط، يتحول إلى «صاحب حيوان ومضيف» تلقائياً.
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import CustomerFields, { emptyCustomer, type CustomerFormState } from "@/components/CustomerFields";
-import { addHostAsync, getLocalCustomer, registerCustomerAsync } from "@/lib/store";
-import { isSupabaseConfigured } from "@/lib/supabase";
-import { newId } from "@/lib/store";
+import PhotoUpload from "@/components/PhotoUpload";
+import { addHostAsync, newId } from "@/lib/store";
+import { useRequireLogin } from "@/lib/auth";
+import { isSupabaseConfigured, updateRecordInSupabase } from "@/lib/supabase";
 import type { Host } from "@/lib/types";
 
 const inputCls = "mt-1 w-full rounded-xl border border-ice-200 bg-white px-3 py-2.5 text-base text-ink";
 
 export default function BecomeHostPage() {
-  const [customer, setCustomer] = useState<CustomerFormState>({ ...emptyCustomer, userType: "host" });
+  const { customer, loading } = useRequireLogin("/become-host");
   const [price, setPrice] = useState("");
   const [area, setArea] = useState("");
   const [homeType, setHomeType] = useState("شقة");
@@ -29,30 +31,14 @@ export default function BecomeHostPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    const c = getLocalCustomer();
-    if (c) {
-      setCustomer({
-        fullName: c.fullName, phone: c.phone, email: c.email,
-        userType: "host", governorate: c.governorate, city: c.city,
-        address: c.address, idLast4: c.idLast4,
-      });
-    }
-  }, []);
-
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (!customer) return;
     setError("");
     setBusy(true);
-    const savedCustomer = await registerCustomerAsync({ ...customer, userType: customer.userType === "owner" ? "both" : customer.userType });
-    if (!savedCustomer && isSupabaseConfigured) {
-      setBusy(false);
-      setError("تعذّر حفظ بيانات العميل — اتأكد من رقم الموبايل وحاول تاني.");
-      return;
-    }
     const host: Host = {
       id: newId("host"),
-      customerId: savedCustomer?.id,
+      customerId: customer.id,
       name: customer.fullName,
       governorate: customer.governorate,
       city: customer.city,
@@ -79,11 +65,22 @@ export default function BecomeHostPage() {
     const saved = await addHostAsync(host);
     setBusy(false);
     if (!saved) {
-      setError("تعذّر حفظ ملف المضيف — قاعدة البيانات لسه بتتفعل، جرّب تاني بعد دقائق.");
+      setError(
+        isSupabaseConfigured
+          ? "تعذّر حفظ ملف المضيف — حاول تاني بعد دقائق."
+          : "قاعدة البيانات لسه بتتفعل — جرّب تاني بعد دقائق.",
+      );
       return;
+    }
+    // صاحب الحيوان الذي يبقى مضيفاً يتحول نوع حسابه إلى «الاثنان».
+    if (customer.userType === "owner") {
+      await updateRecordInSupabase("customers", customer.id, { user_type: "both" });
     }
     setDone(true);
   }
+
+  if (loading) return <p className="py-10 text-center text-muted">جارٍ التحميل...</p>;
+  if (!customer) return <p className="py-10 text-center text-muted">جارٍ تحويلك لصفحة الدخول...</p>;
 
   if (done) {
     return (
@@ -102,14 +99,10 @@ export default function BecomeHostPage() {
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-bold text-ink">ابقى مضيف في رفيق</h1>
       <p className="mt-1 text-base leading-relaxed text-muted">
-        سجّل بياناتك كمضيف — بياناتك بتتحفظ كعميل أولاً، وبعدها ملف المضيف بيروح للمراجعة
-        والتوثيق بالبطاقة والعنوان قبل ما يظهر لصاحب الحيوان.
+        سجّل بياناتك كمضيف — ملف المضيف بيروح للمراجعة والتوثيق بالبطاقة والعنوان قبل ما يظهر
+        لصاحب الحيوان. بياناتك (الاسم والموبايل والمحافظة) متاخدة من حسابك {customer.fullName}.
       </p>
       <form onSubmit={submit} className="mt-6 space-y-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ice-200">
-        <div>
-          <h2 className="font-display font-bold text-blue-700">بياناتك كعميل</h2>
-          <div className="mt-3"><CustomerFields value={customer} onChange={(p) => setCustomer({ ...customer, ...p })} showUserType={false} /></div>
-        </div>
         <div>
           <h2 className="font-display font-bold text-blue-700">ملف المضيف</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -139,14 +132,12 @@ export default function BecomeHostPage() {
               <span className="text-sm font-bold text-muted">متاح إلى تاريخ *</span>
               <input required type="date" value={to} onChange={(e) => setTo(e.target.value)} className={inputCls} />
             </label>
-            <label className="block">
-              <span className="text-sm font-bold text-muted">رابط صورة شخصية (اختياري)</span>
-              <input dir="ltr" type="url" value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} placeholder="https://..." className={inputCls} />
-            </label>
-            <label className="block">
-              <span className="text-sm font-bold text-muted">رابط صورة البيت (اختياري)</span>
-              <input dir="ltr" type="url" value={homePhotoUrl} onChange={(e) => setHomePhotoUrl(e.target.value)} placeholder="https://..." className={inputCls} />
-            </label>
+            <div className="col-span-2">
+              <PhotoUpload label="صورة شخصية (اختياري)" folder="hosts" value={photoUrl} onChange={setPhotoUrl} />
+            </div>
+            <div className="col-span-2">
+              <PhotoUpload label="صورة البيت (اختياري)" folder="hosts" value={homePhotoUrl} onChange={setHomePhotoUrl} />
+            </div>
             <label className="col-span-2 flex items-center gap-2 text-base font-bold text-ink">
               <input type="checkbox" checked={acceptsCats} onChange={(e) => setAcceptsCats(e.target.checked)} className="h-4 w-4 accent-[#0A5CB8]" /> أقبل القطط
             </label>

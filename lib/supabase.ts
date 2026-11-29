@@ -17,6 +17,8 @@ export const supabase: SupabaseClient | null = isSupabaseConfigured
 
 type CustomerRow = {
   id: string;
+  auth_user_id: string | null;
+  is_admin: boolean;
   full_name: string;
   phone: string;
   email: string | null;
@@ -33,6 +35,8 @@ type CustomerRow = {
 export function customerRowToCustomer(row: CustomerRow): Customer {
   return {
     id: row.id,
+    authUserId: row.auth_user_id || undefined,
+    isAdmin: Boolean(row.is_admin),
     fullName: row.full_name,
     phone: row.phone,
     email: row.email || "",
@@ -220,10 +224,14 @@ export async function fetchCustomersFromSupabase(): Promise<Customer[] | null> {
   }
 }
 
-export async function findCustomerByPhone(phone: string): Promise<Customer | null> {
+export async function findCustomerByAuthId(authUserId: string): Promise<Customer | null> {
+  return fetchCustomerByAuthId(authUserId);
+}
+
+export async function fetchCustomerByAuthId(authUserId: string): Promise<Customer | null> {
   if (!supabase) return null;
   try {
-    const { data, error } = await supabase.from("customers").select("*").eq("phone", phone.trim()).maybeSingle();
+    const { data, error } = await supabase.from("customers").select("*").eq("auth_user_id", authUserId).maybeSingle();
     if (error || !data) return null;
     return customerRowToCustomer(data as CustomerRow);
   } catch {
@@ -232,15 +240,18 @@ export async function findCustomerByPhone(phone: string): Promise<Customer | nul
 }
 
 export async function insertCustomerToSupabase(
-  c: Omit<Customer, "id" | "createdAt" | "idVerified" | "verificationStatus">,
+  c: Omit<Customer, "id" | "createdAt" | "idVerified" | "verificationStatus" | "authUserId" | "isAdmin">,
+  authUserId: string,
 ): Promise<Customer | null> {
   if (!supabase) return null;
-  const existing = await findCustomerByPhone(c.phone);
+  // إن كان له صف مربوط بحسابه أصلاً (إعادة تسجيل)، أرجعه بدل إنشاء مكرر.
+  const existing = await fetchCustomerByAuthId(authUserId);
   if (existing) return existing;
   try {
     const { data, error } = await supabase
       .from("customers")
       .insert({
+        auth_user_id: authUserId,
         full_name: c.fullName,
         phone: c.phone.trim(),
         email: c.email || null,
@@ -300,6 +311,26 @@ export async function fetchBookingsFromSupabase(): Promise<Booking[] | null> {
   if (!supabase) return null;
   try {
     const { data, error } = await supabase.from("bookings").select("*").order("created_at", { ascending: false });
+    if (error || !data) return null;
+    const hosts = await fetchHostsFromSupabase();
+    const names = new Map((hosts || []).map((h) => [h.id, h.name]));
+    return (data as BookingRow[]).map((b) => bookingRowToBooking(b, names.get(b.host_id || "") || ""));
+  } catch {
+    return null;
+  }
+}
+
+// حجوزات عميل واحد فقط — تُستخدم في صفحة «حجوزاتي» بعد الدخول.
+// سياسات RLS تفرض نفس القيد على الخادم، فلا يرى المستخدم حجوزات غيره
+// حتى لو نادى الـ API مباشرة.
+export async function fetchMyBookingsFromSupabase(customerId: string): Promise<Booking[] | null> {
+  if (!supabase) return null;
+  try {
+    const { data, error } = await supabase
+      .from("bookings")
+      .select("*")
+      .eq("customer_id", customerId)
+      .order("created_at", { ascending: false });
     if (error || !data) return null;
     const hosts = await fetchHostsFromSupabase();
     const names = new Map((hosts || []).map((h) => [h.id, h.name]));
@@ -458,6 +489,27 @@ export async function insertBookingToSupabase(booking: Omit<Booking, "id" | "cre
 }
 
 // ---------- إدارة (لوحة الأدمن — Supabase مباشرة) ----------
+
+// رفع صورة إلى باكت pet-photos العام، ويرجع رابطها العام.
+// يحتاج باكت pet-photos وسياسات التخزين من supabase/auth-migration.sql.
+export async function uploadPetPhoto(file: File, folder: "pets" | "hosts"): Promise<string | null> {
+  if (!supabase) return null;
+  try {
+    const rawExt = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const ext = ["jpg", "jpeg", "png", "webp", "gif"].includes(rawExt) ? rawExt : "jpg";
+    const path = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const { error } = await supabase.storage.from("pet-photos").upload(path, file, { cacheControl: "3600", upsert: false });
+    if (error) {
+      console.error("[supabase] upload pet-photos failed:", error.message);
+      return null;
+    }
+    const { data } = supabase.storage.from("pet-photos").getPublicUrl(path);
+    return data.publicUrl;
+  } catch (e) {
+    console.error("[supabase] upload pet-photos threw:", e);
+    return null;
+  }
+}
 
 export async function deleteRecordFromSupabase(table: string, id: string): Promise<boolean> {
   if (!supabase) return false;

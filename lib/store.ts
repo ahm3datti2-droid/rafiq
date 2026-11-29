@@ -128,9 +128,10 @@ export async function getPetByIdAsync(id: string): Promise<Pet | null> {
 }
 
 export async function registerCustomerAsync(
-  c: Omit<Customer, "id" | "createdAt" | "idVerified" | "verificationStatus">,
+  c: Omit<Customer, "id" | "createdAt" | "idVerified" | "verificationStatus" | "authUserId" | "isAdmin">,
+  authUserId: string,
 ): Promise<Customer | null> {
-  const saved = await insertCustomerToSupabase(c);
+  const saved = await insertCustomerToSupabase(c, authUserId);
   if (saved) {
     saveLocalCustomer(saved);
     return saved;

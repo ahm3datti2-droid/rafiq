@@ -1,3 +1,5 @@
+// حجوزاتي — تتطلب تسجيل الدخول، وتعرض حجوزات الحساب المسجّل فقط.
+// لا يوجد بحث برقم موبايل: سياسات RLS تمنع رؤية حجوزات أي حساب آخر.
 "use client";
 
 import { useEffect, useState } from "react";
@@ -5,7 +7,8 @@ import Link from "next/link";
 import EmptyState from "@/components/EmptyState";
 import type { Booking, BookingStatus } from "@/lib/types";
 import { formatDate, typeLabel } from "@/lib/data";
-import { getBookingsAsync, setBookingStatus } from "@/lib/store";
+import { useRequireLogin } from "@/lib/auth";
+import { fetchMyBookingsFromSupabase, updateRecordInSupabase } from "@/lib/supabase";
 import { PHOTOS } from "@/lib/photos";
 
 const STATUS_LABEL: Record<BookingStatus, string> = {
@@ -23,41 +26,39 @@ const STATUS_STYLE: Record<BookingStatus, string> = {
 };
 
 export default function BookingsPage() {
+  const { customer, loading } = useRequireLogin("/bookings");
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loaded, setLoaded] = useState(false);
-  const [phone, setPhone] = useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    getBookingsAsync().then((list) => {
-      setBookings(list);
+    if (!customer) return;
+    fetchMyBookingsFromSupabase(customer.id).then((list) => {
+      setBookings(list || []);
       setLoaded(true);
     });
-  }, []);
+  }, [customer]);
 
-  function change(id: string, status: BookingStatus) {
-    setBookingStatus(id, status);
+  async function change(id: string, status: BookingStatus) {
+    const ok = await updateRecordInSupabase("bookings", id, { status });
+    if (!ok) {
+      setError("تعذّر تحديث حالة الحجز — حاول تاني.");
+      return;
+    }
     setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status } : b)));
   }
 
-  const visible = phone.trim()
-    ? bookings.filter((b) => b.ownerPhone.replace(/\s/g, "") === phone.trim().replace(/\s/g, ""))
-    : bookings;
-
+  if (loading || !customer) return <p className="py-10 text-center text-muted">جارٍ تحميل الحجوزات...</p>;
   if (!loaded) return <p className="py-10 text-center text-muted">جارٍ تحميل الحجوزات...</p>;
 
   return (
     <div>
       <h1 className="font-display text-3xl font-bold text-ink">حجوزاتي</h1>
       <p className="mt-1 text-base text-muted">
-        طلبات الاستضافة الخاصة بيك. الفلوس بتتحجز عند رفيق ومبتوصلش للمضيف غير بعد انتهاء الاستضافة سليمة.
+        طلبات الاستضافة الخاصة بحسابك ({customer.fullName}). الفلوس بتتحجز عند رفيق ومبتوصلش للمضيف غير بعد انتهاء الاستضافة سليمة.
       </p>
-      <div className="mt-4 max-w-sm">
-        <label className="block">
-          <span className="text-sm font-bold text-muted">اعرض حجوزات رقم موبايل معين (اختياري)</span>
-          <input dir="ltr" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01xxxxxxxxx" className="mt-1 w-full rounded-xl border border-ice-200 bg-white px-3 py-2.5 text-base text-ink" />
-        </label>
-      </div>
-      {visible.length === 0 ? (
+      {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-base font-bold text-red-700 ring-1 ring-red-200">{error}</p>}
+      {bookings.length === 0 ? (
         <div className="mt-6">
           <EmptyState
             title="لسه مفيش حجوزات"
@@ -70,7 +71,7 @@ export default function BookingsPage() {
         </div>
       ) : (
         <div className="mt-5 space-y-4">
-          {visible.map((b) => (
+          {bookings.map((b) => (
             <div key={b.id} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ice-200">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>

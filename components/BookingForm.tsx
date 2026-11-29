@@ -1,20 +1,21 @@
+// نموذج طلب استضافة من صفحة المضيف — يتطلب تسجيل الدخول.
+// الاسم والموبايل متاخدان من الحساب المسجّل دخوله، وطلب الحجز يتربط بيه.
 "use client";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Host } from "@/lib/types";
-import { addBookingAsync, getLocalCustomer } from "@/lib/store";
-import { newId } from "@/lib/store";
+import { addBookingAsync, newId } from "@/lib/store";
+import { useCurrentCustomer } from "@/lib/auth";
 
 const inputCls = "mt-1 w-full rounded-xl border border-ice-200 bg-white px-3 py-2.5 text-base text-ink";
 
 export default function BookingForm({ host }: { host: Host }) {
+  const { customer, loading } = useCurrentCustomer();
   const [from, setFrom] = useState(host.availableFrom || "");
   const [to, setTo] = useState(host.availableTo || "");
   const [petName, setPetName] = useState("");
   const [petType, setPetType] = useState<"cat" | "dog">("cat");
-  const [ownerName, setOwnerName] = useState("");
-  const [ownerPhone, setOwnerPhone] = useState("");
   const [notes, setNotes] = useState("");
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
@@ -31,18 +32,17 @@ export default function BookingForm({ host }: { host: Host }) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
-    if (!calc) return;
+    if (!calc || !customer) return;
     setBusy(true);
-    const customer = getLocalCustomer();
     const saved = await addBookingAsync({
       id: newId("booking"),
-      customerId: customer?.id,
+      customerId: customer.id,
       hostId: host.id,
       hostName: host.name,
       petName,
       petType,
-      ownerName,
-      ownerPhone,
+      ownerName: customer.fullName,
+      ownerPhone: customer.phone,
       from,
       to,
       days: calc.days,
@@ -56,10 +56,35 @@ export default function BookingForm({ host }: { host: Host }) {
     });
     setBusy(false);
     if (!saved) {
-      setError("تعذّر إرسال طلب الحجز — قاعدة البيانات لسه بتتفعل، جرّب تاني بعد دقائق.");
+      setError("تعذّر إرسال طلب الحجز — حاول تاني بعد دقائق.");
       return;
     }
     setDone(true);
+  }
+
+  if (loading) {
+    return (
+      <div className="rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-ice-200">
+        <p className="text-base text-muted">جارٍ التحميل...</p>
+      </div>
+    );
+  }
+
+  if (!customer) {
+    return (
+      <div className="rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-ice-200">
+        <h2 className="font-display text-xl font-bold text-ink">سجّل دخولك الأول</h2>
+        <p className="mt-2 text-base leading-relaxed text-muted">
+          عشان تبعت طلب استضافة عند {host.name}، لازم يكون عندك حساب في رفيق —
+          الطلب بيتربط بحسابك وبيظهر في «حجوزاتي».
+        </p>
+        <Link href={`/login?next=/hosts/${host.id}`} className="mt-4 inline-block rounded-full bg-blue-600 px-5 py-2.5 text-base font-semibold text-white">تسجيل الدخول</Link>
+        <p className="mt-3 text-base text-muted">
+          مش عندك حساب؟{" "}
+          <Link href="/register" className="font-bold text-blue-600 underline">سجّل كعميل</Link>
+        </p>
+      </div>
+    );
   }
 
   if (done) {
@@ -80,6 +105,9 @@ export default function BookingForm({ host }: { host: Host }) {
       <h2 className="font-display text-xl font-bold text-ink">اطلب استضافة</h2>
       <p className="mt-1 text-base text-muted">
         {host.pricePerDay} ج.م / اليوم • عمولة رفيق 10% • الدفع بيتحجز لحد نهاية الاستضافة.
+      </p>
+      <p className="mt-2 rounded-2xl bg-ice-50 px-4 py-3 text-base text-ink">
+        الطلب باسم <b>{customer.fullName}</b> • <span dir="ltr">{customer.phone}</span>
       </p>
       <div className="mt-4 space-y-3">
         <div className="grid grid-cols-2 gap-3">
@@ -104,14 +132,6 @@ export default function BookingForm({ host }: { host: Host }) {
           </select>
         </label>
         <label className="block">
-          <span className="text-sm font-bold text-muted">اسمك *</span>
-          <input required value={ownerName} onChange={(e) => setOwnerName(e.target.value)} placeholder="اسم صاحب الحيوان" className={inputCls} />
-        </label>
-        <label className="block">
-          <span className="text-sm font-bold text-muted">رقم موبايلك *</span>
-          <input required dir="ltr" type="tel" value={ownerPhone} onChange={(e) => setOwnerPhone(e.target.value)} placeholder="01xxxxxxxxx" className={inputCls} />
-        </label>
-        <label className="block">
           <span className="text-sm font-bold text-muted">ملاحظات للمضيف</span>
           <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="الأكل، الأدوية، العادات..." className={inputCls} />
         </label>
@@ -127,7 +147,6 @@ export default function BookingForm({ host }: { host: Host }) {
       <button disabled={busy || !calc} className="mt-4 w-full rounded-full bg-blue-600 py-3 text-base font-semibold text-white shadow hover:bg-blue-700 disabled:opacity-60">
         {busy ? "جارٍ الإرسال..." : "ابعت طلب الحجز"}
       </button>
-      <p className="mt-2 text-center text-sm text-muted">لو مش مسجّل كعميل، سجّل من <Link href="/register" className="font-bold text-blue-600 underline">هنا</Link> الأول عشان طلبك يتربط بحسابك.</p>
     </form>
   );
 }

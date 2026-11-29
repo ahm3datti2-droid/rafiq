@@ -6,6 +6,7 @@ import { formatDate, formatMoney } from "@/lib/data";
 import {
   deleteRecordFromSupabase,
   fetchBookingsFromSupabase,
+  fetchCustomerByAuthId,
   fetchCustomersFromSupabase,
   fetchHostsFromSupabase,
   fetchPetsFromSupabase,
@@ -13,18 +14,13 @@ import {
   isSupabaseConfigured,
   updateRecordInSupabase,
 } from "@/lib/supabase";
+import { getAuthUser, signInWithAccount, signOutAccount } from "@/lib/auth";
 
-const ADMIN_EMAIL = "ahm3datti2@gmail.com";
-const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "";
-const ADMIN_SESSION_KEY = "rafiq-admin-authed";
-
-// جوجل بيتجاهل النقط في بريد جيميل (ahm3d.atti2 هو نفسه ahm3datti2) —
-// فنشيل النقط من الجزء قبل @ عند المقارنة عشان الدخول يشتغل بالصيغتين.
-function normaliseEmail(v: string) {
-  const [local, domain] = v.trim().toLowerCase().split("@");
-  if (!domain) return v.trim().toLowerCase();
-  return (domain === "gmail.com" ? local.replace(/\./g, "") : local) + "@" + domain;
-}
+// دخول الأدمن الآن بحساب Supabase Auth (بريد + كلمة سر) وليس بكلمة سر
+// متغير بيئة: الجلسة الموثقة هي التي تفتح البيانات، لأن سياسات RLS
+// تمنح الصلاحيات الكاملة فقط لصف عميل معلَّم is_admin=true.
+// إنشاء حساب الأدمن: سجّل من /register ببريد الأدمن، ثم شغّل جملة UPDATE
+// الأخيرة في supabase/auth-migration.sql لتعليمه أدمن.
 
 type Tab = "overview" | "customers" | "hosts" | "pets" | "bookings" | "reviews";
 
@@ -64,6 +60,7 @@ export default function AdminPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authed, setAuthed] = useState(false);
+  const [checking, setChecking] = useState(true);
   const [loginError, setLoginError] = useState("");
   const [tab, setTab] = useState<Tab>("overview");
   const [search, setSearch] = useState("");
@@ -91,44 +88,47 @@ export default function AdminPage() {
     setLoaded(true);
   }
 
-  // استعادة جلسة الأدمن المحفوظة (دخول من القائمة يفتح اللوحة مباشرة)
+  // استعادة جلسة الأدمن: إن كان هناك مستخدم Supabase مسجّل دخوله
+  // وحسابه معلَّم أدمن، ادخل اللوحة مباشرة.
   useEffect(() => {
-    try {
-      if (localStorage.getItem(ADMIN_SESSION_KEY) === "1") setAuthed(true);
-    } catch {
-      // تجاهل — التخزين المحلي غير متاح
-    }
+    (async () => {
+      try {
+        const user = await getAuthUser();
+        if (user) {
+          const c = await fetchCustomerByAuthId(user.id);
+          if (c?.isAdmin) {
+            setAuthed(true);
+            loadAll();
+          }
+        }
+      } catch {
+        // تجاهل — يُعرض نموذج الدخول
+      }
+      setChecking(false);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    if (authed) loadAll();
-  }, [authed]);
-
-  function login(e: React.FormEvent) {
+  async function login(e: React.FormEvent) {
     e.preventDefault();
-    if (!ADMIN_PASSWORD) {
-      setLoginError("لم يتم ضبط كلمة سر الأدمن بعد — ضع NEXT_PUBLIC_ADMIN_PASSWORD في متغيرات بيئة Vercel.");
+    setLoginError("");
+    const res = await signInWithAccount(email, password);
+    if ("error" in res) {
+      setLoginError(res.error);
       return;
     }
-    if (normaliseEmail(email) === normaliseEmail(ADMIN_EMAIL) && password === ADMIN_PASSWORD) {
-      try {
-        localStorage.setItem(ADMIN_SESSION_KEY, "1");
-      } catch {
-        // تجاهل — التخزين المحلي غير متاح
-      }
-      setAuthed(true);
-      setLoginError("");
-    } else {
-      setLoginError("البريد أو كلمة السر غير صحيحة.");
+    if (!res.customer.isAdmin) {
+      await signOutAccount();
+      setLoginError("هذا الحساب ليس حساب أدمن — دخول اللوحة للأدمن فقط.");
+      return;
     }
+    setAuthed(true);
+    setLoginError("");
+    loadAll();
   }
 
-  function logout() {
-    try {
-      localStorage.removeItem(ADMIN_SESSION_KEY);
-    } catch {
-      // تجاهل — التخزين المحلي غير متاح
-    }
+  async function logout() {
+    await signOutAccount();
     setAuthed(false);
     setEmail("");
     setPassword("");
@@ -153,10 +153,13 @@ export default function AdminPage() {
   const filteredBookings = bookings.filter((b) => match(`${b.petName} ${b.ownerName} ${b.ownerPhone} ${b.hostName}`));
 
   if (!authed) {
+    if (checking) {
+      return <p className="py-10 text-center text-muted">جارٍ التحقق من الجلسة...</p>;
+    }
     return (
       <div className="mx-auto max-w-md">
         <h1 className="font-display text-3xl font-bold text-ink">لوحة أدمن رفيق</h1>
-        <p className="mt-1 text-base text-muted">دخول الأدمن محمي — للإدارة فقط.</p>
+        <p className="mt-1 text-base text-muted">دخول الأدمن ببريد وكلمة سر حساب الأدمن في رفيق — للإدارة فقط.</p>
         <form onSubmit={login} className="mt-6 space-y-3 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ice-200">
           <label className="block">
             <span className="text-sm font-bold text-muted">بريد الأدمن</span>

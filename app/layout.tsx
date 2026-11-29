@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AuthNav from "@/components/AuthNav";
 import BottomNav from "@/components/BottomNav";
 import MobileMenu from "@/components/MobileMenu";
 import "./globals.css";
@@ -17,7 +18,6 @@ const NAV: { href: string; label: string; login?: boolean }[] = [
   { href: "/hosts", label: "المضيفون" },
   { href: "/pets", label: "حيوانات محتاجة استضافة" },
   { href: "/register", label: "سجّل كعميل" },
-  { href: "/admin", label: "تسجيل الدخول", login: true },
   { href: "/new-pet", label: "اعرض حيوانك" },
   { href: "/become-host", label: "ابقى مضيف" },
   { href: "/bookings", label: "حجوزاتي" },
@@ -54,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
                 </svg>
               </Link>
-              <Link href="/register" aria-label="حسابي" className="flex h-11 w-11 items-center justify-center rounded-full bg-ice-100 text-ink hover:bg-ice-200">
+              <Link href="/login" aria-label="حسابي" className="flex h-11 w-11 items-center justify-center rounded-full bg-ice-100 text-ink hover:bg-ice-200">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" className="h-5 w-5" aria-hidden>
                   <circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" />
                 </svg>
@@ -67,15 +67,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link
                 key={item.href}
                 href={item.href}
-                className={
-                  item.login
-                    ? "rounded-full bg-blue-600 px-4 py-2 text-base font-bold text-white hover:bg-blue-700"
-                    : "rounded-full px-3 py-2 text-base font-bold text-ink hover:bg-ice-100 hover:text-blue-700"
-                }
+                className="rounded-full px-3 py-2 text-base font-bold text-ink hover:bg-ice-100 hover:text-blue-700"
               >
                 {item.label}
               </Link>
             ))}
+            <AuthNav place="header" />
           </nav>
         </header>
 
@@ -99,7 +96,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <li><Link href="/hosts" className="hover:text-blue-600">تصفّح المضيفين</Link></li>
                 <li><Link href="/pets" className="hover:text-blue-600">حيوانات محتاجة استضافة</Link></li>
                 <li><Link href="/register" className="hover:text-blue-600">سجّل كعميل</Link></li>
-                <li><Link href="/admin" className="font-bold text-blue-700 hover:text-blue-600">تسجيل الدخول</Link></li>
+                <AuthNav place="footer" />
+                <li><Link href="/admin" className="font-bold text-blue-700 hover:text-blue-600">لوحة الأدمن</Link></li>
                 <li><Link href="/bookings" className="hover:text-blue-600">حجوزاتي</Link></li>
               </ul>
             </div>

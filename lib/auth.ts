@@ -1,0 +1,148 @@
+// طبقة الحسابات — Supabase Auth (بريد + كلمة سر) مربوط بصف customers.
+// الجلسة تتحفظ تلقائياً في localStorage بواسطة supabase-js، فالدخول يبقى
+// شغالاً بعد تحديث الصفحة. تأكيد البريد مغلق في المشروع، فالتسجيل ينشئ
+// الجلسة فوراً ثم يُنشئ صف العميل المربوط بـ auth_user_id.
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import type { User } from "@supabase/supabase-js";
+import { fetchCustomerByAuthId, insertCustomerToSupabase, supabase } from "./supabase";
+import { saveLocalCustomer } from "./store";
+import type { Customer } from "./types";
+import type { CustomerFormState } from "@/components/CustomerFields";
+
+export async function getAuthUser(): Promise<User | null> {
+  if (!supabase) return null;
+  try {
+    const { data } = await supabase.auth.getUser();
+    return data.user ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function getCurrentCustomer(): Promise<Customer | null> {
+  const user = await getAuthUser();
+  if (!user) return null;
+  return fetchCustomerByAuthId(user.id);
+}
+
+// هوك واحد لكل الصفحات: يرجع المستخدم + صف العميل + حالة التحميل،
+// ويشترك في تغييرات الجلسة (دخول/خروج) فيتحدّث الواجهة تلقائياً.
+export function useCurrentCustomer() {
+  const [user, setUser] = useState<User | null>(null);
+  const [customer, setCustomer] = useState<Customer | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let alive = true;
+    async function load(u: User | null) {
+      if (!u) {
+        if (alive) {
+          setUser(null);
+          setCustomer(null);
+          setLoading(false);
+        }
+        return;
+      }
+      const c = await fetchCustomerByAuthId(u.id);
+      if (!alive) return;
+      setUser(u);
+      setCustomer(c);
+      setLoading(false);
+    }
+    if (!supabase) {
+      setLoading(false);
+      return;
+    }
+    supabase.auth.getUser().then(({ data }) => load(data.user ?? null));
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => load(session?.user ?? null));
+    return () => {
+      alive = false;
+      sub.subscription.unsubscribe();
+    };
+  }, []);
+
+  return { user, customer, loading };
+}
+
+// هوك للصفحات المحمية: إن لم يكن هناك مستخدم مسجّل دخوله، يحوّل
+// إلى /login مع ?next= ليرجع للصفحة نفسها بعد الدخول.
+export function useRequireLogin(next: string) {
+  const router = useRouter();
+  const state = useCurrentCustomer();
+  useEffect(() => {
+    if (!state.loading && !state.user) {
+      router.replace(`/login?next=${encodeURIComponent(next)}`);
+    }
+  }, [state.loading, state.user, next, router]);
+  return state;
+}
+
+function friendlyAuthError(message: string): string {
+  const m = message.toLowerCase();
+  if (m.includes("already registered") || m.includes("already exists")) return "البريد الإلكتروني ده مسجل قبل كده — سجّل دخولك بدل التسجيل.";
+  if (m.includes("invalid login credentials")) return "البريد أو كلمة السر غير صحيحة.";
+  if (m.includes("password") && m.includes("6")) return "كلمة السر لازم تكون 6 حروف أو أكثر.";
+  if (m.includes("invalid email")) return "صيغة البريد الإلكتروني غير صحيحة.";
+  return "حصل خطأ — حاول تاني بعد دقائق.";
+}
+
+export type SignUpData = CustomerFormState & { password: string };
+
+// إنشاء حساب Supabase Auth ثم صف العميل المربوط به.
+// يرجع العميل عند النجاح، أو رسالة خطأ عربية عند الفشل.
+export async function signUpWithAccount(data: SignUpData): Promise<{ customer: Customer } | { error: string }> {
+  if (!supabase) return { error: "قاعدة البيانات لسه بتتفعل — جرّب تاني بعد دقائق." };
+  const { data: auth, error } = await supabase.auth.signUp({ email: data.email.trim(), password: data.password });
+  if (error || !auth.user) {
+    return { error: friendlyAuthError(error?.message || "signup failed") };
+  }
+  const customer = await insertCustomerToSupabase(
+    {
+      fullName: data.fullName,
+      phone: data.phone,
+      email: data.email.trim(),
+      userType: data.userType,
+      governorate: data.governorate,
+      city: data.city,
+      address: data.address,
+      idLast4: data.idLast4,
+    },
+    auth.user.id,
+  );
+  if (!customer) {
+    return { error: "الحساب اتعمل بس تعذّر حفظ بيانات العميل — ممكن رقم الموبايل ده مسجل قبل كده. جرّب تسجيل الدخول." };
+  }
+  saveLocalCustomer(customer);
+  return { customer };
+}
+
+// دخول بالبريد وكلمة السر، ثم جلب صف العميل المربوط.
+export async function signInWithAccount(email: string, password: string): Promise<{ customer: Customer } | { error: string }> {
+  if (!supabase) return { error: "قاعدة البيانات لسه بتتفعل — جرّب تاني بعد دقائق." };
+  const { data: auth, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+  if (error || !auth.user) {
+    return { error: friendlyAuthError(error?.message || "signin failed") };
+  }
+  const customer = await fetchCustomerByAuthId(auth.user.id);
+  if (!customer) {
+    await supabase.auth.signOut();
+    return { error: "الحساب ده موجود بس مفيش بيانات عميل مربوطة بيه — سجّل كعميل الأول من صفحة التسجيل." };
+  }
+  saveLocalCustomer(customer);
+  return { customer };
+}
+
+export async function signOutAccount(): Promise<void> {
+  if (!supabase) return;
+  try {
+    await supabase.auth.signOut();
+  } catch {
+    // تجاهل — الجلسة منتهية أصلاً
+  }
+  try {
+    window.localStorage.removeItem("rafiq_customer_v1");
+  } catch {
+    // تجاهل — التخزين المحلي غير متاح
+  }
+}

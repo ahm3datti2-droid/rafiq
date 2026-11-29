@@ -1,17 +1,19 @@
+// عرض حيوان للاستضافة — يتطلب تسجيل الدخول، وبيانات العميل تتاخد
+// من الحساب المسجّل دخوله (لا يعيد التسجيل من الأول).
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import CustomerFields, { emptyCustomer, type CustomerFormState } from "@/components/CustomerFields";
-import { addPetAsync, getLocalCustomer, registerCustomerAsync } from "@/lib/store";
+import PhotoUpload from "@/components/PhotoUpload";
+import { addPetAsync, newId } from "@/lib/store";
+import { useRequireLogin } from "@/lib/auth";
 import { isSupabaseConfigured } from "@/lib/supabase";
-import { newId } from "@/lib/store";
 import type { Pet, PetType } from "@/lib/types";
 
 const inputCls = "mt-1 w-full rounded-xl border border-ice-200 bg-white px-3 py-2.5 text-base text-ink";
 
 export default function NewPetPage() {
-  const [customer, setCustomer] = useState<CustomerFormState>({ ...emptyCustomer, userType: "owner" });
+  const { customer, loading } = useRequireLogin("/new-pet");
   const [name, setName] = useState("");
   const [type, setType] = useState<PetType>("cat");
   const [breed, setBreed] = useState("");
@@ -31,30 +33,14 @@ export default function NewPetPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    const c = getLocalCustomer();
-    if (c) {
-      setCustomer({
-        fullName: c.fullName, phone: c.phone, email: c.email,
-        userType: "owner", governorate: c.governorate, city: c.city,
-        address: c.address, idLast4: c.idLast4,
-      });
-    }
-  }, []);
-
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (!customer) return;
     setError("");
     setBusy(true);
-    const savedCustomer = await registerCustomerAsync(customer);
-    if (!savedCustomer && isSupabaseConfigured) {
-      setBusy(false);
-      setError("تعذّر حفظ بيانات العميل — اتأكد من رقم الموبايل وحاول تاني.");
-      return;
-    }
     const pet: Pet = {
       id: newId("pet"),
-      customerId: savedCustomer?.id,
+      customerId: customer.id,
       name,
       type,
       breed,
@@ -79,11 +65,18 @@ export default function NewPetPage() {
     const saved = await addPetAsync(pet);
     setBusy(false);
     if (!saved) {
-      setError("تعذّر حفظ عرض الحيوان — قاعدة البيانات لسه بتتفعل، جرّب تاني بعد دقائق.");
+      setError(
+        isSupabaseConfigured
+          ? "تعذّر حفظ عرض الحيوان — حاول تاني بعد دقائق."
+          : "قاعدة البيانات لسه بتتفعل — جرّب تاني بعد دقائق.",
+      );
       return;
     }
     setDone(true);
   }
+
+  if (loading) return <p className="py-10 text-center text-muted">جارٍ التحميل...</p>;
+  if (!customer) return <p className="py-10 text-center text-muted">جارٍ تحويلك لصفحة الدخول...</p>;
 
   if (done) {
     return (
@@ -102,13 +95,10 @@ export default function NewPetPage() {
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-bold text-ink">اعرض حيوانك للاستضافة</h1>
       <p className="mt-1 text-base leading-relaxed text-muted">
-        سجّل بياناتك كعميل الأول، وبعدها بيانات حيوانك — العرض بيروح للمراجعة قبل ما يظهر للمضيفين.
+        العرض بيروح للمراجعة قبل ما يظهر للمضيفين — وبياناتك (الاسم والموبايل والمحافظة)
+        متاخدة من حسابك {customer.fullName}، فمش محتاج تكتبها تاني.
       </p>
       <form onSubmit={submit} className="mt-6 space-y-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ice-200">
-        <div>
-          <h2 className="font-display font-bold text-blue-700">بياناتك كعميل</h2>
-          <div className="mt-3"><CustomerFields value={customer} onChange={(p) => setCustomer({ ...customer, ...p })} showUserType={false} /></div>
-        </div>
         <div>
           <h2 className="font-display font-bold text-blue-700">بيانات الحيوان</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -169,10 +159,9 @@ export default function NewPetPage() {
               <span className="text-sm font-bold text-muted">رقم الدكتور البيطري *</span>
               <input required dir="ltr" type="tel" value={vetPhone} onChange={(e) => setVetPhone(e.target.value)} placeholder="01xxxxxxxxx" className={inputCls} />
             </label>
-            <label className="col-span-2 block">
-              <span className="text-sm font-bold text-muted">رابط صورة الحيوان (اختياري)</span>
-              <input dir="ltr" type="url" value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} placeholder="https://..." className={inputCls} />
-            </label>
+            <div className="col-span-2">
+              <PhotoUpload label="صورة الحيوان (اختياري)" folder="pets" value={photoUrl} onChange={setPhotoUrl} />
+            </div>
             <label className="col-span-2 block">
               <span className="text-sm font-bold text-muted">عن الحيوان *</span>
               <textarea required rows={3} value={about} onChange={(e) => setAbout(e.target.value)} placeholder="اكتب قصة سفرك واحتياج حيوانك..." className={inputCls} />

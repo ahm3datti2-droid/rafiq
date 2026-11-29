@@ -6,6 +6,8 @@ export type VerificationStatus = "pending" | "verified" | "rejected";
 
 export interface Customer {
   id: string;
+  authUserId?: string;
+  isAdmin?: boolean;
   fullName: string;
   phone: string;
   email: string;
