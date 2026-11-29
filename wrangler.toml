@@ -1,0 +1,14 @@
+name = "rafiq"
+main = "src/index.ts"
+compatibility_date = "2026-11-29"
+
+# قاعدة بيانات D1 — لم تُنشأ بعد: توكن Cloudflare منتهي (2026-11-26).
+# بعد تجديد التوكن من لوحة Cloudflare:
+#   wrangler d1 create rafiq-db
+# ثم ضع الـ database_id هنا، وطبّق المخطط:
+#   wrangler d1 execute rafiq-db --file=db/schema.sql
+# لا تضع database_id وهمياً — اترك القسم معلّقاً لحين إنشاء قاعدة البيانات.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "rafiq-db"
+# database_id = "TODO-after-renewal"
