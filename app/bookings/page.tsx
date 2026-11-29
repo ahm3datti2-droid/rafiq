@@ -16,9 +16,9 @@ const STATUS_LABEL: Record<BookingStatus, string> = {
 };
 
 const STATUS_STYLE: Record<BookingStatus, string> = {
-  pending: "bg-amber-50 text-amber-700 ring-amber-200",
-  confirmed: "bg-petrol-50 text-petrol-700 ring-petrol-100",
-  completed: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+  pending: "bg-sunny-100 text-sunny-700 ring-sunny-200",
+  confirmed: "bg-coral-50 text-coral-600 ring-coral-100",
+  completed: "bg-mint-50 text-mint-700 ring-mint-200",
   cancelled: "bg-red-50 text-red-700 ring-red-200",
 };
 
@@ -54,7 +54,7 @@ export default function BookingsPage() {
       <div className="mt-4 max-w-sm">
         <label className="block">
           <span className="text-xs font-bold text-muted">اعرض حجوزات رقم موبايل معين (اختياري)</span>
-          <input dir="ltr" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01xxxxxxxxx" className="mt-1 w-full rounded-xl border border-sand-200 bg-white px-3 py-2.5 text-sm text-ink" />
+          <input dir="ltr" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01xxxxxxxxx" className="mt-1 w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-ink" />
         </label>
       </div>
       {visible.length === 0 ? (
@@ -70,7 +70,7 @@ export default function BookingsPage() {
       ) : (
         <div className="mt-5 space-y-4">
           {visible.map((b) => (
-            <div key={b.id} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-sand-200">
+            <div key={b.id} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 className="font-display text-lg font-bold text-ink">
@@ -86,23 +86,23 @@ export default function BookingsPage() {
                   {STATUS_LABEL[b.status]}
                 </span>
               </div>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-sand-100 pt-3">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-cream-100 pt-3">
                 <p className="text-sm">
                   الإجمالي: <b>{b.total} ج.م</b> <span className="text-muted">(شامل عمولة رفيق {b.commission} ج.م)</span>
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {b.status === "pending" && (
                     <>
-                      <button onClick={() => change(b.id, "confirmed")} className="rounded-full bg-petrol-800 px-4 py-2 text-xs font-extrabold text-white hover:bg-petrol-900">تأكيد الحجز</button>
+                      <button onClick={() => change(b.id, "confirmed")} className="rounded-full bg-coral-500 px-4 py-2 text-xs font-extrabold text-white hover:bg-coral-600">تأكيد الحجز</button>
                       <button onClick={() => change(b.id, "cancelled")} className="rounded-full bg-red-50 px-4 py-2 text-xs font-extrabold text-red-700 ring-1 ring-red-200 hover:bg-red-100">إلغاء</button>
                     </>
                   )}
                   {b.status === "confirmed" && (
-                    <button onClick={() => change(b.id, "completed")} className="rounded-full bg-emerald-700 px-4 py-2 text-xs font-extrabold text-white hover:bg-emerald-800">
+                    <button onClick={() => change(b.id, "completed")} className="rounded-full bg-mint-700 px-4 py-2 text-xs font-extrabold text-white hover:bg-mint-700">
                       الاستضافة خلصت — الحيوان بخير
                     </button>
                   )}
-                  <Link href={`/hosts/${b.hostId}`} className="rounded-full bg-sand-100 px-4 py-2 text-xs font-extrabold text-ink hover:bg-sand-200">
+                  <Link href={`/hosts/${b.hostId}`} className="rounded-full bg-cream-100 px-4 py-2 text-xs font-extrabold text-ink hover:bg-cream-200">
                     صفحة المضيف
                   </Link>
                 </div>

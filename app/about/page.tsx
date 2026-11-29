@@ -30,15 +30,15 @@ export default function AboutPage() {
           { t: "كل مصر", d: "مضيفون في كل محافظات مصر، من القاهرة لأسوان." },
           { t: "عمولة عادلة", d: "10% بس من سعر الاستضافة، والباقي للمضيف." },
         ].map((c) => (
-          <div key={c.t} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-sand-200">
-            <p className="font-display font-bold text-petrol-800">{c.t}</p>
+          <div key={c.t} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
+            <p className="font-display font-bold text-coral-700">{c.t}</p>
             <p className="mt-1 text-sm leading-relaxed text-muted">{c.d}</p>
           </div>
         ))}
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/register" className="rounded-full bg-petrol-800 px-5 py-3 text-sm font-extrabold text-white">سجّل كعميل</Link>
-        <Link href="/guarantees" className="rounded-full bg-amber-brand px-5 py-3 text-sm font-extrabold text-white">اقرأ الضمانات</Link>
+        <Link href="/register" className="rounded-full bg-coral-500 px-5 py-3 text-sm font-extrabold text-white">سجّل كعميل</Link>
+        <Link href="/guarantees" className="rounded-full bg-coral-500 px-5 py-3 text-sm font-extrabold text-white">اقرأ الضمانات</Link>
       </div>
     </div>
   );

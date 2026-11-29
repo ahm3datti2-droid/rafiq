@@ -30,9 +30,9 @@ const TABS: { id: Tab; label: string }[] = [
 
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-sand-200">
+    <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
       <p className="text-xs font-bold text-muted">{label}</p>
-      <p className="mt-1 font-display text-3xl font-bold text-petrol-800">{value}</p>
+      <p className="mt-1 font-display text-3xl font-bold text-coral-700">{value}</p>
       {sub && <p className="mt-1 text-xs text-muted">{sub}</p>}
     </div>
   );
@@ -40,8 +40,8 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
 
 function TableShell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mt-5 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-sand-200">
-      <h3 className="border-b border-sand-100 px-5 py-4 font-display font-bold text-ink">{title}</h3>
+    <div className="mt-5 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-cream-200">
+      <h3 className="border-b border-cream-100 px-5 py-4 font-display font-bold text-ink">{title}</h3>
       <div className="overflow-x-auto">{children}</div>
     </div>
   );
@@ -123,17 +123,17 @@ export default function AdminPage() {
       <div className="mx-auto max-w-md">
         <h1 className="font-display text-3xl font-bold text-ink">لوحة أدمن رفيق</h1>
         <p className="mt-1 text-sm text-muted">دخول الأدمن محمي — للإدارة فقط.</p>
-        <form onSubmit={login} className="mt-6 space-y-3 rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-sand-200">
+        <form onSubmit={login} className="mt-6 space-y-3 rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-cream-200">
           <label className="block">
             <span className="text-xs font-bold text-muted">بريد الأدمن</span>
-            <input dir="ltr" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full rounded-xl border border-sand-200 bg-white px-3 py-2.5 text-sm text-ink" />
+            <input dir="ltr" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-ink" />
           </label>
           <label className="block">
             <span className="text-xs font-bold text-muted">كلمة السر</span>
-            <input dir="ltr" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full rounded-xl border border-sand-200 bg-white px-3 py-2.5 text-sm text-ink" />
+            <input dir="ltr" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-ink" />
           </label>
           {loginError && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700 ring-1 ring-red-200">{loginError}</p>}
-          <button className="w-full rounded-full bg-petrol-800 py-3 text-sm font-extrabold text-white hover:bg-petrol-900">دخول اللوحة</button>
+          <button className="w-full rounded-full bg-coral-500 py-3 text-sm font-extrabold text-white hover:bg-coral-600">دخول اللوحة</button>
         </form>
       </div>
     );
@@ -141,7 +141,7 @@ export default function AdminPage() {
 
   if (!isSupabaseConfigured) {
     return (
-      <div className="mx-auto max-w-xl rounded-[2rem] bg-white p-8 text-center shadow-sm ring-1 ring-sand-200">
+      <div className="mx-auto max-w-xl rounded-[2rem] bg-white p-8 text-center shadow-sm ring-1 ring-cream-200">
         <h1 className="font-display text-2xl font-bold text-ink">لوحة الأدمن — قاعدة البيانات غير مربوطة</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           اللوحة تقرأ من Supabase مباشرة. ضع NEXT_PUBLIC_SUPABASE_URL و NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -158,21 +158,21 @@ export default function AdminPage() {
           <h1 className="font-display text-3xl font-bold text-ink">لوحة أدمن رفيق</h1>
           <p className="mt-1 text-sm text-muted">كل البيانات من Supabase مباشرة — لا توجد بيانات تجريبية.</p>
         </div>
-        <button onClick={loadAll} className="rounded-full bg-petrol-800 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-petrol-900">تحديث البيانات</button>
+        <button onClick={loadAll} className="rounded-full bg-coral-500 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-coral-600">تحديث البيانات</button>
       </div>
 
       <div className="mt-5 flex gap-2 overflow-x-auto pb-1">
         {TABS.map((t) => (
-          <button key={t.id} onClick={() => setTab(t.id)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-extrabold ${tab === t.id ? "bg-petrol-800 text-white" : "bg-white text-ink ring-1 ring-sand-200"}`}>
+          <button key={t.id} onClick={() => setTab(t.id)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-extrabold ${tab === t.id ? "bg-coral-500 text-white" : "bg-white text-ink ring-1 ring-cream-200"}`}>
             {t.label}
           </button>
         ))}
       </div>
 
-      {notice && <p className="mt-4 rounded-xl bg-petrol-50 px-4 py-3 text-sm font-bold text-petrol-800 ring-1 ring-petrol-100">{notice}</p>}
+      {notice && <p className="mt-4 rounded-xl bg-coral-50 px-4 py-3 text-sm font-bold text-coral-700 ring-1 ring-coral-100">{notice}</p>}
 
       <div className="mt-4 max-w-sm">
-        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="بحث بالاسم أو الموبايل أو المحافظة..." className="w-full rounded-xl border border-sand-200 bg-white px-3 py-2.5 text-sm text-ink" />
+        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="بحث بالاسم أو الموبايل أو المحافظة..." className="w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-ink" />
       </div>
 
       {!loaded ? (
@@ -191,10 +191,10 @@ export default function AdminPage() {
             <p className="p-8 text-center text-sm text-muted">لسه مفيش عملاء مسجّلين — القائمة هتتملي أول ما يسجّل أول عميل حقيقي.</p>
           ) : (
             <table className="w-full">
-              <thead><tr className="bg-sand-50"><th className={thCls}>الاسم</th><th className={thCls}>الموبايل</th><th className={thCls}>المحافظة</th><th className={thCls}>نوع الحساب</th><th className={thCls}>توثيق البطاقة</th><th className={thCls}>إجراءات</th></tr></thead>
+              <thead><tr className="bg-cream-50"><th className={thCls}>الاسم</th><th className={thCls}>الموبايل</th><th className={thCls}>المحافظة</th><th className={thCls}>نوع الحساب</th><th className={thCls}>توثيق البطاقة</th><th className={thCls}>إجراءات</th></tr></thead>
               <tbody>
                 {filteredCustomers.map((c) => (
-                  <tr key={c.id} className="border-t border-sand-100">
+                  <tr key={c.id} className="border-t border-cream-100">
                     <td className={tdCls}><b>{c.fullName}</b><br /><span className="text-xs text-muted" dir="ltr">{c.email}</span></td>
                     <td className={tdCls} dir="ltr">{c.phone}</td>
                     <td className={tdCls}>{c.governorate} — {c.city}</td>
@@ -202,8 +202,8 @@ export default function AdminPage() {
                     <td className={tdCls}>{c.verificationStatus === "verified" ? "موثّق ✓" : c.verificationStatus === "rejected" ? "مرفوض" : "بانتظار"}</td>
                     <td className={tdCls}>
                       <span className="flex gap-1.5">
-                        <button onClick={() => act("customers", c.id, { id_verified: true, verification_status: "verified" }, `توثيق بطاقة ${c.fullName}`)} className={`${btnCls} bg-emerald-50 text-emerald-700 ring-emerald-200`}>توثيق</button>
-                        <button onClick={() => act("customers", c.id, { verification_status: "rejected" }, `رفض توثيق ${c.fullName}`)} className={`${btnCls} bg-amber-50 text-amber-700 ring-amber-200`}>رفض</button>
+                        <button onClick={() => act("customers", c.id, { id_verified: true, verification_status: "verified" }, `توثيق بطاقة ${c.fullName}`)} className={`${btnCls} bg-mint-50 text-mint-700 ring-mint-200`}>توثيق</button>
+                        <button onClick={() => act("customers", c.id, { verification_status: "rejected" }, `رفض توثيق ${c.fullName}`)} className={`${btnCls} bg-sunny-100 text-sunny-700 ring-sunny-200`}>رفض</button>
                         <button onClick={() => { if (confirm(`حذف العميل ${c.fullName} نهائياً؟`)) act("customers", c.id, null, `حذف العميل ${c.fullName}`); }} className={`${btnCls} bg-red-50 text-red-700 ring-red-200`}>حذف</button>
                       </span>
                     </td>
@@ -219,10 +219,10 @@ export default function AdminPage() {
             <p className="p-8 text-center text-sm text-muted">لسه مفيش مضيفين مسجّلين.</p>
           ) : (
             <table className="w-full">
-              <thead><tr className="bg-sand-50"><th className={thCls}>المضيف</th><th className={thCls}>المحافظة</th><th className={thCls}>السعر / اليوم</th><th className={thCls}>الحالة</th><th className={thCls}>توثيق البطاقة</th><th className={thCls}>إجراءات</th></tr></thead>
+              <thead><tr className="bg-cream-50"><th className={thCls}>المضيف</th><th className={thCls}>المحافظة</th><th className={thCls}>السعر / اليوم</th><th className={thCls}>الحالة</th><th className={thCls}>توثيق البطاقة</th><th className={thCls}>إجراءات</th></tr></thead>
               <tbody>
                 {filteredHosts.map((h) => (
-                  <tr key={h.id} className="border-t border-sand-100">
+                  <tr key={h.id} className="border-t border-cream-100">
                     <td className={tdCls}><b>{h.name}</b><br /><span className="text-xs text-muted" dir="ltr">{h.phone}</span></td>
                     <td className={tdCls}>{h.governorate} — {h.city}</td>
                     <td className={tdCls}>{h.pricePerDay} ج.م</td>
@@ -230,9 +230,9 @@ export default function AdminPage() {
                     <td className={tdCls}>{h.idVerified ? "موثّق ✓" : "بانتظار"}</td>
                     <td className={tdCls}>
                       <span className="flex gap-1.5">
-                        <button onClick={() => act("hosts", h.id, { status: "approved" }, `اعتماد المضيف ${h.name}`)} className={`${btnCls} bg-emerald-50 text-emerald-700 ring-emerald-200`}>اعتماد</button>
-                        <button onClick={() => act("hosts", h.id, { status: "rejected" }, `رفض المضيف ${h.name}`)} className={`${btnCls} bg-amber-50 text-amber-700 ring-amber-200`}>رفض</button>
-                        <button onClick={() => act("hosts", h.id, { id_verified: !h.idVerified }, `تغيير توثيق بطاقة ${h.name}`)} className={`${btnCls} bg-petrol-50 text-petrol-800 ring-petrol-100`}>توثيق البطاقة</button>
+                        <button onClick={() => act("hosts", h.id, { status: "approved" }, `اعتماد المضيف ${h.name}`)} className={`${btnCls} bg-mint-50 text-mint-700 ring-mint-200`}>اعتماد</button>
+                        <button onClick={() => act("hosts", h.id, { status: "rejected" }, `رفض المضيف ${h.name}`)} className={`${btnCls} bg-sunny-100 text-sunny-700 ring-sunny-200`}>رفض</button>
+                        <button onClick={() => act("hosts", h.id, { id_verified: !h.idVerified }, `تغيير توثيق بطاقة ${h.name}`)} className={`${btnCls} bg-coral-50 text-coral-700 ring-coral-100`}>توثيق البطاقة</button>
                         <button onClick={() => { if (confirm(`حذف المضيف ${h.name} نهائياً؟`)) act("hosts", h.id, null, `حذف المضيف ${h.name}`); }} className={`${btnCls} bg-red-50 text-red-700 ring-red-200`}>حذف</button>
                       </span>
                     </td>
@@ -248,10 +248,10 @@ export default function AdminPage() {
             <p className="p-8 text-center text-sm text-muted">لسه مفيش حيوانات معروضة للاستضافة.</p>
           ) : (
             <table className="w-full">
-              <thead><tr className="bg-sand-50"><th className={thCls}>الحيوان</th><th className={thCls}>النوع / السلالة</th><th className={thCls}>صاحبه</th><th className={thCls}>المحافظة</th><th className={thCls}>الفترة</th><th className={thCls}>الحالة</th><th className={thCls}>إجراءات</th></tr></thead>
+              <thead><tr className="bg-cream-50"><th className={thCls}>الحيوان</th><th className={thCls}>النوع / السلالة</th><th className={thCls}>صاحبه</th><th className={thCls}>المحافظة</th><th className={thCls}>الفترة</th><th className={thCls}>الحالة</th><th className={thCls}>إجراءات</th></tr></thead>
               <tbody>
                 {filteredPets.map((p) => (
-                  <tr key={p.id} className="border-t border-sand-100">
+                  <tr key={p.id} className="border-t border-cream-100">
                     <td className={tdCls}><b>{p.name}</b></td>
                     <td className={tdCls}>{p.type === "cat" ? "قطة" : "كلب"} — {p.breed}</td>
                     <td className={tdCls}>{p.ownerName}<br /><span className="text-xs text-muted" dir="ltr">{p.ownerPhone}</span></td>
@@ -260,8 +260,8 @@ export default function AdminPage() {
                     <td className={tdCls}>{p.status === "open" || p.status === "approved" ? "معروض" : p.status === "rejected" ? "مرفوض" : p.status === "closed" ? "مغلق" : "بانتظار"}</td>
                     <td className={tdCls}>
                       <span className="flex gap-1.5">
-                        <button onClick={() => act("pets", p.id, { status: "open" }, `اعتماد عرض ${p.name}`)} className={`${btnCls} bg-emerald-50 text-emerald-700 ring-emerald-200`}>اعتماد</button>
-                        <button onClick={() => act("pets", p.id, { status: "rejected" }, `رفض عرض ${p.name}`)} className={`${btnCls} bg-amber-50 text-amber-700 ring-amber-200`}>رفض</button>
+                        <button onClick={() => act("pets", p.id, { status: "open" }, `اعتماد عرض ${p.name}`)} className={`${btnCls} bg-mint-50 text-mint-700 ring-mint-200`}>اعتماد</button>
+                        <button onClick={() => act("pets", p.id, { status: "rejected" }, `رفض عرض ${p.name}`)} className={`${btnCls} bg-sunny-100 text-sunny-700 ring-sunny-200`}>رفض</button>
                         <button onClick={() => { if (confirm(`حذف عرض ${p.name} نهائياً؟`)) act("pets", p.id, null, `حذف عرض ${p.name}`); }} className={`${btnCls} bg-red-50 text-red-700 ring-red-200`}>حذف</button>
                       </span>
                     </td>
@@ -277,10 +277,10 @@ export default function AdminPage() {
             <p className="p-8 text-center text-sm text-muted">لسه مفيش حجوزات.</p>
           ) : (
             <table className="w-full">
-              <thead><tr className="bg-sand-50"><th className={thCls}>الحيوان</th><th className={thCls}>المضيف</th><th className={thCls}>صاحبه</th><th className={thCls}>الفترة</th><th className={thCls}>الإجمالي</th><th className={thCls}>الحالة</th><th className={thCls}>إجراءات</th></tr></thead>
+              <thead><tr className="bg-cream-50"><th className={thCls}>الحيوان</th><th className={thCls}>المضيف</th><th className={thCls}>صاحبه</th><th className={thCls}>الفترة</th><th className={thCls}>الإجمالي</th><th className={thCls}>الحالة</th><th className={thCls}>إجراءات</th></tr></thead>
               <tbody>
                 {filteredBookings.map((b) => (
-                  <tr key={b.id} className="border-t border-sand-100">
+                  <tr key={b.id} className="border-t border-cream-100">
                     <td className={tdCls}><b>{b.petName}</b></td>
                     <td className={tdCls}>{b.hostName}</td>
                     <td className={tdCls}>{b.ownerName}<br /><span className="text-xs text-muted" dir="ltr">{b.ownerPhone}</span></td>
@@ -289,8 +289,8 @@ export default function AdminPage() {
                     <td className={tdCls}>{b.status === "pending" ? "بانتظار" : b.status === "confirmed" ? "مؤكدة" : b.status === "completed" ? "مكتملة" : "ملغاة"}</td>
                     <td className={tdCls}>
                       <span className="flex gap-1.5">
-                        <button onClick={() => act("bookings", b.id, { status: "confirmed" }, `تأكيد حجز ${b.petName}`)} className={`${btnCls} bg-emerald-50 text-emerald-700 ring-emerald-200`}>تأكيد</button>
-                        <button onClick={() => act("bookings", b.id, { status: "completed" }, `إتمام حجز ${b.petName}`)} className={`${btnCls} bg-petrol-50 text-petrol-800 ring-petrol-100`}>إتمام</button>
+                        <button onClick={() => act("bookings", b.id, { status: "confirmed" }, `تأكيد حجز ${b.petName}`)} className={`${btnCls} bg-mint-50 text-mint-700 ring-mint-200`}>تأكيد</button>
+                        <button onClick={() => act("bookings", b.id, { status: "completed" }, `إتمام حجز ${b.petName}`)} className={`${btnCls} bg-coral-50 text-coral-700 ring-coral-100`}>إتمام</button>
                         <button onClick={() => { if (confirm(`حذف حجز ${b.petName} نهائياً؟`)) act("bookings", b.id, null, `حذف حجز ${b.petName}`); }} className={`${btnCls} bg-red-50 text-red-700 ring-red-200`}>حذف</button>
                       </span>
                     </td>
@@ -306,10 +306,10 @@ export default function AdminPage() {
             <p className="p-8 text-center text-sm text-muted">لسه مفيش تقييمات — التقييمات بتظهر بعد أول استضافة مكتملة.</p>
           ) : (
             <table className="w-full">
-              <thead><tr className="bg-sand-50"><th className={thCls}>الكاتب</th><th className={thCls}>التقييم</th><th className={thCls}>النص</th><th className={thCls}>التاريخ</th><th className={thCls}>إجراءات</th></tr></thead>
+              <thead><tr className="bg-cream-50"><th className={thCls}>الكاتب</th><th className={thCls}>التقييم</th><th className={thCls}>النص</th><th className={thCls}>التاريخ</th><th className={thCls}>إجراءات</th></tr></thead>
               <tbody>
                 {reviews.map((r) => (
-                  <tr key={r.id} className="border-t border-sand-100">
+                  <tr key={r.id} className="border-t border-cream-100">
                     <td className={tdCls}><b>{r.author}</b></td>
                     <td className={tdCls}>★ {r.rating}</td>
                     <td className={tdCls} style={{ whiteSpace: "normal" }}>{r.text}</td>

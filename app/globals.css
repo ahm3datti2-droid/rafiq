@@ -1,28 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: var(--font-readex), "Readex Pro", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-tajawal), "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-alexandria), "Alexandria", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-alexandria), "Alexandria", ui-sans-serif, system-ui, sans-serif;
 
-  /* رفيق — ثيم واحد ثابت في كل الصفحات: بترولي عميق + رملي دافئ + كهرماني */
-  --color-petrol-950: #0a2625;
-  --color-petrol-900: #0e3b3a;
-  --color-petrol-800: #114947;
-  --color-petrol-700: #155e5a;
-  --color-petrol-600: #1a726c;
-  --color-petrol-100: #d9ebe7;
-  --color-petrol-50: #eef6f4;
+  /* رفيق — ثيم واحد لطيف ودافئ في كل الصفحات: كريمي + مرجاني + نعناعي + أصفر مشمس + وردي */
+  --color-cream-50: #fff9f2;
+  --color-cream-100: #fff6ec;
+  --color-cream-200: #ffeedd;
+  --color-cream-300: #ffddbb;
 
-  --color-sand-50: #faf6ee;
-  --color-sand-100: #f3ede0;
-  --color-sand-200: #e7dcc6;
-  --color-sand-300: #d8c8a6;
+  --color-coral-50: #fff0e8;
+  --color-coral-100: #ffe4d6;
+  --color-coral-500: #ff8a5c;
+  --color-coral-600: #ff7a59;
+  --color-coral-700: #e85a4f;
 
-  --color-amber-brand: #c97a1a;
-  --color-amber-deep: #a8620f;
+  --color-mint-50: #edfbf4;
+  --color-mint-100: #d9f5e8;
+  --color-mint-200: #a8e6cf;
+  --color-mint-500: #7ed3b2;
+  --color-mint-700: #2f9e7e;
 
-  --color-ink: #1d2b2a;
-  --color-muted: #5d6f6d;
+  --color-sunny-100: #fff3d0;
+  --color-sunny-200: #ffe9a8;
+  --color-sunny-500: #ffc94d;
+  --color-sunny-700: #8a5a00;
+
+  --color-pink-50: #fff0f3;
+  --color-pink-100: #ffe3ea;
+  --color-pink-500: #ffb3c1;
+
+  --color-ink: #4a3228;
+  --color-muted: #8a6f63;
 }
 
 html {
@@ -30,7 +40,7 @@ html {
 }
 
 body {
-  background-color: var(--color-sand-50);
+  background-color: var(--color-cream-50);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
@@ -40,6 +50,6 @@ h1, h2, h3, h4 {
 }
 
 ::selection {
-  background: var(--color-petrol-700);
+  background: var(--color-coral-500);
   color: #fff;
 }

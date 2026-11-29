@@ -24,17 +24,17 @@ export default function GuaranteesPage() {
       </p>
       <div className="mt-6 space-y-4">
         {ITEMS.map((item) => (
-          <div key={item.t} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-sand-200">
-            <h2 className="font-display text-lg font-bold text-petrol-800">{item.t}</h2>
+          <div key={item.t} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
+            <h2 className="font-display text-lg font-bold text-coral-700">{item.t}</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted">{item.d}</p>
           </div>
         ))}
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/hosts" className="rounded-full bg-petrol-800 px-5 py-3 text-sm font-extrabold text-white hover:bg-petrol-900">
+        <Link href="/hosts" className="rounded-full bg-coral-500 px-5 py-3 text-sm font-extrabold text-white hover:bg-coral-600">
           تصفّح مضيفين موثّقين
         </Link>
-        <Link href="/new-pet" className="rounded-full bg-amber-brand px-5 py-3 text-sm font-extrabold text-white hover:bg-amber-deep">
+        <Link href="/new-pet" className="rounded-full bg-coral-500 px-5 py-3 text-sm font-extrabold text-white hover:bg-coral-600">
           اعرض حيوانك
         </Link>
       </div>

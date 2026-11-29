@@ -23,7 +23,7 @@ export const emptyCustomer: CustomerFormState = {
   idLast4: "",
 };
 
-const inputCls = "mt-1 w-full rounded-xl border border-sand-200 bg-white px-3 py-2.5 text-sm text-ink";
+const inputCls = "mt-1 w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-ink";
 
 export default function CustomerFields({
   value,

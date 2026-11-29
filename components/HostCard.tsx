@@ -4,7 +4,7 @@ import { photoForHome } from "@/lib/photos";
 
 export function VerifiedBadge({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200">
+    <span className="inline-flex items-center gap-1 rounded-full bg-mint-50 px-2 py-0.5 text-[11px] font-bold text-mint-700 ring-1 ring-mint-200">
       ✓ {label}
     </span>
   );
@@ -15,16 +15,16 @@ export default function HostCard({ host }: { host: Host }) {
   return (
     <Link
       href={`/hosts/${host.id}`}
-      className="block overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-sand-200 transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-petrol-600/40"
+      className="block overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-cream-200 transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-coral-500/40"
     >
       <div className="relative">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img} alt={`بيت ${host.name}`} className="h-48 w-full object-cover" loading="lazy" />
-        <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-sm font-extrabold text-petrol-800 shadow">
+        <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-sm font-extrabold text-coral-700 shadow">
           {host.pricePerDay} ج.م / اليوم
         </span>
         {host.status === "pending" && (
-          <span className="absolute left-3 top-3 rounded-full bg-amber-500 px-3 py-1 text-xs font-extrabold text-white shadow">
+          <span className="absolute left-3 top-3 rounded-full bg-sunny-500 px-3 py-1 text-xs font-extrabold text-ink shadow">
             قيد المراجعة
           </span>
         )}
@@ -37,18 +37,18 @@ export default function HostCard({ host }: { host: Host }) {
               {host.governorate} — {host.city}، {host.area}
             </p>
           </div>
-          <span className="shrink-0 rounded-full bg-sand-100 px-2 py-1 text-sm font-extrabold text-amber-deep ring-1 ring-sand-200">
+          <span className="shrink-0 rounded-full bg-cream-100 px-2 py-1 text-sm font-extrabold text-coral-600 ring-1 ring-cream-200">
             ★ {host.rating.toFixed(1)} ({host.reviewsCount})
           </span>
         </div>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{host.about}</p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {host.accepts.map((t) => (
-            <span key={t} className="rounded-full bg-petrol-50 px-2.5 py-1 text-xs font-bold text-petrol-800 ring-1 ring-petrol-100">
+            <span key={t} className="rounded-full bg-coral-50 px-2.5 py-1 text-xs font-bold text-coral-700 ring-1 ring-coral-100">
               يقبل: {t === "cat" ? "قطط" : "كلاب"}
             </span>
           ))}
-          <span className="rounded-full bg-sand-100 px-2.5 py-1 text-xs font-bold text-muted">
+          <span className="rounded-full bg-cream-100 px-2.5 py-1 text-xs font-bold text-muted">
             خبرة {host.experienceYears} سنوات
           </span>
         </div>
@@ -57,7 +57,7 @@ export default function HostCard({ host }: { host: Host }) {
           {host.addressVerified ? (
             <VerifiedBadge label="عنوان موثّق" />
           ) : (
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700 ring-1 ring-amber-200">
+            <span className="inline-flex items-center gap-1 rounded-full bg-sunny-100 px-2 py-0.5 text-[11px] font-bold text-sunny-700 ring-1 ring-sunny-200">
               العنوان قيد التوثيق
             </span>
           )}

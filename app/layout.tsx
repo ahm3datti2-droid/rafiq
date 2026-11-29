@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Readex_Pro, Tajawal } from "next/font/google";
+import { Alexandria } from "next/font/google";
 import "./globals.css";
 
-const readex = Readex_Pro({ subsets: ["arabic", "latin"], weight: ["500", "600", "700"], variable: "--font-readex", display: "swap" });
-const tajawal = Tajawal({ subsets: ["arabic", "latin"], weight: ["400", "500", "700", "800"], variable: "--font-tajawal", display: "swap" });
+const alexandria = Alexandria({ subsets: ["arabic", "latin"], weight: ["400", "500", "600", "700", "800", "900"], variable: "--font-alexandria", display: "swap" });
 
 export const metadata: Metadata = {
   title: "رفيق — استضافة مؤقتة للقطط والكلاب في كل مصر",
@@ -34,37 +33,37 @@ function PawMark({ className }: { className?: string }) {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
-      <body className={`${readex.variable} ${tajawal.variable} min-h-screen font-sans antialiased`}>
-        <header className="sticky top-0 z-40 border-b border-sand-200 bg-white/95 backdrop-blur">
+      <body className={`${alexandria.variable} min-h-screen font-sans antialiased`}>
+        <header className="sticky top-0 z-40 border-b border-cream-200 bg-white/95 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-petrol-800 text-white shadow">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-coral-500 text-white shadow">
                 <PawMark className="h-6 w-6" />
               </span>
               <span className="leading-tight">
-                <span className="block font-display text-2xl font-bold text-petrol-900">رفيق</span>
-                <span className="block text-[11px] font-bold text-amber-deep">سافر وانت مطمّن، أليفك مع رفيق</span>
+                <span className="block font-display text-2xl font-bold text-coral-600">رفيق</span>
+                <span className="block text-[11px] font-bold text-coral-600">سافر وانت مطمّن، أليفك مع رفيق</span>
               </span>
             </Link>
             <nav className="hidden items-center gap-1 lg:flex">
               {NAV.map((item) => (
-                <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-sm font-bold text-ink/80 hover:bg-petrol-50 hover:text-petrol-800">
+                <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-sm font-bold text-ink/80 hover:bg-coral-50 hover:text-coral-700">
                   {item.label}
                 </Link>
               ))}
             </nav>
             <div className="flex items-center gap-2">
-              <Link href="/register" className="hidden rounded-full bg-petrol-800 px-4 py-2 text-sm font-extrabold text-white shadow hover:bg-petrol-900 sm:inline-block">
+              <Link href="/register" className="hidden rounded-full bg-coral-500 px-4 py-2 text-sm font-extrabold text-white shadow hover:bg-coral-600 sm:inline-block">
                 سجّل كعميل
               </Link>
-              <Link href="/new-pet" className="rounded-full bg-amber-brand px-4 py-2 text-sm font-extrabold text-white shadow hover:bg-amber-deep">
+              <Link href="/new-pet" className="rounded-full bg-coral-500 px-4 py-2 text-sm font-extrabold text-white shadow hover:bg-coral-600">
                 اعرض حيوانك
               </Link>
             </div>
           </div>
-          <nav className="flex gap-1 overflow-x-auto border-t border-sand-100 px-4 py-2 lg:hidden">
+          <nav className="flex gap-1 overflow-x-auto border-t border-cream-100 px-4 py-2 lg:hidden">
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} className="shrink-0 rounded-full bg-sand-100 px-3 py-1.5 text-xs font-bold text-ink/80">
+              <Link key={item.href} href={item.href} className="shrink-0 rounded-full bg-cream-100 px-3 py-1.5 text-xs font-bold text-ink/80">
                 {item.label}
               </Link>
             ))}
@@ -73,42 +72,42 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <main className="mx-auto min-h-[60vh] max-w-6xl px-4 py-6">{children}</main>
 
-        <footer className="mt-12 bg-petrol-950 text-white">
+        <footer className="mt-12 border-t border-cream-200 bg-white text-ink">
           <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-4">
             <div>
               <p className="flex items-center gap-2 font-display text-xl font-bold">
-                <PawMark className="h-6 w-6 text-amber-brand" /> رفيق
+                <PawMark className="h-6 w-6 text-coral-700" /> رفيق
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">
+              <p className="mt-2 text-sm leading-relaxed text-muted">
                 استضافة مؤقتة للقطط والكلاب في بيت مضيف موثّق، في كل محافظات مصر.
               </p>
             </div>
             <div>
               <p className="font-display font-bold">المنصة</p>
-              <ul className="mt-2 space-y-1.5 text-sm text-white/70">
-                <li><Link href="/hosts" className="hover:text-white">تصفّح المضيفين</Link></li>
-                <li><Link href="/pets" className="hover:text-white">حيوانات محتاجة استضافة</Link></li>
-                <li><Link href="/register" className="hover:text-white">سجّل كعميل</Link></li>
-                <li><Link href="/bookings" className="hover:text-white">حجوزاتي</Link></li>
+              <ul className="mt-2 space-y-1.5 text-sm text-muted">
+                <li><Link href="/hosts" className="hover:text-coral-600">تصفّح المضيفين</Link></li>
+                <li><Link href="/pets" className="hover:text-coral-600">حيوانات محتاجة استضافة</Link></li>
+                <li><Link href="/register" className="hover:text-coral-600">سجّل كعميل</Link></li>
+                <li><Link href="/bookings" className="hover:text-coral-600">حجوزاتي</Link></li>
               </ul>
             </div>
             <div>
               <p className="font-display font-bold">الثقة والأمان</p>
-              <ul className="mt-2 space-y-1.5 text-sm text-white/70">
-                <li><Link href="/guarantees" className="hover:text-white">الضمانات الثمانية</Link></li>
-                <li><Link href="/about" className="hover:text-white">عن رفيق</Link></li>
-                <li><Link href="/faq" className="hover:text-white">الأسئلة الشائعة</Link></li>
-                <li><Link href="/contact" className="hover:text-white">تواصل معنا</Link></li>
+              <ul className="mt-2 space-y-1.5 text-sm text-muted">
+                <li><Link href="/guarantees" className="hover:text-coral-600">الضمانات الثمانية</Link></li>
+                <li><Link href="/about" className="hover:text-coral-600">عن رفيق</Link></li>
+                <li><Link href="/faq" className="hover:text-coral-600">الأسئلة الشائعة</Link></li>
+                <li><Link href="/contact" className="hover:text-coral-600">تواصل معنا</Link></li>
               </ul>
             </div>
             <div>
               <p className="font-display font-bold">الضمانات</p>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">
+              <p className="mt-2 text-sm leading-relaxed text-muted">
                 تحقق بالبطاقة والعنوان لحد البيت • عقد استضافة • دفع آمن يُحجز لحد نهاية الاستضافة • تحديث يومي بالصور والفيديو • طوارئ بيطري.
               </p>
             </div>
           </div>
-          <p className="border-t border-white/10 py-4 text-center text-xs text-white/50">
+          <p className="border-t border-cream-200 py-4 text-center text-xs text-muted">
             رفيق © 2026 — عمولة المنصة 10% من سعر الاستضافة • جميع الحقوق محفوظة
           </p>
         </footer>

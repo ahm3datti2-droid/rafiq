@@ -8,7 +8,7 @@ import { isSupabaseConfigured } from "@/lib/supabase";
 import { newId } from "@/lib/store";
 import type { Pet, PetType } from "@/lib/types";
 
-const inputCls = "mt-1 w-full rounded-xl border border-sand-200 bg-white px-3 py-2.5 text-sm text-ink";
+const inputCls = "mt-1 w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-ink";
 
 export default function NewPetPage() {
   const [customer, setCustomer] = useState<CustomerFormState>({ ...emptyCustomer, userType: "owner" });
@@ -87,13 +87,13 @@ export default function NewPetPage() {
 
   if (done) {
     return (
-      <div className="mx-auto max-w-xl rounded-[2rem] bg-white p-8 text-center shadow-sm ring-1 ring-sand-200">
+      <div className="mx-auto max-w-xl rounded-[2rem] bg-white p-8 text-center shadow-sm ring-1 ring-cream-200">
         <h1 className="font-display text-2xl font-bold text-ink">حيوانك اتعرض بنجاح</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           عرض {name} اتبعت للمراجعة، وأول ما يتعتمد هيظهر للمضيفين في {customer.governorate}.
           المضيفون هيتواصلوا معاك على رقمك بعد تأكيد الحجز.
         </p>
-        <Link href="/pets" className="mt-5 inline-block rounded-full bg-petrol-800 px-5 py-3 text-sm font-extrabold text-white">شوف الحيوانات المعروضة</Link>
+        <Link href="/pets" className="mt-5 inline-block rounded-full bg-coral-500 px-5 py-3 text-sm font-extrabold text-white">شوف الحيوانات المعروضة</Link>
       </div>
     );
   }
@@ -104,13 +104,13 @@ export default function NewPetPage() {
       <p className="mt-1 text-sm leading-relaxed text-muted">
         سجّل بياناتك كعميل الأول، وبعدها بيانات حيوانك — العرض بيروح للمراجعة قبل ما يظهر للمضيفين.
       </p>
-      <form onSubmit={submit} className="mt-6 space-y-5 rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-sand-200">
+      <form onSubmit={submit} className="mt-6 space-y-5 rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-cream-200">
         <div>
-          <h2 className="font-display font-bold text-petrol-800">بياناتك كعميل</h2>
+          <h2 className="font-display font-bold text-coral-700">بياناتك كعميل</h2>
           <div className="mt-3"><CustomerFields value={customer} onChange={(p) => setCustomer({ ...customer, ...p })} showUserType={false} /></div>
         </div>
         <div>
-          <h2 className="font-display font-bold text-petrol-800">بيانات الحيوان</h2>
+          <h2 className="font-display font-bold text-coral-700">بيانات الحيوان</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="text-xs font-bold text-muted">اسم الحيوان *</span>
@@ -180,7 +180,7 @@ export default function NewPetPage() {
           </div>
         </div>
         {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700 ring-1 ring-red-200">{error}</p>}
-        <button disabled={busy} className="w-full rounded-full bg-petrol-800 py-3.5 text-sm font-extrabold text-white shadow hover:bg-petrol-900 disabled:opacity-60">
+        <button disabled={busy} className="w-full rounded-full bg-coral-500 py-3.5 text-sm font-extrabold text-white shadow hover:bg-coral-600 disabled:opacity-60">
           {busy ? "جارٍ الحفظ..." : "اعرض حيواني للمراجعة"}
         </button>
       </form>
