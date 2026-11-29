@@ -41,7 +41,7 @@ export default function PetsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-black text-ink">حيوانات محتاجة استضافة</h1>
+      <h1 className="font-display text-3xl font-bold text-ink">حيوانات محتاجة استضافة</h1>
       <p className="mt-1 text-base text-muted">
         أصحابها مسافرين أو مشغولين فترة محددة، ومحتاجين بيت آمن يهتم بيهم لحد ما يرجعوا.
       </p>

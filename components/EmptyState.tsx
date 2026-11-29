@@ -25,12 +25,12 @@ export default function EmptyState({
             <path d="M12 13.5c-2.6 0-5.5 1.1-5.5 3.2 0 1.5 1.2 2.3 2.7 2.3 1 0 1.7-.4 2.8-.4s1.8.4 2.8.4c1.5 0 2.7-.8 2.7-2.3 0-2.1-2.9-3.2-5.5-3.2ZM6.5 8.5c1.2 0 2.2-1.3 2.2-2.8S7.7 3 6.5 3 4.3 4.2 4.3 5.7s1 2.8 2.2 2.8Zm11 0c1.2 0 2.2-1.3 2.2-2.8S18.7 3 17.5 3s-2.2 1.2-2.2 2.7 1 2.8 2.2 2.8ZM12 12.2c1.5 0 2.7-1.5 2.7-3.3S13.5 5.5 12 5.5 9.3 7 9.3 8.9s1.2 3.3 2.7 3.3Z" />
           </svg>
         </p>
-        <h3 className="mt-4 text-xl font-extrabold text-ink">{title}</h3>
+        <h3 className="mt-4 text-xl font-semibold text-ink">{title}</h3>
         <p className="mx-auto mt-2 max-w-md text-base leading-relaxed text-muted">{text}</p>
         {ctaLabel && ctaHref && (
           <Link
             href={ctaHref}
-            className="mt-5 inline-block rounded-full bg-blue-500 px-6 py-3 text-base font-extrabold text-white shadow hover:bg-blue-600"
+            className="mt-5 inline-block rounded-full bg-blue-600 px-7 py-3.5 text-base font-semibold text-white shadow hover:bg-blue-700"
           >
             {ctaLabel}
           </Link>

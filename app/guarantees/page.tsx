@@ -16,25 +16,25 @@ export default function GuaranteesPage() {
   return (
     <div className="mx-auto max-w-3xl">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={PHOTOS.dogCatTogether} alt="كلب وقطة معاً في بيت آمن" className="h-64 w-full rounded-[2rem] object-cover shadow" />
-      <h1 className="mt-6 font-display text-3xl font-black text-ink">الضمانات والأمان</h1>
-      <p className="mt-2 leading-relaxed text-muted">
+      <img src={PHOTOS.dogCatTogether} alt="كلب وقطة معاً في بيت آمن" className="h-64 w-full rounded-3xl object-cover shadow" />
+      <h1 className="font-display text-3xl font-bold text-ink">الضمانات والأمان</h1>
+      <p className="mt-1 text-base leading-relaxed text-muted">
         الضمانات مش ميزة إضافية في رفيق — هي أساس الفكرة. صاحب الحيوان بيسيب أليفه عند حد غريب،
         فلازم كل خطوة تكون موثّقة ومحمية. دي الضمانات الثمانية اللي بيشتغل بيها رفيق:
       </p>
       <div className="mt-6 space-y-4">
         {ITEMS.map((item) => (
           <div key={item.t} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ice-200">
-            <h2 className="font-display text-lg font-black text-blue-700">{item.t}</h2>
+            <h2 className="font-display text-lg font-bold text-blue-700">{item.t}</h2>
             <p className="mt-1 text-base leading-relaxed text-muted">{item.d}</p>
           </div>
         ))}
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/hosts" className="rounded-full bg-blue-500 px-5 py-3 text-base font-extrabold text-white hover:bg-blue-600">
+        <Link href="/hosts" className="rounded-full bg-blue-600 px-5 py-3 text-base font-semibold text-white hover:bg-blue-700">
           تصفّح مضيفين موثّقين
         </Link>
-        <Link href="/new-pet" className="rounded-full bg-blue-500 px-5 py-3 text-base font-extrabold text-white hover:bg-blue-600">
+        <Link href="/new-pet" className="rounded-full bg-blue-600 px-5 py-3 text-base font-semibold text-white hover:bg-blue-700">
           اعرض حيوانك
         </Link>
       </div>

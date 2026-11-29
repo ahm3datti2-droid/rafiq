@@ -29,9 +29,9 @@ export default function PetDetailPage({ params }: { params: Promise<{ id: string
   if (!pet) {
     return (
       <div className="rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-ice-200">
-        <p className="text-lg font-extrabold text-ink">الحيوان غير موجود</p>
+        <p className="text-lg font-semibold text-ink">الحيوان غير موجود</p>
         <p className="mt-1 text-base text-muted">ممكن يكون اتحذف أو الرابط غلط.</p>
-        <Link href="/pets" className="mt-4 inline-block rounded-full bg-blue-500 px-5 py-2.5 text-base font-bold text-white">تصفّح الحيوانات</Link>
+        <Link href="/pets" className="mt-4 inline-block rounded-full bg-blue-600 px-5 py-2.5 text-base font-bold text-white">تصفّح الحيوانات</Link>
       </div>
     );
   }
@@ -51,14 +51,14 @@ export default function PetDetailPage({ params }: { params: Promise<{ id: string
     <div className="grid gap-6 lg:grid-cols-3">
       <div className="lg:col-span-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={photoForPet(pet.type, pet.id, pet.photo)} alt={pet.name} className="h-80 w-full rounded-[2rem] object-cover shadow" />
+        <img src={photoForPet(pet.type, pet.id, pet.photo)} alt={pet.name} className="h-80 w-full rounded-3xl object-cover shadow" />
         <div className="mt-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ice-200">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h1 className="font-display text-3xl font-black text-ink">{pet.name}</h1>
+              <h1 className="font-display text-3xl font-bold text-ink">{pet.name}</h1>
               <p className="mt-1 text-base text-muted">{pet.governorate} — {pet.city} • صاحب الحيوان: {pet.ownerName}</p>
             </div>
-            <span className="rounded-full bg-blue-50 px-3 py-1.5 font-display text-lg font-black text-blue-700 ring-1 ring-blue-100">
+            <span className="rounded-full bg-blue-50 px-3 py-1.5 font-display text-lg font-bold text-blue-700 ring-1 ring-blue-100">
               {pet.dailyBudget} ج.م / اليوم
             </span>
           </div>
@@ -66,7 +66,7 @@ export default function PetDetailPage({ params }: { params: Promise<{ id: string
           <dl className="mt-5 space-y-3">
             {rows.map(([k, v]) => (
               <div key={k} className="flex gap-3 border-b border-ice-100 pb-3 text-base last:border-0">
-                <dt className="w-28 shrink-0 font-extrabold text-muted">{k}</dt>
+                <dt className="w-28 shrink-0 font-semibold text-muted">{k}</dt>
                 <dd className="font-bold text-ink">{v}</dd>
               </div>
             ))}
@@ -75,20 +75,20 @@ export default function PetDetailPage({ params }: { params: Promise<{ id: string
       </div>
       <div>
         <div className="rounded-3xl bg-blue-600 p-6 text-white shadow-xl">
-          <h2 className="font-display text-xl font-black text-white!">عايز تستضيف {pet.name}؟</h2>
+          <h2 className="font-display text-xl font-bold text-white!">عايز تستضيف {pet.name}؟</h2>
           <p className="mt-2 text-base leading-relaxed text-white">
             الفترة: من {formatDate(pet.from)} إلى {formatDate(pet.to)}.
             سجّل كمضيف الأول، وبعدها تواصل مع صاحب الحيوان واعمل زيارة تعارف قبل الاستلام.
           </p>
-          <Link href="/become-host" className="mt-4 block rounded-full bg-blue-500 px-5 py-3 text-center text-base font-extrabold text-white hover:bg-blue-600">
+          <Link href="/become-host" className="mt-4 block rounded-full bg-blue-600 px-5 py-3 text-center text-base font-semibold text-white hover:bg-blue-700">
             ابقى مضيف واستضيفه
           </Link>
-          <Link href="/hosts" className="mt-2 block rounded-full border border-white/40 px-5 py-3 text-center text-base font-extrabold text-white hover:bg-white/10">
+          <Link href="/hosts" className="mt-2 block rounded-full border border-white/40 px-5 py-3 text-center text-base font-semibold text-white hover:bg-white/10">
             شوف مضيفين تانيين
           </Link>
         </div>
         <div className="mt-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ice-200">
-          <h3 className="font-display font-black text-ink">قبل ما تستضيف</h3>
+          <h3 className="font-display font-bold text-ink">قبل ما تستضيف</h3>
           <ul className="mt-2 list-disc space-y-1.5 pr-5 text-base leading-relaxed text-muted">
             <li>اتأكد إن التطعيمات سارية واطلب صورة دفتر التطعيمات.</li>
             <li>اعمل زيارة تعارف قصيرة قبل الاستلام.</li>

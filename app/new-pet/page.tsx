@@ -87,30 +87,30 @@ export default function NewPetPage() {
 
   if (done) {
     return (
-      <div className="mx-auto max-w-xl rounded-[2rem] bg-white p-8 text-center shadow-sm ring-1 ring-ice-200">
-        <h1 className="font-display text-2xl font-black text-ink">حيوانك اتعرض بنجاح</h1>
+      <div className="mx-auto max-w-xl rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-ice-200">
+        <h1 className="font-display text-3xl font-bold text-ink">حيوانك اتعرض بنجاح</h1>
         <p className="mt-2 text-base leading-relaxed text-muted">
           عرض {name} اتبعت للمراجعة، وأول ما يتعتمد هيظهر للمضيفين في {customer.governorate}.
           المضيفون هيتواصلوا معاك على رقمك بعد تأكيد الحجز.
         </p>
-        <Link href="/pets" className="mt-5 inline-block rounded-full bg-blue-500 px-5 py-3 text-base font-extrabold text-white">شوف الحيوانات المعروضة</Link>
+        <Link href="/pets" className="mt-5 inline-block rounded-full bg-blue-600 px-5 py-3 text-base font-semibold text-white">شوف الحيوانات المعروضة</Link>
       </div>
     );
   }
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="font-display text-3xl font-black text-ink">اعرض حيوانك للاستضافة</h1>
+      <h1 className="font-display text-3xl font-bold text-ink">اعرض حيوانك للاستضافة</h1>
       <p className="mt-1 text-base leading-relaxed text-muted">
         سجّل بياناتك كعميل الأول، وبعدها بيانات حيوانك — العرض بيروح للمراجعة قبل ما يظهر للمضيفين.
       </p>
-      <form onSubmit={submit} className="mt-6 space-y-5 rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-ice-200">
+      <form onSubmit={submit} className="mt-6 space-y-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ice-200">
         <div>
-          <h2 className="font-display font-black text-blue-700">بياناتك كعميل</h2>
+          <h2 className="font-display font-bold text-blue-700">بياناتك كعميل</h2>
           <div className="mt-3"><CustomerFields value={customer} onChange={(p) => setCustomer({ ...customer, ...p })} showUserType={false} /></div>
         </div>
         <div>
-          <h2 className="font-display font-black text-blue-700">بيانات الحيوان</h2>
+          <h2 className="font-display font-bold text-blue-700">بيانات الحيوان</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="text-sm font-bold text-muted">اسم الحيوان *</span>
@@ -180,7 +180,7 @@ export default function NewPetPage() {
           </div>
         </div>
         {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-base font-bold text-red-700 ring-1 ring-red-200">{error}</p>}
-        <button disabled={busy} className="w-full rounded-full bg-blue-500 py-3.5 text-base font-extrabold text-white shadow hover:bg-blue-600 disabled:opacity-60">
+        <button disabled={busy} className="w-full rounded-full bg-blue-600 py-3.5 text-base font-semibold text-white shadow hover:bg-blue-700 disabled:opacity-60">
           {busy ? "جارٍ الحفظ..." : "اعرض حيواني للمراجعة"}
         </button>
       </form>

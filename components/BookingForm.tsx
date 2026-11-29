@@ -65,19 +65,19 @@ export default function BookingForm({ host }: { host: Host }) {
   if (done) {
     return (
       <div className="rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-ice-200">
-        <h2 className="font-display text-xl font-black text-ink">طلبك اتبعت للمضيف</h2>
+        <h2 className="font-display text-xl font-bold text-ink">طلبك اتبعت للمضيف</h2>
         <p className="mt-2 text-base leading-relaxed text-muted">
           طلب استضافة {petName} عند {host.name} بانتظار تأكيد المضيف.
           الفلوس بتتحجز عند رفيق ومبتوصلش للمضيف غير بعد انتهاء الاستضافة سليمة.
         </p>
-        <Link href="/bookings" className="mt-4 inline-block rounded-full bg-blue-500 px-5 py-2.5 text-base font-extrabold text-white">تابع حجوزاتي</Link>
+        <Link href="/bookings" className="mt-4 inline-block rounded-full bg-blue-600 px-5 py-2.5 text-base font-semibold text-white">تابع حجوزاتي</Link>
       </div>
     );
   }
 
   return (
     <form onSubmit={submit} className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ice-200">
-      <h2 className="font-display text-xl font-black text-ink">اطلب استضافة</h2>
+      <h2 className="font-display text-xl font-bold text-ink">اطلب استضافة</h2>
       <p className="mt-1 text-base text-muted">
         {host.pricePerDay} ج.م / اليوم • عمولة رفيق 10% • الدفع بيتحجز لحد نهاية الاستضافة.
       </p>
@@ -124,7 +124,7 @@ export default function BookingForm({ host }: { host: Host }) {
         </div>
       )}
       {error && <p className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-base font-bold text-red-700 ring-1 ring-red-200">{error}</p>}
-      <button disabled={busy || !calc} className="mt-4 w-full rounded-full bg-blue-500 py-3 text-base font-extrabold text-white shadow hover:bg-blue-600 disabled:opacity-60">
+      <button disabled={busy || !calc} className="mt-4 w-full rounded-full bg-blue-600 py-3 text-base font-semibold text-white shadow hover:bg-blue-700 disabled:opacity-60">
         {busy ? "جارٍ الإرسال..." : "ابعت طلب الحجز"}
       </button>
       <p className="mt-2 text-center text-sm text-muted">لو مش مسجّل كعميل، سجّل من <Link href="/register" className="font-bold text-blue-600 underline">هنا</Link> الأول عشان طلبك يتربط بحسابك.</p>

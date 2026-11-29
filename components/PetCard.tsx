@@ -13,19 +13,19 @@ export default function PetCard({ pet }: { pet: Pet }) {
       <div className="relative">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img} alt={pet.name} className="h-48 w-full object-cover" loading="lazy" />
-        <span className="absolute right-3 top-3 rounded-full bg-sky-100 px-3 py-1 text-base font-extrabold text-ink shadow ring-1 ring-sky-500/40">
+        <span className="absolute right-3 top-3 rounded-full bg-sky-100 px-3 py-1 text-base font-semibold text-ink shadow ring-1 ring-sky-500/40">
           {typeLabel(pet.type)} — {pet.breed}
         </span>
       </div>
-      <div className="p-5">
+      <div className="p-5 sm:p-6">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <h3 className="text-lg font-extrabold text-ink">{pet.name}</h3>
+            <h3 className="text-lg font-semibold text-ink">{pet.name}</h3>
             <p className="text-base text-muted">
               {pet.governorate} — {pet.city} • {pet.age} • {pet.gender}
             </p>
           </div>
-          <span className="shrink-0 rounded-full bg-blue-50 px-2 py-1 text-base font-extrabold text-blue-700 ring-1 ring-blue-100">
+          <span className="shrink-0 rounded-full bg-blue-50 px-2 py-1 text-base font-semibold text-blue-700 ring-1 ring-blue-100">
             {pet.dailyBudget} ج.م / اليوم
           </span>
         </div>

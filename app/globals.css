@@ -1,12 +1,42 @@
 @import "tailwindcss";
 
-/* الخط: Aref Ruqaa (رقعة عريضة) عبر next/font/google — متغير
-   --font-ruqaa معرّف على <html> في app/layout.tsx؛ أقصى وزن 700
-   فلا يُستخدم 900 أبداً — Cairo بديل احتياطي فقط */
+/* الخط: Scheherazade New — مستضاف محلياً في public/fonts/
+   (Regular 400 + Medium 500 + SemiBold 600 + Bold 700)؛
+   الأوزان المستخدمة في الموقع كلها موجودة فعلاً في الملفات،
+   فلا يُستخدم 800/900 أبداً — Cairo بديل احتياطي فقط */
+@font-face {
+  font-family: "Scheherazade New";
+  src: url("/fonts/scheherazade-new-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Scheherazade New";
+  src: url("/fonts/scheherazade-new-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Scheherazade New";
+  src: url("/fonts/scheherazade-new-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Scheherazade New";
+  src: url("/fonts/scheherazade-new-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  /* الخط: Aref Ruqaa أولاً، وCairo بديل */
-  --font-display: "Aref Ruqaa", var(--font-ruqaa), "Cairo", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Aref Ruqaa", var(--font-ruqaa), "Cairo", ui-sans-serif, system-ui, sans-serif;
+  /* الخط: Scheherazade New أولاً، وCairo بديل */
+  --font-display: "Scheherazade New", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Scheherazade New", "Cairo", ui-sans-serif, system-ui, sans-serif;
 
   /* رفيق — ثيم أزرق قوي مشبّع (مش باهت): خلفية زرقاء ثلجية واضحة
      الصبغة + أزرق عميق مشبّع للهيرو والأزرار + سماوي قوي للمسات،
@@ -57,7 +87,7 @@ html {
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 1.125rem;
-    font-weight: 700;
+    font-weight: 500;
   }
 
   h1, h2, h3, h4 {
@@ -67,19 +97,19 @@ html {
   }
 
   p, span, li, dt, dd, label, td, th {
-    font-weight: 700;
+    font-weight: 500;
   }
 
   input, select, textarea, button {
     font-family: var(--font-sans);
-    font-weight: 700;
+    font-weight: 600;
     color: var(--color-ink);
   }
 
   input::placeholder, textarea::placeholder {
     color: #1e3a56;
     opacity: 1;
-    font-weight: 700;
+    font-weight: 500;
   }
 
   ::selection {

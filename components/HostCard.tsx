@@ -20,24 +20,24 @@ export default function HostCard({ host }: { host: Host }) {
       <div className="relative">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img} alt={`بيت ${host.name}`} className="h-48 w-full object-cover" loading="lazy" />
-        <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-base font-extrabold text-blue-700 shadow">
+        <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-base font-semibold text-blue-700 shadow">
           {host.pricePerDay} ج.م / اليوم
         </span>
         {host.status === "pending" && (
-          <span className="absolute left-3 top-3 rounded-full bg-blue-600 px-3 py-1 text-xs font-extrabold text-white shadow">
+          <span className="absolute left-3 top-3 rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white shadow">
             قيد المراجعة
           </span>
         )}
       </div>
-      <div className="p-5">
+      <div className="p-5 sm:p-6">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <h3 className="text-lg font-extrabold text-ink">{host.name}</h3>
+            <h3 className="text-lg font-semibold text-ink">{host.name}</h3>
             <p className="text-base text-muted">
               {host.governorate} — {host.city}، {host.area}
             </p>
           </div>
-          <span className="shrink-0 rounded-full bg-ice-100 px-2 py-1 text-base font-extrabold text-blue-600 ring-1 ring-ice-200">
+          <span className="shrink-0 rounded-full bg-ice-100 px-2 py-1 text-base font-semibold text-blue-600 ring-1 ring-ice-200">
             ★ {host.rating.toFixed(1)} ({host.reviewsCount})
           </span>
         </div>

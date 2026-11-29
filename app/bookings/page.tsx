@@ -47,7 +47,7 @@ export default function BookingsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-black text-ink">حجوزاتي</h1>
+      <h1 className="font-display text-3xl font-bold text-ink">حجوزاتي</h1>
       <p className="mt-1 text-base text-muted">
         طلبات الاستضافة الخاصة بيك. الفلوس بتتحجز عند رفيق ومبتوصلش للمضيف غير بعد انتهاء الاستضافة سليمة.
       </p>
@@ -73,7 +73,7 @@ export default function BookingsPage() {
             <div key={b.id} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ice-200">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="font-display text-lg font-black text-ink">
+                  <h2 className="font-display text-lg font-bold text-ink">
                     {b.petName} ({typeLabel(b.petType)}) عند {b.hostName}
                   </h2>
                   <p className="text-base text-muted">
@@ -82,7 +82,7 @@ export default function BookingsPage() {
                   <p className="mt-1 text-base text-muted">صاحب الحيوان: {b.ownerName} • <span dir="ltr">{b.ownerPhone}</span></p>
                   {b.notes && <p className="mt-1 text-base text-muted">ملاحظات: {b.notes}</p>}
                 </div>
-                <span className={`rounded-full px-3 py-1 text-xs font-extrabold ring-1 ${STATUS_STYLE[b.status]}`}>
+                <span className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${STATUS_STYLE[b.status]}`}>
                   {STATUS_LABEL[b.status]}
                 </span>
               </div>
@@ -93,16 +93,16 @@ export default function BookingsPage() {
                 <div className="flex flex-wrap gap-2">
                   {b.status === "pending" && (
                     <>
-                      <button onClick={() => change(b.id, "confirmed")} className="rounded-full bg-blue-500 px-4 py-2 text-sm font-extrabold text-white hover:bg-blue-600">تأكيد الحجز</button>
-                      <button onClick={() => change(b.id, "cancelled")} className="rounded-full bg-red-50 px-4 py-2 text-sm font-extrabold text-red-700 ring-1 ring-red-200 hover:bg-red-100">إلغاء</button>
+                      <button onClick={() => change(b.id, "confirmed")} className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">تأكيد الحجز</button>
+                      <button onClick={() => change(b.id, "cancelled")} className="rounded-full bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 ring-1 ring-red-200 hover:bg-red-100">إلغاء</button>
                     </>
                   )}
                   {b.status === "confirmed" && (
-                    <button onClick={() => change(b.id, "completed")} className="rounded-full bg-sky-700 px-4 py-2 text-sm font-extrabold text-white hover:bg-sky-700">
+                    <button onClick={() => change(b.id, "completed")} className="rounded-full bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700">
                       الاستضافة خلصت — الحيوان بخير
                     </button>
                   )}
-                  <Link href={`/hosts/${b.hostId}`} className="rounded-full bg-ice-100 px-4 py-2 text-sm font-extrabold text-ink hover:bg-ice-200">
+                  <Link href={`/hosts/${b.hostId}`} className="rounded-full bg-ice-100 px-4 py-2 text-sm font-semibold text-ink hover:bg-ice-200">
                     صفحة المضيف
                   </Link>
                 </div>

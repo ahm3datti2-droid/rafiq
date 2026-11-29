@@ -32,7 +32,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
   return (
     <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ice-200">
       <p className="text-sm font-bold text-muted">{label}</p>
-      <p className="mt-1 font-display text-3xl font-black text-blue-700">{value}</p>
+      <p className="mt-1 font-display text-3xl font-bold text-blue-700">{value}</p>
       {sub && <p className="mt-1 text-sm text-muted">{sub}</p>}
     </div>
   );
@@ -41,15 +41,15 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
 function TableShell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mt-5 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-ice-200">
-      <h3 className="border-b border-ice-100 px-5 py-4 font-display font-black text-ink">{title}</h3>
+      <h3 className="border-b border-ice-100 px-5 py-4 font-display font-bold text-ink">{title}</h3>
       <div className="overflow-x-auto">{children}</div>
     </div>
   );
 }
 
-const thCls = "whitespace-nowrap px-4 py-3 text-right text-sm font-extrabold text-muted";
+const thCls = "whitespace-nowrap px-4 py-3 text-right text-sm font-semibold text-muted";
 const tdCls = "whitespace-nowrap px-4 py-3 text-base text-ink";
-const btnCls = "rounded-full px-3 py-1.5 text-sm font-extrabold ring-1";
+const btnCls = "rounded-full px-3 py-1.5 text-sm font-semibold ring-1";
 
 export default function AdminPage() {
   const [email, setEmail] = useState("");
@@ -121,9 +121,9 @@ export default function AdminPage() {
   if (!authed) {
     return (
       <div className="mx-auto max-w-md">
-        <h1 className="font-display text-3xl font-black text-ink">لوحة أدمن رفيق</h1>
+        <h1 className="font-display text-3xl font-bold text-ink">لوحة أدمن رفيق</h1>
         <p className="mt-1 text-base text-muted">دخول الأدمن محمي — للإدارة فقط.</p>
-        <form onSubmit={login} className="mt-6 space-y-3 rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-ice-200">
+        <form onSubmit={login} className="mt-6 space-y-3 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ice-200">
           <label className="block">
             <span className="text-sm font-bold text-muted">بريد الأدمن</span>
             <input dir="ltr" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full rounded-xl border border-ice-200 bg-white px-3 py-2.5 text-base text-ink" />
@@ -133,7 +133,7 @@ export default function AdminPage() {
             <input dir="ltr" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full rounded-xl border border-ice-200 bg-white px-3 py-2.5 text-base text-ink" />
           </label>
           {loginError && <p className="rounded-xl bg-red-50 px-4 py-3 text-base font-bold text-red-700 ring-1 ring-red-200">{loginError}</p>}
-          <button className="w-full rounded-full bg-blue-500 py-3 text-base font-extrabold text-white hover:bg-blue-600">دخول اللوحة</button>
+          <button className="w-full rounded-full bg-blue-600 py-3 text-base font-semibold text-white hover:bg-blue-700">دخول اللوحة</button>
         </form>
       </div>
     );
@@ -141,8 +141,8 @@ export default function AdminPage() {
 
   if (!isSupabaseConfigured) {
     return (
-      <div className="mx-auto max-w-xl rounded-[2rem] bg-white p-8 text-center shadow-sm ring-1 ring-ice-200">
-        <h1 className="font-display text-2xl font-black text-ink">لوحة الأدمن — قاعدة البيانات غير مربوطة</h1>
+      <div className="mx-auto max-w-xl rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-ice-200">
+        <h1 className="font-display text-3xl font-bold text-ink">لوحة الأدمن — قاعدة البيانات غير مربوطة</h1>
         <p className="mt-2 text-base leading-relaxed text-muted">
           اللوحة تقرأ من Supabase مباشرة. ضع NEXT_PUBLIC_SUPABASE_URL و NEXT_PUBLIC_SUPABASE_ANON_KEY
           في متغيرات بيئة Vercel وأعد النشر، وبعدها هتظهر هنا كل البيانات الحقيقية.
@@ -155,15 +155,15 @@ export default function AdminPage() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-black text-ink">لوحة أدمن رفيق</h1>
+          <h1 className="font-display text-3xl font-bold text-ink">لوحة أدمن رفيق</h1>
           <p className="mt-1 text-base text-muted">كل البيانات من Supabase مباشرة — لا توجد بيانات تجريبية.</p>
         </div>
-        <button onClick={loadAll} className="rounded-full bg-blue-500 px-5 py-2.5 text-base font-extrabold text-white hover:bg-blue-600">تحديث البيانات</button>
+        <button onClick={loadAll} className="rounded-full bg-blue-600 px-5 py-2.5 text-base font-semibold text-white hover:bg-blue-700">تحديث البيانات</button>
       </div>
 
       <div className="mt-5 flex gap-2 overflow-x-auto pb-1">
         {TABS.map((t) => (
-          <button key={t.id} onClick={() => setTab(t.id)} className={`shrink-0 rounded-full px-4 py-2 text-base font-extrabold ${tab === t.id ? "bg-blue-500 text-white" : "bg-white text-ink ring-1 ring-ice-200"}`}>
+          <button key={t.id} onClick={() => setTab(t.id)} className={`shrink-0 rounded-full px-4 py-2 text-base font-semibold ${tab === t.id ? "bg-blue-600 text-white" : "bg-white text-ink ring-1 ring-ice-200"}`}>
             {t.label}
           </button>
         ))}
