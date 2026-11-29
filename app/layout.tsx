@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
+import { Aref_Ruqaa } from "next/font/google";
 import Link from "next/link";
 import BottomNav from "@/components/BottomNav";
 import "./globals.css";
 
-// الخط: Beiruti عريض مستضاف محلياً (@font-face في globals.css) — Cairo بديل فقط
+// الخط: Aref Ruqaa (رقعة عريضة) عبر next/font/google — وزن 700 هو الأقصى؛ Cairo بديل فقط
+const arefRuqaa = Aref_Ruqaa({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
+  variable: "--font-ruqaa",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "رفيق — استضافة مؤقتة للقطط والكلاب في كل مصر",
@@ -32,7 +39,7 @@ function PawMark({ className }: { className?: string }) {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar" dir="rtl" className={arefRuqaa.variable}>
       <body className="min-h-screen font-sans antialiased">
         {/* شريط علوي أبيض — على طريقة خدمات التل الكبير: يمين الشعار، شمال أيقونات */}
         <header className="sticky top-0 z-40 border-b border-ice-200 bg-white/95 backdrop-blur">

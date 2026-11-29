@@ -1,37 +1,12 @@
 @import "tailwindcss";
 
-/* الخط: Beiruti — مستضاف محلياً في public/fonts/beiruti-bold.woff2
-   وbeiruti-extrabold.woff2 وbeiruti-black.woff2 (من الملفات التي أرسلها
-   أحمد، رخصة OFL المجانية)؛ كل الأوزان عريضة فقط (700/800/900) —
-   Cairo بديل احتياطي فقط */
-@font-face {
-  font-family: "Beiruti";
-  src: url("/fonts/beiruti-bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Beiruti";
-  src: url("/fonts/beiruti-extrabold.woff2") format("woff2");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Beiruti";
-  src: url("/fonts/beiruti-black.woff2") format("woff2");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
+/* الخط: Aref Ruqaa (رقعة عريضة) عبر next/font/google — متغير
+   --font-ruqaa معرّف على <html> في app/layout.tsx؛ أقصى وزن 700
+   فلا يُستخدم 900 أبداً — Cairo بديل احتياطي فقط */
 @theme {
-  /* الخط: Beiruti أولاً، وCairo بديل */
-  --font-display: "Beiruti", "Cairo", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Beiruti", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  /* الخط: Aref Ruqaa أولاً، وCairo بديل */
+  --font-display: "Aref Ruqaa", var(--font-ruqaa), "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Aref Ruqaa", var(--font-ruqaa), "Cairo", ui-sans-serif, system-ui, sans-serif;
 
   /* رفيق — ثيم أزرق قوي مشبّع (مش باهت): خلفية زرقاء ثلجية واضحة
      الصبغة + أزرق عميق مشبّع للهيرو والأزرار + سماوي قوي للمسات،
@@ -87,7 +62,7 @@ html {
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 900;
+    font-weight: 700;
     color: var(--color-ink);
   }
 
