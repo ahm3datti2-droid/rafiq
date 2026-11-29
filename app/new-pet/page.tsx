@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { PetType } from "@/lib/types";
 import { GOVERNORATES } from "@/lib/data";
-import { addPet, newId } from "@/lib/store";
+import { addPetAsync, newId } from "@/lib/store";
 
 export default function NewPetPage() {
   const router = useRouter();
@@ -27,7 +27,7 @@ export default function NewPetPage() {
   const [about, setAbout] = useState("");
   const [error, setError] = useState("");
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || !ownerName.trim() || !city.trim() || !from || !to || !budget) {
       setError("من فضلك املأ كل الحقول المطلوبة (*).");
@@ -41,7 +41,7 @@ export default function NewPetPage() {
       type === "cat"
         ? "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&q=80"
         : "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80";
-    addPet({
+    await addPetAsync({
       id: newId("p"),
       name: name.trim(),
       type,

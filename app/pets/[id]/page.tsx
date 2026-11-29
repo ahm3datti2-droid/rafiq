@@ -2,9 +2,9 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import type { Pet } from "@/lib/types";
+import type { Host, Pet } from "@/lib/types";
 import { formatDate, SEED_PETS, typeLabel } from "@/lib/data";
-import { getHosts, getPets } from "@/lib/store";
+import { getHostsAsync, getPetByIdAsync } from "@/lib/store";
 
 export default function PetDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -12,10 +12,21 @@ export default function PetDetailPage({ params }: { params: Promise<{ id: string
     () => SEED_PETS.find((p) => p.id === id) || null,
   );
   const [loaded, setLoaded] = useState(false);
+  const [allHosts, setAllHosts] = useState<Host[]>([]);
 
   useEffect(() => {
-    setPet(getPets().find((p) => p.id === id) || null);
-    setLoaded(true);
+    let alive = true;
+    getPetByIdAsync(id).then((p) => {
+      if (!alive) return;
+      setPet(p);
+      setLoaded(true);
+    });
+    getHostsAsync().then((list) => {
+      if (alive) setAllHosts(list);
+    });
+    return () => {
+      alive = false;
+    };
   }, [id]);
 
   if (!pet && !loaded) return <p className="py-10 text-center text-slate-500">جارٍ التحميل...</p>;
@@ -28,7 +39,7 @@ export default function PetDetailPage({ params }: { params: Promise<{ id: string
     );
   }
 
-  const matchingHosts = getHosts().filter(
+  const matchingHosts = allHosts.filter(
     (h) => h.governorate === pet.governorate && h.accepts.includes(pet.type),
   );
 

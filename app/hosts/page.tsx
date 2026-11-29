@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import HostCard from "@/components/HostCard";
 import type { Host, PetType } from "@/lib/types";
 import { GOVERNORATES, SEED_HOSTS } from "@/lib/data";
-import { getHosts } from "@/lib/store";
+import { getHostsAsync } from "@/lib/store";
 
 export default function HostsPage() {
   const [hosts, setHosts] = useState<Host[]>(SEED_HOSTS);
@@ -14,7 +14,10 @@ export default function HostsPage() {
   const [verifiedOnly, setVerifiedOnly] = useState(false);
 
   useEffect(() => {
-    setHosts(getHosts());
+    let alive = true;
+    getHostsAsync().then((list) => {
+      if (alive) setHosts(list);
+    });
     const q = new URLSearchParams(window.location.search);
     if (q.get("gov")) setGov(q.get("gov") || "");
     if (q.get("type") === "cat" || q.get("type") === "dog") setType(q.get("type") as PetType);

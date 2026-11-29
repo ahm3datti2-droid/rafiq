@@ -6,7 +6,7 @@ import BookingForm from "@/components/BookingForm";
 import { VerifiedBadge } from "@/components/HostCard";
 import type { Host } from "@/lib/types";
 import { formatDate, SEED_HOSTS, typeLabel } from "@/lib/data";
-import { getHosts } from "@/lib/store";
+import { getHostByIdAsync } from "@/lib/store";
 
 export default function HostDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -16,8 +16,15 @@ export default function HostDetailPage({ params }: { params: Promise<{ id: strin
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    setHost(getHosts().find((h) => h.id === id) || null);
-    setLoaded(true);
+    let alive = true;
+    getHostByIdAsync(id).then((h) => {
+      if (!alive) return;
+      setHost(h);
+      setLoaded(true);
+    });
+    return () => {
+      alive = false;
+    };
   }, [id]);
 
   if (!host && !loaded) return <p className="py-10 text-center text-slate-500">جارٍ التحميل...</p>;

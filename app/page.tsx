@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import HostCard from "@/components/HostCard";
 import PetCard from "@/components/PetCard";
+import type { Host, Pet } from "@/lib/types";
 import { GOVERNORATES, SEED_HOSTS, SEED_PETS } from "@/lib/data";
+import { getHostsAsync, getPetsAsync } from "@/lib/store";
 
 const STEPS_OWNER = [
   { n: "1", t: "اعرض حيوانك", d: "صوره، واكتب نوعه وعمره وتطعيماته وأكله ومواعيد السفر." },
@@ -35,6 +37,21 @@ export default function HomePage() {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [tab, setTab] = useState<"hosts" | "pets">("hosts");
+  const [hosts, setHosts] = useState<Host[]>(SEED_HOSTS);
+  const [pets, setPets] = useState<Pet[]>(SEED_PETS);
+
+  useEffect(() => {
+    let alive = true;
+    getHostsAsync().then((list) => {
+      if (alive && list.length > 0) setHosts(list);
+    });
+    getPetsAsync().then((list) => {
+      if (alive && list.length > 0) setPets(list);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   function search(e: React.FormEvent) {
     e.preventDefault();
@@ -176,7 +193,7 @@ export default function HomePage() {
           <Link href="/hosts" className="text-sm font-bold text-teal-700 hover:underline">شوف كل المضيفين ←</Link>
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SEED_HOSTS.slice(0, 4).map((h) => <HostCard key={h.id} host={h} />)}
+          {hosts.slice(0, 4).map((h) => <HostCard key={h.id} host={h} />)}
         </div>
       </section>
 
@@ -187,7 +204,7 @@ export default function HomePage() {
           <Link href="/pets" className="text-sm font-bold text-teal-700 hover:underline">شوف كل الحيوانات ←</Link>
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SEED_PETS.slice(0, 4).map((p) => <PetCard key={p.id} pet={p} />)}
+          {pets.slice(0, 4).map((p) => <PetCard key={p.id} pet={p} />)}
         </div>
         <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-800 ring-1 ring-amber-200">
           ملحوظة: المضيفون والحيوانات المعروضون حالياً بيانات تجريبية للعرض والتجربة، ومعلَّم كل واحد فيهم بـ «مثال تجريبي». أي مضيف أو حيوان تضيفه من النماذج بيظهر فوراً في القوائم وبيتحفظ على جهازك.

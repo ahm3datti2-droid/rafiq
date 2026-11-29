@@ -38,8 +38,20 @@ npm start
 3. في Vercel (فريق ahmed-8285): Add New → Project → Import من GitHub → اختار `rafiq` → Deploy.
 4. تحقق حياً من كل الصفحات على رابط Vercel.
 
+## قاعدة البيانات — Supabase (المعتمدة)
+
+- **المشروع:** https://gonwnriwcnequxsppskl.supabase.co — ref `gonwnriwcnequxsppskl`، فرانكفورت eu-central-1، خطة Free، منظمة Ahmed Attia.
+- **تفعيل الربط (خطوتان، من المتصفح):**
+  1. في Supabase Dashboard → SQL Editor → New query: الصق محتوى `supabase/schema.sql` كاملاً → Run. هذا ينشئ الجداول (hosts, pets, bookings, reviews, daily_updates) + سياسات RLS + بيانات تجريبية (8 مضيفين + 8 حيوانات + 9 تقييمات).
+  2. في Vercel (مشروع `rafiq`) → Settings → Environment Variables، أضف:
+     - `NEXT_PUBLIC_SUPABASE_URL` = `https://gonwnriwcnequxsppskl.supabase.co`
+     - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = مفتاح anon من Supabase → Settings → API (لا يُكتب في الكود أو الريبو أبداً)
+     ثم أعد النشر (Redeploy).
+- **سلوك الكود (`lib/supabase.ts` + `lib/store.ts`):** عند وجود المتغيرين يقرأ الموقع القوائم من Supabase وتُحفظ النماذج والحجوزات فيه، مع بقاء نسخة محلية في localStorage. عند غيابهما يعمل الموقع كاملاً بالبيانات الأولية + localStorage، ولا يتعطل أبداً. لا يوجد أي مفتاح في الريبو.
+- **صفحة «حجوزاتي»** تعرض الحجوزات المحفوظة محلياً على جهاز المستخدم (بلا حسابات دخول بعد)؛ الحجز نفسه يُحفظ أيضاً في Supabase عند توفر الربط.
+- **Cloudflare D1 — ملغى بقرار أحمد 2026-11-29:** مخطط SQLite القديم في `db/schema.sql` لا يعمل على Postgres ولا يُنفَّذ؛ الملف المعتمد هو `supabase/schema.sql`.
+
 ## حالة التوصيلات (2026-11-29)
 
-- **Cloudflare D1 — معطَّل:** توكن Cloudflare منتهي بتاريخ 2026-11-26 (التحقق رجّع `status: expired`). لا يمكن إنشاء قاعدة `rafiq-db` ولا R2 بهذا التوكن. بعد تجديد التوكن من لوحة Cloudflare: `wrangler d1 create rafiq-db` ثم ضع الـ `database_id` في `wrangler.toml` وطبّق `db/schema.sql`.
 - **Vercel MCP — مرفوض 403:** `list_projects` رجّع 403 على نطاق `ahmed-8285` (لازم إعادة مصادقة النطاق من المتصفح). النشر يتم من لوحة Vercel في المتصفح، وليس من MCP.
 - **GitHub — إنشاء الريبو مرفوض 403:** `create_repository` رجّع `403 Resource not accessible by integration`. الريبو لازم يتنشئ من المتصفح أولاً، وبعدها تُضاف للـ GitHub App قبل الدفع.

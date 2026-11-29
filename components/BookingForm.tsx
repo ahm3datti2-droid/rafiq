@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Host, PetType } from "@/lib/types";
 import { COMMISSION_RATE, daysBetween, formatDate } from "@/lib/data";
-import { addBooking, newId } from "@/lib/store";
+import { addBookingAsync, newId } from "@/lib/store";
 
 export default function BookingForm({ host }: { host: Host }) {
   const router = useRouter();
@@ -23,7 +23,7 @@ export default function BookingForm({ host }: { host: Host }) {
   const commission = Math.round(subtotal * COMMISSION_RATE);
   const total = subtotal + commission;
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!ownerName.trim() || !ownerPhone.trim() || !petName.trim()) {
       setError("من فضلك املأ الاسم ورقم الموبايل واسم الحيوان.");
@@ -33,7 +33,7 @@ export default function BookingForm({ host }: { host: Host }) {
       setError("تاريخ النهاية لازم يكون بعد تاريخ البداية.");
       return;
     }
-    addBooking({
+    await addBookingAsync({
       id: newId("b"),
       hostId: host.id,
       hostName: host.name,

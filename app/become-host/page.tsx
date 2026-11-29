@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { PetType } from "@/lib/types";
 import { GOVERNORATES } from "@/lib/data";
-import { addHost, newId } from "@/lib/store";
+import { addHostAsync, newId } from "@/lib/store";
 
 export default function BecomeHostPage() {
   const router = useRouter();
@@ -26,7 +26,7 @@ export default function BecomeHostPage() {
   const [agree, setAgree] = useState(false);
   const [error, setError] = useState("");
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || !phone.trim() || !city.trim() || !price || !from || !to) {
       setError("من فضلك املأ كل الحقول المطلوبة (*).");
@@ -43,7 +43,7 @@ export default function BecomeHostPage() {
     const accepts: PetType[] = [];
     if (acceptsCats) accepts.push("cat");
     if (acceptsDogs) accepts.push("dog");
-    addHost({
+    await addHostAsync({
       id: newId("h"),
       name: name.trim(),
       governorate: gov,

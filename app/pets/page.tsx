@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import PetCard from "@/components/PetCard";
 import type { Pet, PetType } from "@/lib/types";
 import { GOVERNORATES, SEED_PETS } from "@/lib/data";
-import { getPets } from "@/lib/store";
+import { getPetsAsync } from "@/lib/store";
 
 export default function PetsPage() {
   const [pets, setPets] = useState<Pet[]>(SEED_PETS);
@@ -13,7 +13,10 @@ export default function PetsPage() {
   const [maxBudget, setMaxBudget] = useState("");
 
   useEffect(() => {
-    setPets(getPets());
+    let alive = true;
+    getPetsAsync().then((list) => {
+      if (alive) setPets(list);
+    });
     const q = new URLSearchParams(window.location.search);
     if (q.get("gov")) setGov(q.get("gov") || "");
     if (q.get("type") === "cat" || q.get("type") === "dog") setType(q.get("type") as PetType);
