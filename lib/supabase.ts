@@ -211,7 +211,12 @@ export function bookingRowToBooking(row: BookingRow, hostName: string): Booking 
   };
 }
 
-// ---------- عملاء ----------
+// آخر خطأ إدخال/قراءة من Supabase (الكود فقط، لعرضه في رسالة الخطأ
+// عند فشل الحفظ — بدونها يبقى سبب الفشل مجهولاً).
+let lastSupabaseError = "";
+export function getLastSupabaseError(): string {
+  return lastSupabaseError;
+}
 
 export async function fetchCustomersFromSupabase(): Promise<Customer[] | null> {
   if (!supabase) return null;
@@ -266,7 +271,10 @@ export async function insertCustomerToSupabase(
       .select()
       .single();
     if (error || !data) {
-      if (error) console.error("[supabase] insert customers failed:", error.message, "code:", error.code, error.details ?? "");
+      if (error) {
+        lastSupabaseError = `${error.code || ""}: ${error.message}`.trim();
+        console.error("[supabase] insert customers failed:", error.message, "code:", error.code, error.details ?? "");
+      }
       return null;
     }
     return customerRowToCustomer(data as CustomerRow);

@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
-import { fetchCustomerByAuthId, insertCustomerToSupabase, supabase } from "./supabase";
+import { fetchCustomerByAuthId, insertCustomerToSupabase, supabase, getLastSupabaseError } from "./supabase";
 import { saveLocalCustomer } from "./store";
 import type { Customer } from "./types";
 import type { CustomerFormState } from "@/components/CustomerFields";
@@ -132,7 +132,8 @@ export async function signUpWithAccount(data: SignUpData): Promise<{ customer: C
     auth.user.id,
   );
   if (!customer) {
-    return { error: "الحساب اتعمل بس تعذّر حفظ بيانات العميل — ممكن رقم الموبايل ده مسجل قبل كده. جرّب تسجيل الدخول." };
+    const detail = getLastSupabaseError();
+    return { error: `الحساب اتعمل بس تعذّر حفظ بيانات العميل${detail ? ` (${detail})` : ""} — ممكن رقم الموبايل ده مسجل قبل كده. جرّب تسجيل الدخول.` };
   }
   saveLocalCustomer(customer);
   return { customer };
