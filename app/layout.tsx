@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cairo } from "next/font/google";
 import BottomNav from "@/components/BottomNav";
 import "./globals.css";
 
-// Cairo عريض — نفس خط خدمات التل الكبير
-const cairo = Cairo({ subsets: ["arabic", "latin"], weight: ["400", "600", "700", "800", "900", "1000"], variable: "--font-cairo", display: "swap" });
+// الخط: VOXO Bold مستضاف محلياً (@font-face في globals.css) — Cairo بديل فقط
 
 export const metadata: Metadata = {
   title: "رفيق — استضافة مؤقتة للقطط والكلاب في كل مصر",
@@ -35,7 +33,7 @@ function PawMark({ className }: { className?: string }) {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
-      <body className={`${cairo.variable} min-h-screen font-sans antialiased`}>
+      <body className="min-h-screen font-sans antialiased">
         {/* شريط علوي أبيض — على طريقة خدمات التل الكبير: يمين الشعار، شمال أيقونات */}
         <header className="sticky top-0 z-40 border-b border-cream-200 bg-white/95 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
