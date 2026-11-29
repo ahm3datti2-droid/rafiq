@@ -43,7 +43,7 @@ export default function HostsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold text-ink">المضيفون الموثّقون</h1>
+      <h1 className="font-display text-3xl font-black text-ink">المضيفون الموثّقون</h1>
       <p className="mt-1 text-sm text-muted">
         مضيفون في كل محافظات مصر، موثّقين بالبطاقة والعنوان. اختار الأقرب ليك والأنسب لحيوانك.
       </p>

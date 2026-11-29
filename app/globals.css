@@ -1,38 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: var(--font-alexandria), "Alexandria", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-alexandria), "Alexandria", ui-sans-serif, system-ui, sans-serif;
+  /* الخط: Cairo عريض — نفس خط خدمات التل الكبير */
+  --font-display: var(--font-cairo), "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-cairo), "Cairo", ui-sans-serif, system-ui, sans-serif;
 
-  /* رفيق — ثيم واحد لطيف ودافئ في كل الصفحات: كريمي + مرجاني + نعناعي + أصفر مشمس + وردي */
-  --color-cream-50: #fff9f2;
-  --color-cream-100: #fff6ec;
-  --color-cream-200: #ffeedd;
-  --color-cream-300: #ffddbb;
+  /* رفيق — ألوان قوية مشبعة وعالية التباين، مش باهتة: أبيض دافئ + برتقالي مرجاني حي + أخضر نعناعي عميق + أصفر ذهبي + وردي حي */
+  --color-cream-50: #fffdf8;
+  --color-cream-100: #fff3e6;
+  --color-cream-200: #ffe3c2;
+  --color-cream-300: #ffd0a0;
 
   --color-coral-50: #fff0e8;
-  --color-coral-100: #ffe4d6;
-  --color-coral-500: #ff8a5c;
-  --color-coral-600: #ff7a59;
-  --color-coral-700: #e85a4f;
+  --color-coral-100: #ffe0d0;
+  --color-coral-500: #ff5a1f;
+  --color-coral-600: #f04e23;
+  --color-coral-700: #d63e14;
 
-  --color-mint-50: #edfbf4;
-  --color-mint-100: #d9f5e8;
-  --color-mint-200: #a8e6cf;
-  --color-mint-500: #7ed3b2;
-  --color-mint-700: #2f9e7e;
+  --color-mint-50: #e6f7f0;
+  --color-mint-100: #c8f0e0;
+  --color-mint-200: #2dd4a8;
+  --color-mint-500: #14b88a;
+  --color-mint-700: #0e9f7a;
 
-  --color-sunny-100: #fff3d0;
-  --color-sunny-200: #ffe9a8;
-  --color-sunny-500: #ffc94d;
-  --color-sunny-700: #8a5a00;
+  --color-sunny-100: #fff3c4;
+  --color-sunny-200: #ffe28a;
+  --color-sunny-500: #ffb800;
+  --color-sunny-700: #7a4d00;
 
-  --color-pink-50: #fff0f3;
-  --color-pink-100: #ffe3ea;
-  --color-pink-500: #ffb3c1;
+  --color-pink-50: #fff0f5;
+  --color-pink-100: #ffd6e2;
+  --color-pink-500: #e75480;
 
-  --color-ink: #4a3228;
-  --color-muted: #8a6f63;
+  /* نص بني غامق جداً — لا يوجد أي نص باهت أو رمادي في الموقع */
+  --color-ink: #241611;
+  --color-muted: #5c3d2e;
 }
 
 html {
@@ -43,13 +45,32 @@ body {
   background-color: var(--color-cream-50);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 700;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--color-ink);
+}
+
+p, span, li, dt, dd, label, td, th {
+  font-weight: 700;
+}
+
+input, select, textarea, button {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+input::placeholder, textarea::placeholder {
+  color: #5c3d2e;
+  opacity: 1;
+  font-weight: 700;
 }
 
 ::selection {
-  background: var(--color-coral-500);
+  background: var(--color-coral-600);
   color: #fff;
 }

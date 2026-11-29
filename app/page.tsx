@@ -82,7 +82,7 @@ export default function HomePage() {
           <h1 className="mt-4 max-w-2xl font-display text-4xl font-bold leading-snug sm:text-5xl">
             سافر وانت مطمّن، أليفك مع رفيق
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/85">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-white">
             مسافر أو مشغول فترة؟ اعرض حيوانك، ومضيف موثّق يستضيفه في بيته لحد ما ترجع.
             وبتحب الحيوانات بس خايف من التزام العمر كله؟ استضيف فترة محددة واكسب من غير التزام دائم.
           </p>
@@ -147,7 +147,7 @@ export default function HomePage() {
           { n: "100%", t: "تحقق بالبطاقة" },
         ].map((s) => (
           <div key={s.t} className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-cream-200">
-            <p className="font-display text-2xl font-bold text-coral-700 sm:text-3xl">{s.n}</p>
+            <p className="font-display text-2xl font-black text-coral-700 sm:text-3xl">{s.n}</p>
             <p className="text-xs font-bold text-muted">{s.t}</p>
           </div>
         ))}
@@ -165,11 +165,11 @@ export default function HomePage() {
 
       {/* How it works */}
       <section className="mt-12">
-        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">ازاي رفيق بيشتغل؟</h2>
+        <h2 className="font-display text-2xl font-black text-ink sm:text-3xl">ازاي رفيق بيشتغل؟</h2>
         <p className="mt-1 text-sm text-muted">ثلاث خطوات بس، لصاحب الحيوان وللمضيف.</p>
         <div className="mt-5 grid gap-4 lg:grid-cols-2">
           <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-cream-200">
-            <h3 className="font-display text-lg font-bold text-coral-700">لو انت صاحب حيوان</h3>
+            <h3 className="font-display text-lg font-black text-coral-700">لو انت صاحب حيوان</h3>
             <div className="mt-4 space-y-4">
               {STEPS_OWNER.map((s) => (
                 <div key={s.n} className="flex gap-3">
@@ -180,7 +180,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-cream-200">
-            <h3 className="font-display text-lg font-bold text-coral-600">لو انت مضيف</h3>
+            <h3 className="font-display text-lg font-black text-coral-600">لو انت مضيف</h3>
             <div className="mt-4 space-y-4">
               {STEPS_HOST.map((s) => (
                 <div key={s.n} className="flex gap-3">
@@ -196,13 +196,13 @@ export default function HomePage() {
       {/* Guarantees */}
       <section className="mt-12">
         <div className="flex items-end justify-between gap-3">
-          <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">الضمانات — أساس رفيق</h2>
+          <h2 className="font-display text-2xl font-black text-ink sm:text-3xl">الضمانات — أساس رفيق</h2>
           <Link href="/guarantees" className="text-sm font-bold text-coral-600 hover:underline">اعرف التفاصيل ←</Link>
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {GUARANTEES.map((g) => (
             <div key={g.t} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
-              <p className="font-display font-bold text-ink">✓ {g.t}</p>
+              <p className="font-display font-black text-ink">✓ {g.t}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted">{g.d}</p>
             </div>
           ))}
@@ -212,7 +212,7 @@ export default function HomePage() {
       {/* Featured hosts */}
       <section className="mt-12">
         <div className="flex items-end justify-between gap-3">
-          <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">مضيفون موثّقون</h2>
+          <h2 className="font-display text-2xl font-black text-ink sm:text-3xl">مضيفون موثّقون</h2>
           <Link href="/hosts" className="text-sm font-bold text-coral-600 hover:underline">شوف كل المضيفين ←</Link>
         </div>
         <div className="mt-5">
@@ -237,7 +237,7 @@ export default function HomePage() {
       {/* Pets needing hosting */}
       <section className="mt-12">
         <div className="flex items-end justify-between gap-3">
-          <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">حيوانات محتاجة استضافة</h2>
+          <h2 className="font-display text-2xl font-black text-ink sm:text-3xl">حيوانات محتاجة استضافة</h2>
           <Link href="/pets" className="text-sm font-bold text-coral-600 hover:underline">شوف كل الحيوانات ←</Link>
         </div>
         <div className="mt-5">
@@ -261,8 +261,8 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="mt-12 overflow-hidden rounded-[2rem] bg-coral-600 px-6 py-10 text-center text-white shadow-xl sm:px-10">
-        <h2 className="font-display text-2xl font-bold sm:text-3xl">حيوانك يستاهل بيت تاني آمن وانت مسافر</h2>
-        <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-white/80">
+        <h2 className="font-display text-2xl font-black sm:text-3xl">حيوانك يستاهل بيت تاني آمن وانت مسافر</h2>
+        <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-white">
           سجّل كعميل في دقيقة، وبعدها اعرض حيوانك أو ابقى مضيف — كل حجز محمي بالبطاقة والعنوان والعقد والدفع الآمن.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

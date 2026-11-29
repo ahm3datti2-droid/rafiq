@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Alexandria } from "next/font/google";
+import { Cairo } from "next/font/google";
 import "./globals.css";
 
-const alexandria = Alexandria({ subsets: ["arabic", "latin"], weight: ["400", "500", "600", "700", "800", "900"], variable: "--font-alexandria", display: "swap" });
+// Cairo عريض — نفس خط خدمات التل الكبير
+const cairo = Cairo({ subsets: ["arabic", "latin"], weight: ["400", "600", "700", "800", "900", "1000"], variable: "--font-cairo", display: "swap" });
 
 export const metadata: Metadata = {
   title: "رفيق — استضافة مؤقتة للقطط والكلاب في كل مصر",
@@ -33,7 +34,7 @@ function PawMark({ className }: { className?: string }) {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
-      <body className={`${alexandria.variable} min-h-screen font-sans antialiased`}>
+      <body className={`${cairo.variable} min-h-screen font-sans antialiased`}>
         <header className="sticky top-0 z-40 border-b border-cream-200 bg-white/95 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
             <Link href="/" className="flex items-center gap-2.5">
@@ -41,13 +42,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <PawMark className="h-6 w-6" />
               </span>
               <span className="leading-tight">
-                <span className="block font-display text-2xl font-bold text-coral-600">رفيق</span>
+                <span className="block font-display text-2xl font-black text-coral-600">رفيق</span>
                 <span className="block text-[11px] font-bold text-coral-600">سافر وانت مطمّن، أليفك مع رفيق</span>
               </span>
             </Link>
             <nav className="hidden items-center gap-1 lg:flex">
               {NAV.map((item) => (
-                <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-sm font-bold text-ink/80 hover:bg-coral-50 hover:text-coral-700">
+                <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-sm font-bold text-ink hover:bg-coral-50 hover:text-coral-700">
                   {item.label}
                 </Link>
               ))}
@@ -63,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <nav className="flex gap-1 overflow-x-auto border-t border-cream-100 px-4 py-2 lg:hidden">
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} className="shrink-0 rounded-full bg-cream-100 px-3 py-1.5 text-xs font-bold text-ink/80">
+              <Link key={item.href} href={item.href} className="shrink-0 rounded-full bg-cream-100 px-3 py-1.5 text-xs font-bold text-ink">
                 {item.label}
               </Link>
             ))}
@@ -75,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="mt-12 border-t border-cream-200 bg-white text-ink">
           <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-4">
             <div>
-              <p className="flex items-center gap-2 font-display text-xl font-bold">
+              <p className="flex items-center gap-2 font-display text-xl font-black">
                 <PawMark className="h-6 w-6 text-coral-700" /> رفيق
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -83,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </p>
             </div>
             <div>
-              <p className="font-display font-bold">المنصة</p>
+              <p className="font-display font-black">المنصة</p>
               <ul className="mt-2 space-y-1.5 text-sm text-muted">
                 <li><Link href="/hosts" className="hover:text-coral-600">تصفّح المضيفين</Link></li>
                 <li><Link href="/pets" className="hover:text-coral-600">حيوانات محتاجة استضافة</Link></li>
@@ -92,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </ul>
             </div>
             <div>
-              <p className="font-display font-bold">الثقة والأمان</p>
+              <p className="font-display font-black">الثقة والأمان</p>
               <ul className="mt-2 space-y-1.5 text-sm text-muted">
                 <li><Link href="/guarantees" className="hover:text-coral-600">الضمانات الثمانية</Link></li>
                 <li><Link href="/about" className="hover:text-coral-600">عن رفيق</Link></li>
@@ -101,7 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </ul>
             </div>
             <div>
-              <p className="font-display font-bold">الضمانات</p>
+              <p className="font-display font-black">الضمانات</p>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 تحقق بالبطاقة والعنوان لحد البيت • عقد استضافة • دفع آمن يُحجز لحد نهاية الاستضافة • تحديث يومي بالصور والفيديو • طوارئ بيطري.
               </p>

@@ -6,7 +6,7 @@ export default function AboutPage() {
     <div className="mx-auto max-w-3xl">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={PHOTOS.heroCat} alt="قطة مرتاحة في بيت مضيف" className="h-72 w-full rounded-[2rem] object-cover shadow" />
-      <h1 className="mt-6 font-display text-3xl font-bold text-ink">عن رفيق</h1>
+      <h1 className="mt-6 font-display text-3xl font-black text-ink">عن رفيق</h1>
       <div className="mt-4 space-y-4 leading-relaxed text-muted">
         <p>
           رفيق بدأ من مشكلة حقيقية بتحصل كل يوم في مصر: حد مسافر أو مشغول فترة محددة،
@@ -31,7 +31,7 @@ export default function AboutPage() {
           { t: "عمولة عادلة", d: "10% بس من سعر الاستضافة، والباقي للمضيف." },
         ].map((c) => (
           <div key={c.t} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
-            <p className="font-display font-bold text-coral-700">{c.t}</p>
+            <p className="font-display font-black text-coral-700">{c.t}</p>
             <p className="mt-1 text-sm leading-relaxed text-muted">{c.d}</p>
           </div>
         ))}

@@ -88,7 +88,7 @@ export default function NewPetPage() {
   if (done) {
     return (
       <div className="mx-auto max-w-xl rounded-[2rem] bg-white p-8 text-center shadow-sm ring-1 ring-cream-200">
-        <h1 className="font-display text-2xl font-bold text-ink">حيوانك اتعرض بنجاح</h1>
+        <h1 className="font-display text-2xl font-black text-ink">حيوانك اتعرض بنجاح</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           عرض {name} اتبعت للمراجعة، وأول ما يتعتمد هيظهر للمضيفين في {customer.governorate}.
           المضيفون هيتواصلوا معاك على رقمك بعد تأكيد الحجز.
@@ -100,17 +100,17 @@ export default function NewPetPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="font-display text-3xl font-bold text-ink">اعرض حيوانك للاستضافة</h1>
+      <h1 className="font-display text-3xl font-black text-ink">اعرض حيوانك للاستضافة</h1>
       <p className="mt-1 text-sm leading-relaxed text-muted">
         سجّل بياناتك كعميل الأول، وبعدها بيانات حيوانك — العرض بيروح للمراجعة قبل ما يظهر للمضيفين.
       </p>
       <form onSubmit={submit} className="mt-6 space-y-5 rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-cream-200">
         <div>
-          <h2 className="font-display font-bold text-coral-700">بياناتك كعميل</h2>
+          <h2 className="font-display font-black text-coral-700">بياناتك كعميل</h2>
           <div className="mt-3"><CustomerFields value={customer} onChange={(p) => setCustomer({ ...customer, ...p })} showUserType={false} /></div>
         </div>
         <div>
-          <h2 className="font-display font-bold text-coral-700">بيانات الحيوان</h2>
+          <h2 className="font-display font-black text-coral-700">بيانات الحيوان</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="text-xs font-bold text-muted">اسم الحيوان *</span>

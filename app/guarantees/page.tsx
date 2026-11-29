@@ -17,7 +17,7 @@ export default function GuaranteesPage() {
     <div className="mx-auto max-w-3xl">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={PHOTOS.dogCatTogether} alt="كلب وقطة معاً في بيت آمن" className="h-64 w-full rounded-[2rem] object-cover shadow" />
-      <h1 className="mt-6 font-display text-3xl font-bold text-ink">الضمانات والأمان</h1>
+      <h1 className="mt-6 font-display text-3xl font-black text-ink">الضمانات والأمان</h1>
       <p className="mt-2 leading-relaxed text-muted">
         الضمانات مش ميزة إضافية في رفيق — هي أساس الفكرة. صاحب الحيوان بيسيب أليفه عند حد غريب،
         فلازم كل خطوة تكون موثّقة ومحمية. دي الضمانات الثمانية اللي بيشتغل بيها رفيق:
@@ -25,7 +25,7 @@ export default function GuaranteesPage() {
       <div className="mt-6 space-y-4">
         {ITEMS.map((item) => (
           <div key={item.t} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
-            <h2 className="font-display text-lg font-bold text-coral-700">{item.t}</h2>
+            <h2 className="font-display text-lg font-black text-coral-700">{item.t}</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted">{item.d}</p>
           </div>
         ))}

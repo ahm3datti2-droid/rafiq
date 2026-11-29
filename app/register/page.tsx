@@ -36,7 +36,7 @@ export default function RegisterPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={PHOTOS.dogCatTogether} alt="كلب وقطة معاً في بيت" className="h-56 w-full object-cover" />
         <div className="p-8">
-          <h1 className="font-display text-2xl font-bold text-ink">أهلاً بيك في رفيق، {form.fullName}!</h1>
+          <h1 className="font-display text-2xl font-black text-ink">أهلاً بيك في رفيق، {form.fullName}!</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             حسابك اتسجّل بنجاح، وحالة التوثيق بالبطاقة «بانتظار» لحد ما تراجعها الإدارة.
             دلوقتي تقدر تعرض حيوانك أو تسجّل كمضيف.
@@ -52,7 +52,7 @@ export default function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="font-display text-3xl font-bold text-ink">سجّل كعميل في رفيق</h1>
+      <h1 className="font-display text-3xl font-black text-ink">سجّل كعميل في رفيق</h1>
       <p className="mt-1 text-sm leading-relaxed text-muted">
         التسجيل مرة واحدة، وبعدها تقدر تعرض حيوانك أو تستضيف. بياناتك بتتحفظ في قاعدة بيانات رفيق،
         والتوثيق بالبطاقة بيتم قبل أول حجز.

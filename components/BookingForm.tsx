@@ -65,7 +65,7 @@ export default function BookingForm({ host }: { host: Host }) {
   if (done) {
     return (
       <div className="rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-cream-200">
-        <h2 className="font-display text-xl font-bold text-ink">طلبك اتبعت للمضيف</h2>
+        <h2 className="font-display text-xl font-black text-ink">طلبك اتبعت للمضيف</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           طلب استضافة {petName} عند {host.name} بانتظار تأكيد المضيف.
           الفلوس بتتحجز عند رفيق ومبتوصلش للمضيف غير بعد انتهاء الاستضافة سليمة.
@@ -77,7 +77,7 @@ export default function BookingForm({ host }: { host: Host }) {
 
   return (
     <form onSubmit={submit} className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-cream-200">
-      <h2 className="font-display text-xl font-bold text-ink">اطلب استضافة</h2>
+      <h2 className="font-display text-xl font-black text-ink">اطلب استضافة</h2>
       <p className="mt-1 text-sm text-muted">
         {host.pricePerDay} ج.م / اليوم • عمولة رفيق 10% • الدفع بيتحجز لحد نهاية الاستضافة.
       </p>

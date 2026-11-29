@@ -88,7 +88,7 @@ export default function BecomeHostPage() {
   if (done) {
     return (
       <div className="mx-auto max-w-xl rounded-[2rem] bg-white p-8 text-center shadow-sm ring-1 ring-cream-200">
-        <h1 className="font-display text-2xl font-bold text-ink">طلبك اتبعت للمراجعة</h1>
+        <h1 className="font-display text-2xl font-black text-ink">طلبك اتبعت للمراجعة</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           ملف المضيف بتاعك قيد المراجعة والتوثيق بالبطاقة والعنوان. أول ما الإدارة تعتمده،
           هيظهر في قائمة المضيفين ويبدأ يوصلك طلبات استضافة.
@@ -100,18 +100,18 @@ export default function BecomeHostPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="font-display text-3xl font-bold text-ink">ابقى مضيف في رفيق</h1>
+      <h1 className="font-display text-3xl font-black text-ink">ابقى مضيف في رفيق</h1>
       <p className="mt-1 text-sm leading-relaxed text-muted">
         سجّل بياناتك كمضيف — بياناتك بتتحفظ كعميل أولاً، وبعدها ملف المضيف بيروح للمراجعة
         والتوثيق بالبطاقة والعنوان قبل ما يظهر لصاحب الحيوان.
       </p>
       <form onSubmit={submit} className="mt-6 space-y-5 rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-cream-200">
         <div>
-          <h2 className="font-display font-bold text-coral-700">بياناتك كعميل</h2>
+          <h2 className="font-display font-black text-coral-700">بياناتك كعميل</h2>
           <div className="mt-3"><CustomerFields value={customer} onChange={(p) => setCustomer({ ...customer, ...p })} showUserType={false} /></div>
         </div>
         <div>
-          <h2 className="font-display font-bold text-coral-700">ملف المضيف</h2>
+          <h2 className="font-display font-black text-coral-700">ملف المضيف</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="text-xs font-bold text-muted">سعر اليوم (ج.م) *</span>

@@ -46,10 +46,10 @@ export default function HostDetailPage({ params }: { params: Promise<{ id: strin
         <div className="mt-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-cream-200">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h1 className="font-display text-3xl font-bold text-ink">{host.name}</h1>
+              <h1 className="font-display text-3xl font-black text-ink">{host.name}</h1>
               <p className="mt-1 text-sm text-muted">{host.governorate} — {host.city}، {host.area} • {host.homeType}</p>
             </div>
-            <span className="rounded-full bg-cream-100 px-3 py-1.5 font-display text-lg font-bold text-coral-600 ring-1 ring-cream-200">
+            <span className="rounded-full bg-cream-100 px-3 py-1.5 font-display text-lg font-black text-coral-600 ring-1 ring-cream-200">
               ★ {host.rating.toFixed(1)} ({host.reviewsCount} تقييم)
             </span>
           </div>
@@ -70,7 +70,7 @@ export default function HostDetailPage({ params }: { params: Promise<{ id: strin
         </div>
 
         <div className="mt-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-cream-200">
-          <h2 className="font-display text-xl font-bold text-ink">تقييمات المضيف</h2>
+          <h2 className="font-display text-xl font-black text-ink">تقييمات المضيف</h2>
           {host.reviews.length === 0 ? (
             <p className="mt-3 text-sm text-muted">لسه مفيش تقييمات لهذا المضيف — التقييمات بتظهر بعد أول استضافة مكتملة.</p>
           ) : (

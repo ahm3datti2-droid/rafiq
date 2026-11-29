@@ -13,14 +13,14 @@ export default function ContactPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="font-display text-3xl font-bold text-ink">تواصل معنا</h1>
+      <h1 className="font-display text-3xl font-black text-ink">تواصل معنا</h1>
       <p className="mt-1 text-sm leading-relaxed text-muted">
         عندك سؤال عن حجز، أو شكوى عن استضافة، أو اقتراح لتحسين رفيق؟ ابعت رسالتك،
         وفريق رفيق هيرد عليك على رقمك.
       </p>
       {done ? (
         <div className="mt-6 rounded-[2rem] bg-white p-8 text-center shadow-sm ring-1 ring-cream-200">
-          <h2 className="font-display text-xl font-bold text-ink">رسالتك اتبعتت، {name}</h2>
+          <h2 className="font-display text-xl font-black text-ink">رسالتك اتبعتت، {name}</h2>
           <p className="mt-2 text-sm text-muted">هنرد عليك على رقم {phone} في أقرب وقت.</p>
           <Link href="/" className="mt-4 inline-block rounded-full bg-coral-500 px-5 py-3 text-sm font-extrabold text-white">رجوع للرئيسية</Link>
         </div>
@@ -50,8 +50,8 @@ export default function ContactPage() {
         </form>
       )}
       <div className="mt-6 rounded-3xl bg-coral-600 p-6 text-white shadow-xl">
-        <h2 className="font-display text-lg font-bold">طوارئ أثناء استضافة؟</h2>
-        <p className="mt-1 text-sm leading-relaxed text-white/80">
+        <h2 className="font-display text-lg font-black">طوارئ أثناء استضافة؟</h2>
+        <p className="mt-1 text-sm leading-relaxed text-white">
           لو حيوانك في استضافة حالياً وحصل طارئ، تواصل مع المضيف مباشرة من صفحة الحجز،
           ومع الدكتور البيطري المسجّل في العقد فوراً.
         </p>

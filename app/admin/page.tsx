@@ -32,7 +32,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
   return (
     <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
       <p className="text-xs font-bold text-muted">{label}</p>
-      <p className="mt-1 font-display text-3xl font-bold text-coral-700">{value}</p>
+      <p className="mt-1 font-display text-3xl font-black text-coral-700">{value}</p>
       {sub && <p className="mt-1 text-xs text-muted">{sub}</p>}
     </div>
   );
@@ -41,7 +41,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
 function TableShell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mt-5 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-cream-200">
-      <h3 className="border-b border-cream-100 px-5 py-4 font-display font-bold text-ink">{title}</h3>
+      <h3 className="border-b border-cream-100 px-5 py-4 font-display font-black text-ink">{title}</h3>
       <div className="overflow-x-auto">{children}</div>
     </div>
   );
@@ -121,7 +121,7 @@ export default function AdminPage() {
   if (!authed) {
     return (
       <div className="mx-auto max-w-md">
-        <h1 className="font-display text-3xl font-bold text-ink">لوحة أدمن رفيق</h1>
+        <h1 className="font-display text-3xl font-black text-ink">لوحة أدمن رفيق</h1>
         <p className="mt-1 text-sm text-muted">دخول الأدمن محمي — للإدارة فقط.</p>
         <form onSubmit={login} className="mt-6 space-y-3 rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-cream-200">
           <label className="block">
@@ -142,7 +142,7 @@ export default function AdminPage() {
   if (!isSupabaseConfigured) {
     return (
       <div className="mx-auto max-w-xl rounded-[2rem] bg-white p-8 text-center shadow-sm ring-1 ring-cream-200">
-        <h1 className="font-display text-2xl font-bold text-ink">لوحة الأدمن — قاعدة البيانات غير مربوطة</h1>
+        <h1 className="font-display text-2xl font-black text-ink">لوحة الأدمن — قاعدة البيانات غير مربوطة</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           اللوحة تقرأ من Supabase مباشرة. ضع NEXT_PUBLIC_SUPABASE_URL و NEXT_PUBLIC_SUPABASE_ANON_KEY
           في متغيرات بيئة Vercel وأعد النشر، وبعدها هتظهر هنا كل البيانات الحقيقية.
@@ -155,7 +155,7 @@ export default function AdminPage() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-bold text-ink">لوحة أدمن رفيق</h1>
+          <h1 className="font-display text-3xl font-black text-ink">لوحة أدمن رفيق</h1>
           <p className="mt-1 text-sm text-muted">كل البيانات من Supabase مباشرة — لا توجد بيانات تجريبية.</p>
         </div>
         <button onClick={loadAll} className="rounded-full bg-coral-500 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-coral-600">تحديث البيانات</button>

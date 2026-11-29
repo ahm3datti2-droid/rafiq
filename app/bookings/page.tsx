@@ -47,7 +47,7 @@ export default function BookingsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold text-ink">حجوزاتي</h1>
+      <h1 className="font-display text-3xl font-black text-ink">حجوزاتي</h1>
       <p className="mt-1 text-sm text-muted">
         طلبات الاستضافة الخاصة بيك. الفلوس بتتحجز عند رفيق ومبتوصلش للمضيف غير بعد انتهاء الاستضافة سليمة.
       </p>
@@ -73,7 +73,7 @@ export default function BookingsPage() {
             <div key={b.id} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="font-display text-lg font-bold text-ink">
+                  <h2 className="font-display text-lg font-black text-ink">
                     {b.petName} ({typeLabel(b.petType)}) عند {b.hostName}
                   </h2>
                   <p className="text-sm text-muted">

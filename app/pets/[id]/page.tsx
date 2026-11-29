@@ -55,10 +55,10 @@ export default function PetDetailPage({ params }: { params: Promise<{ id: string
         <div className="mt-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-cream-200">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h1 className="font-display text-3xl font-bold text-ink">{pet.name}</h1>
+              <h1 className="font-display text-3xl font-black text-ink">{pet.name}</h1>
               <p className="mt-1 text-sm text-muted">{pet.governorate} — {pet.city} • صاحب الحيوان: {pet.ownerName}</p>
             </div>
-            <span className="rounded-full bg-coral-50 px-3 py-1.5 font-display text-lg font-bold text-coral-700 ring-1 ring-coral-100">
+            <span className="rounded-full bg-coral-50 px-3 py-1.5 font-display text-lg font-black text-coral-700 ring-1 ring-coral-100">
               {pet.dailyBudget} ج.م / اليوم
             </span>
           </div>
@@ -75,8 +75,8 @@ export default function PetDetailPage({ params }: { params: Promise<{ id: string
       </div>
       <div>
         <div className="rounded-3xl bg-coral-600 p-6 text-white shadow-xl">
-          <h2 className="font-display text-xl font-bold">عايز تستضيف {pet.name}؟</h2>
-          <p className="mt-2 text-sm leading-relaxed text-white/80">
+          <h2 className="font-display text-xl font-black">عايز تستضيف {pet.name}؟</h2>
+          <p className="mt-2 text-sm leading-relaxed text-white">
             الفترة: من {formatDate(pet.from)} إلى {formatDate(pet.to)}.
             سجّل كمضيف الأول، وبعدها تواصل مع صاحب الحيوان واعمل زيارة تعارف قبل الاستلام.
           </p>
@@ -88,7 +88,7 @@ export default function PetDetailPage({ params }: { params: Promise<{ id: string
           </Link>
         </div>
         <div className="mt-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
-          <h3 className="font-display font-bold text-ink">قبل ما تستضيف</h3>
+          <h3 className="font-display font-black text-ink">قبل ما تستضيف</h3>
           <ul className="mt-2 list-disc space-y-1.5 pr-5 text-sm leading-relaxed text-muted">
             <li>اتأكد إن التطعيمات سارية واطلب صورة دفتر التطعيمات.</li>
             <li>اعمل زيارة تعارف قصيرة قبل الاستلام.</li>
