@@ -3,7 +3,7 @@ import Link from "next/link";
 import BottomNav from "@/components/BottomNav";
 import "./globals.css";
 
-// الخط: Amiri مستضاف محلياً (@font-face في globals.css) — Cairo بديل فقط
+// الخط: Beiruti عريض مستضاف محلياً (@font-face في globals.css) — Cairo بديل فقط
 
 export const metadata: Metadata = {
   title: "رفيق — استضافة مؤقتة للقطط والكلاب في كل مصر",

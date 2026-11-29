@@ -148,16 +148,16 @@ export default function BecomeHostPage() {
               <input dir="ltr" type="url" value={homePhotoUrl} onChange={(e) => setHomePhotoUrl(e.target.value)} placeholder="https://..." className={inputCls} />
             </label>
             <label className="col-span-2 flex items-center gap-2 text-base font-bold text-ink">
-              <input type="checkbox" checked={acceptsCats} onChange={(e) => setAcceptsCats(e.target.checked)} className="h-4 w-4 accent-[#0B5FA5]" /> أقبل القطط
+              <input type="checkbox" checked={acceptsCats} onChange={(e) => setAcceptsCats(e.target.checked)} className="h-4 w-4 accent-[#0A5CB8]" /> أقبل القطط
             </label>
             <label className="col-span-2 flex items-center gap-2 text-base font-bold text-ink">
-              <input type="checkbox" checked={acceptsDogs} onChange={(e) => setAcceptsDogs(e.target.checked)} className="h-4 w-4 accent-[#0B5FA5]" /> أقبل الكلاب
+              <input type="checkbox" checked={acceptsDogs} onChange={(e) => setAcceptsDogs(e.target.checked)} className="h-4 w-4 accent-[#0A5CB8]" /> أقبل الكلاب
             </label>
             <label className="col-span-2 flex items-center gap-2 text-base font-bold text-ink">
-              <input type="checkbox" checked={hasOtherPets} onChange={(e) => setHasOtherPets(e.target.checked)} className="h-4 w-4 accent-[#0B5FA5]" /> عندي حيوانات أخرى في البيت
+              <input type="checkbox" checked={hasOtherPets} onChange={(e) => setHasOtherPets(e.target.checked)} className="h-4 w-4 accent-[#0A5CB8]" /> عندي حيوانات أخرى في البيت
             </label>
             <label className="col-span-2 flex items-center gap-2 text-base font-bold text-ink">
-              <input type="checkbox" checked={hasKids} onChange={(e) => setHasKids(e.target.checked)} className="h-4 w-4 accent-[#0B5FA5]" /> عندي أطفال في البيت
+              <input type="checkbox" checked={hasKids} onChange={(e) => setHasKids(e.target.checked)} className="h-4 w-4 accent-[#0A5CB8]" /> عندي أطفال في البيت
             </label>
             <label className="col-span-2 block">
               <span className="text-sm font-bold text-muted">عنك وعن بيتك *</span>
@@ -166,7 +166,7 @@ export default function BecomeHostPage() {
           </div>
         </div>
         <label className="flex items-start gap-2 text-base leading-relaxed text-muted">
-          <input required type="checkbox" className="mt-1 h-4 w-4 accent-[#0B5FA5]" />
+          <input required type="checkbox" className="mt-1 h-4 w-4 accent-[#0A5CB8]" />
           أوافق على التوثيق بالبطاقة والعنوان لحد البيت، والتحديث اليومي بالصور والفيديو، وشروط الاستضافة.
         </label>
         {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-base font-bold text-red-700 ring-1 ring-red-200">{error}</p>}

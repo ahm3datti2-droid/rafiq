@@ -1,58 +1,67 @@
 @import "tailwindcss";
 
-/* الخط: Amiri — مستضاف محلياً في public/fonts/amiri-regular.woff2
-   وamiri-bold.woff2 (من الملفات التي أرسلها أحمد، رخصة OFL المجانية)؛
+/* الخط: Beiruti — مستضاف محلياً في public/fonts/beiruti-bold.woff2
+   وbeiruti-extrabold.woff2 وbeiruti-black.woff2 (من الملفات التي أرسلها
+   أحمد، رخصة OFL المجانية)؛ كل الأوزان عريضة فقط (700/800/900) —
    Cairo بديل احتياطي فقط */
 @font-face {
-  font-family: "Amiri";
-  src: url("/fonts/amiri-regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Amiri";
-  src: url("/fonts/amiri-bold.woff2") format("woff2");
+  font-family: "Beiruti";
+  src: url("/fonts/beiruti-bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Beiruti";
+  src: url("/fonts/beiruti-extrabold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Beiruti";
+  src: url("/fonts/beiruti-black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  /* الخط: Amiri أولاً، وCairo بديل */
-  --font-display: "Amiri", "Cairo", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Amiri", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  /* الخط: Beiruti أولاً، وCairo بديل */
+  --font-display: "Beiruti", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Beiruti", "Cairo", ui-sans-serif, system-ui, sans-serif;
 
-  /* رفيق — ثيم تلجي أزرق وأبيض: خلفية ثلجية زرقاء فاتحة + أزرق عميق
-     واضح للهيرو والأزرار + سماوي فاتح للمسات، ونص كحلي غامق جداً —
-     لا أخضر ولا أصفر ولا مرجاني ولا وردي في الموقع */
-  --color-ice-50: #f4faff;
-  --color-ice-100: #eaf5ff;
-  --color-ice-200: #dff0fe;
-  --color-ice-300: #bfe3fb;
+  /* رفيق — ثيم أزرق قوي مشبّع (مش باهت): خلفية زرقاء ثلجية واضحة
+     الصبغة + أزرق عميق مشبّع للهيرو والأزرار + سماوي قوي للمسات،
+     ونص كحلي غامق جداً — لا أخضر ولا أصفر ولا مرجاني ولا وردي */
+  --color-ice-50: #e3f2ff;
+  --color-ice-100: #dceefe;
+  --color-ice-200: #c4e2fd;
+  --color-ice-300: #8fc8f8;
 
-  /* أزرق عميق — الهيرو والأزرار الرئيسية والعناوين المميزة */
-  --color-blue-50: #eaf5ff;
-  --color-blue-100: #dff0fe;
-  --color-blue-200: #bfe3fb;
-  --color-blue-300: #7cc4f5;
-  --color-blue-500: #1280d6;
-  --color-blue-600: #0b5fa5;
-  --color-blue-700: #084c85;
-  --color-blue-800: #0a3d68;
+  /* أزرق عميق مشبّع — الهيرو والأزرار الرئيسية والعناوين المميزة */
+  --color-blue-50: #dceefe;
+  --color-blue-100: #c4e2fd;
+  --color-blue-200: #8fc8f8;
+  --color-blue-300: #4aa8ef;
+  --color-blue-500: #0a6bd0;
+  --color-blue-600: #0a5cb8;
+  --color-blue-700: #084b8a;
+  --color-blue-800: #073e73;
 
-  /* سماوي فاتح — شارات التوثيق والحالات والخلفيات الخفيفة */
-  --color-sky-50: #eaf5ff;
-  --color-sky-100: #dff0fe;
-  --color-sky-200: #bfe3fb;
-  --color-sky-300: #7cc4f5;
-  --color-sky-500: #1280d6;
-  --color-sky-700: #084c85;
+  /* سماوي قوي — شارات التوثيق والحالات والخلفيات الخفيفة */
+  --color-sky-50: #dceefe;
+  --color-sky-100: #c4e2fd;
+  --color-sky-200: #8fc8f8;
+  --color-sky-300: #4aa8ef;
+  --color-sky-500: #0a6bd0;
+  --color-sky-700: #084b8a;
 
   /* نص كحلي غامق جداً — لا يوجد أي نص باهت أو رمادي في الموقع */
   --color-ink: #0f2a44;
-  --color-muted: #33506e;
+  --color-muted: #1e3a56;
 }
 
 html {
@@ -93,7 +102,7 @@ html {
   }
 
   input::placeholder, textarea::placeholder {
-    color: #33506e;
+    color: #1e3a56;
     opacity: 1;
     font-weight: 700;
   }

@@ -69,7 +69,7 @@ export default function HostsPage() {
           <input type="number" min={0} value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="مثال: 150" className={inputCls} />
         </label>
         <label className="mt-5 flex cursor-pointer items-center gap-2 text-base font-bold text-ink">
-          <input type="checkbox" checked={verifiedOnly} onChange={(e) => setVerifiedOnly(e.target.checked)} className="h-4 w-4 accent-[#0B5FA5]" />
+          <input type="checkbox" checked={verifiedOnly} onChange={(e) => setVerifiedOnly(e.target.checked)} className="h-4 w-4 accent-[#0A5CB8]" />
           موثّق بطاقة وعنوان فقط
         </label>
       </div>
