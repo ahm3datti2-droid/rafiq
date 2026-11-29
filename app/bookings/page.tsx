@@ -48,13 +48,13 @@ export default function BookingsPage() {
   return (
     <div>
       <h1 className="font-display text-3xl font-black text-ink">حجوزاتي</h1>
-      <p className="mt-1 text-sm text-muted">
+      <p className="mt-1 text-base text-muted">
         طلبات الاستضافة الخاصة بيك. الفلوس بتتحجز عند رفيق ومبتوصلش للمضيف غير بعد انتهاء الاستضافة سليمة.
       </p>
       <div className="mt-4 max-w-sm">
         <label className="block">
-          <span className="text-xs font-bold text-muted">اعرض حجوزات رقم موبايل معين (اختياري)</span>
-          <input dir="ltr" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01xxxxxxxxx" className="mt-1 w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-ink" />
+          <span className="text-sm font-bold text-muted">اعرض حجوزات رقم موبايل معين (اختياري)</span>
+          <input dir="ltr" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01xxxxxxxxx" className="mt-1 w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-base text-ink" />
         </label>
       </div>
       {visible.length === 0 ? (
@@ -76,33 +76,33 @@ export default function BookingsPage() {
                   <h2 className="font-display text-lg font-black text-ink">
                     {b.petName} ({typeLabel(b.petType)}) عند {b.hostName}
                   </h2>
-                  <p className="text-sm text-muted">
+                  <p className="text-base text-muted">
                     من {formatDate(b.from)} إلى {formatDate(b.to)} • {b.days} يوم • {b.pricePerDay} ج.م / اليوم
                   </p>
-                  <p className="mt-1 text-sm text-muted">صاحب الحيوان: {b.ownerName} • <span dir="ltr">{b.ownerPhone}</span></p>
-                  {b.notes && <p className="mt-1 text-sm text-muted">ملاحظات: {b.notes}</p>}
+                  <p className="mt-1 text-base text-muted">صاحب الحيوان: {b.ownerName} • <span dir="ltr">{b.ownerPhone}</span></p>
+                  {b.notes && <p className="mt-1 text-base text-muted">ملاحظات: {b.notes}</p>}
                 </div>
                 <span className={`rounded-full px-3 py-1 text-xs font-extrabold ring-1 ${STATUS_STYLE[b.status]}`}>
                   {STATUS_LABEL[b.status]}
                 </span>
               </div>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-cream-100 pt-3">
-                <p className="text-sm">
+                <p className="text-base">
                   الإجمالي: <b>{b.total} ج.م</b> <span className="text-muted">(شامل عمولة رفيق {b.commission} ج.م)</span>
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {b.status === "pending" && (
                     <>
-                      <button onClick={() => change(b.id, "confirmed")} className="rounded-full bg-coral-500 px-4 py-2 text-xs font-extrabold text-white hover:bg-coral-600">تأكيد الحجز</button>
-                      <button onClick={() => change(b.id, "cancelled")} className="rounded-full bg-red-50 px-4 py-2 text-xs font-extrabold text-red-700 ring-1 ring-red-200 hover:bg-red-100">إلغاء</button>
+                      <button onClick={() => change(b.id, "confirmed")} className="rounded-full bg-coral-500 px-4 py-2 text-sm font-extrabold text-white hover:bg-coral-600">تأكيد الحجز</button>
+                      <button onClick={() => change(b.id, "cancelled")} className="rounded-full bg-red-50 px-4 py-2 text-sm font-extrabold text-red-700 ring-1 ring-red-200 hover:bg-red-100">إلغاء</button>
                     </>
                   )}
                   {b.status === "confirmed" && (
-                    <button onClick={() => change(b.id, "completed")} className="rounded-full bg-mint-700 px-4 py-2 text-xs font-extrabold text-white hover:bg-mint-700">
+                    <button onClick={() => change(b.id, "completed")} className="rounded-full bg-mint-700 px-4 py-2 text-sm font-extrabold text-white hover:bg-mint-700">
                       الاستضافة خلصت — الحيوان بخير
                     </button>
                   )}
-                  <Link href={`/hosts/${b.hostId}`} className="rounded-full bg-cream-100 px-4 py-2 text-xs font-extrabold text-ink hover:bg-cream-200">
+                  <Link href={`/hosts/${b.hostId}`} className="rounded-full bg-cream-100 px-4 py-2 text-sm font-extrabold text-ink hover:bg-cream-200">
                     صفحة المضيف
                   </Link>
                 </div>

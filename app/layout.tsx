@@ -3,7 +3,7 @@ import Link from "next/link";
 import BottomNav from "@/components/BottomNav";
 import "./globals.css";
 
-// الخط: VOXO Bold مستضاف محلياً (@font-face في globals.css) — Cairo بديل فقط
+// الخط: Amiri مستضاف محلياً (@font-face في globals.css) — Cairo بديل فقط
 
 export const metadata: Metadata = {
   title: "رفيق — استضافة مؤقتة للقطط والكلاب في كل مصر",
@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
               <span className="leading-tight">
                 <span className="block font-display text-2xl font-black text-ink">رفيق</span>
-                <span className="block text-[11px] font-bold text-muted">استضافة مؤقتة للقطط والكلاب</span>
+                <span className="block text-base font-bold text-muted">استضافة مؤقتة للقطط والكلاب</span>
               </span>
             </Link>
             <div className="flex items-center gap-2">
@@ -65,11 +65,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </summary>
                 <nav className="absolute left-0 top-12 w-64 rounded-3xl bg-white p-2 shadow-xl ring-1 ring-cream-200">
                   {NAV.map((item) => (
-                    <Link key={item.href} href={item.href} className="block rounded-2xl px-4 py-3 text-sm font-extrabold text-ink hover:bg-cream-100">
+                    <Link key={item.href} href={item.href} className="block rounded-2xl px-4 py-3 text-base font-extrabold text-ink hover:bg-cream-100">
                       {item.label}
                     </Link>
                   ))}
-                  <Link href="/admin" className="block rounded-2xl px-4 py-3 text-sm font-extrabold text-ink hover:bg-cream-100">
+                  <Link href="/admin" className="block rounded-2xl px-4 py-3 text-base font-extrabold text-ink hover:bg-cream-100">
                     لوحة الأدمن
                   </Link>
                 </nav>
@@ -78,7 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <nav className="mx-auto hidden max-w-6xl items-center gap-1 px-4 pb-2 lg:flex">
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-sm font-bold text-ink hover:bg-cream-100 hover:text-emerald-700">
+              <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-base font-bold text-ink hover:bg-cream-100 hover:text-emerald-700">
                 {item.label}
               </Link>
             ))}
@@ -95,13 +95,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p className="flex items-center gap-2 font-display text-xl font-black">
                 <PawMark className="h-6 w-6 text-coral-700" /> رفيق
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
+              <p className="mt-2 text-base leading-relaxed text-muted">
                 استضافة مؤقتة للقطط والكلاب في بيت مضيف موثّق، في كل محافظات مصر.
               </p>
             </div>
             <div>
               <p className="font-display font-black">المنصة</p>
-              <ul className="mt-2 space-y-1.5 text-sm text-muted">
+              <ul className="mt-2 space-y-1.5 text-base text-muted">
                 <li><Link href="/hosts" className="hover:text-coral-600">تصفّح المضيفين</Link></li>
                 <li><Link href="/pets" className="hover:text-coral-600">حيوانات محتاجة استضافة</Link></li>
                 <li><Link href="/register" className="hover:text-coral-600">سجّل كعميل</Link></li>
@@ -110,8 +110,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div>
               <p className="font-display font-black">الثقة والأمان</p>
-              <ul className="mt-2 space-y-1.5 text-sm text-muted">
-                <li><Link href="/guarantees" className="hover:text-coral-600">الضمانات الثمانية</Link></li>
+              <ul className="mt-2 space-y-1.5 text-base text-muted">
+                <li><Link href="/guarantees" className="hover:text-coral-600">الضمانات</Link></li>
                 <li><Link href="/about" className="hover:text-coral-600">عن رفيق</Link></li>
                 <li><Link href="/faq" className="hover:text-coral-600">الأسئلة الشائعة</Link></li>
                 <li><Link href="/contact" className="hover:text-coral-600">تواصل معنا</Link></li>
@@ -119,12 +119,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div>
               <p className="font-display font-black">الضمانات</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
+              <p className="mt-2 text-base leading-relaxed text-muted">
                 تحقق بالبطاقة والعنوان لحد البيت • عقد استضافة • دفع آمن يُحجز لحد نهاية الاستضافة • تحديث يومي بالصور والفيديو • طوارئ بيطري.
               </p>
             </div>
           </div>
-          <p className="border-t border-cream-200 py-4 text-center text-xs text-muted">
+          <p className="border-t border-cream-200 py-4 text-center text-sm text-muted">
             رفيق © 2026 — عمولة المنصة 10% من سعر الاستضافة • جميع الحقوق محفوظة
           </p>
         </footer>

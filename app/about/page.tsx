@@ -32,13 +32,13 @@ export default function AboutPage() {
         ].map((c) => (
           <div key={c.t} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
             <p className="font-display font-black text-coral-700">{c.t}</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted">{c.d}</p>
+            <p className="mt-1 text-base leading-relaxed text-muted">{c.d}</p>
           </div>
         ))}
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/register" className="rounded-full bg-coral-500 px-5 py-3 text-sm font-extrabold text-white">سجّل كعميل</Link>
-        <Link href="/guarantees" className="rounded-full bg-coral-500 px-5 py-3 text-sm font-extrabold text-white">اقرأ الضمانات</Link>
+        <Link href="/register" className="rounded-full bg-coral-500 px-5 py-3 text-base font-extrabold text-white">سجّل كعميل</Link>
+        <Link href="/guarantees" className="rounded-full bg-coral-500 px-5 py-3 text-base font-extrabold text-white">اقرأ الضمانات</Link>
       </div>
     </div>
   );

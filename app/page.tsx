@@ -98,30 +98,30 @@ export default function HomePage() {
           {/* شريط بحث أبيض */}
           <form onSubmit={search} className="mt-8">
             <div className="mb-3 flex gap-2">
-              <button type="button" onClick={() => setTab("hosts")} className={`flex-1 rounded-full py-2.5 text-sm font-extrabold sm:flex-none sm:px-6 ${tab === "hosts" ? "bg-white text-emerald-700" : "bg-white/25 text-white! ring-1 ring-white/50"}`}>
+              <button type="button" onClick={() => setTab("hosts")} className={`flex-1 rounded-full py-2.5 text-base font-extrabold sm:flex-none sm:px-6 ${tab === "hosts" ? "bg-white text-emerald-700" : "bg-white/25 text-white! ring-1 ring-white/50"}`}>
                 أدوّر على مضيف
               </button>
-              <button type="button" onClick={() => setTab("pets")} className={`flex-1 rounded-full py-2.5 text-sm font-extrabold sm:flex-none sm:px-6 ${tab === "pets" ? "bg-white text-emerald-700" : "bg-white/25 text-white! ring-1 ring-white/50"}`}>
+              <button type="button" onClick={() => setTab("pets")} className={`flex-1 rounded-full py-2.5 text-base font-extrabold sm:flex-none sm:px-6 ${tab === "pets" ? "bg-white text-emerald-700" : "bg-white/25 text-white! ring-1 ring-white/50"}`}>
                 أدوّر على حيوان أستضيفه
               </button>
             </div>
             <div className="flex flex-col gap-2 rounded-3xl bg-white p-2 shadow-2xl sm:flex-row sm:items-center sm:rounded-full">
               <label className="flex-1">
                 <span className="sr-only">المحافظة</span>
-                <select value={gov} onChange={(e) => setGov(e.target.value)} className="w-full rounded-full bg-white px-4 py-3 text-sm font-bold text-ink outline-none">
+                <select value={gov} onChange={(e) => setGov(e.target.value)} className="w-full rounded-full bg-white px-4 py-3 text-base font-bold text-ink outline-none">
                   <option value="">كل المحافظات</option>
                   {GOVERNORATES.map((g) => <option key={g} value={g}>{g}</option>)}
                 </select>
               </label>
               <label className="flex-1">
                 <span className="sr-only">نوع الحيوان</span>
-                <select value={type} onChange={(e) => setType(e.target.value)} className="w-full rounded-full bg-white px-4 py-3 text-sm font-bold text-ink outline-none">
+                <select value={type} onChange={(e) => setType(e.target.value)} className="w-full rounded-full bg-white px-4 py-3 text-base font-bold text-ink outline-none">
                   <option value="">قطط وكلاب</option>
                   <option value="cat">قطط</option>
                   <option value="dog">كلاب</option>
                 </select>
               </label>
-              <button type="submit" className="rounded-full bg-emerald-600 px-8 py-3 text-sm font-extrabold text-white! shadow hover:bg-emerald-700">
+              <button type="submit" className="rounded-full bg-emerald-600 px-8 py-3 text-base font-extrabold text-white! shadow hover:bg-emerald-700">
                 ابحث
               </button>
             </div>
@@ -130,7 +130,7 @@ export default function HomePage() {
           {/* اختصارات سريعة */}
           <div className="mt-4 flex flex-wrap gap-2">
             {CHIPS.map((c) => (
-              <Link key={c.label} href={c.href} className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-extrabold text-white hover:bg-white/20">
+              <Link key={c.label} href={c.href} className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-base font-extrabold text-white hover:bg-white/20">
                 {c.label}
               </Link>
             ))}
@@ -138,10 +138,10 @@ export default function HomePage() {
 
           {/* أزرار رئيسية */}
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/new-pet" className="rounded-full bg-sunny-500 px-7 py-3.5 text-sm font-black text-ink shadow-lg hover:bg-sunny-200">
+            <Link href="/new-pet" className="rounded-full bg-sunny-500 px-7 py-3.5 text-base font-black text-ink shadow-lg hover:bg-sunny-200">
               اعرض حيوانك
             </Link>
-            <Link href="/become-host" className="rounded-full border-2 border-white/70 px-7 py-3.5 text-sm font-black text-white hover:bg-white/10">
+            <Link href="/become-host" className="rounded-full border-2 border-white/70 px-7 py-3.5 text-base font-black text-white hover:bg-white/10">
               ابقى مضيف ببلاش
             </Link>
           </div>
@@ -151,7 +151,7 @@ export default function HomePage() {
             {stats.map((s) => (
               <div key={s.t}>
                 <p className="font-display text-2xl font-black text-white sm:text-3xl">{s.n}</p>
-                <p className="mt-0.5 text-xs font-bold text-white">{s.t}</p>
+                <p className="mt-0.5 text-sm font-bold text-white">{s.t}</p>
               </div>
             ))}
           </div>
@@ -168,9 +168,9 @@ export default function HomePage() {
             </span>
             دلوقتي في رفيق
           </h2>
-          <span className="text-xs font-bold text-muted">{loaded ? "محدّث الآن" : "جارٍ التحميل..."}</span>
+          <span className="text-sm font-bold text-muted">{loaded ? "محدّث الآن" : "جارٍ التحميل..."}</span>
         </div>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
+        <p className="mt-3 text-base leading-relaxed text-muted">
           {loaded
             ? `${hosts.length} مضيف موثّق • ${pets.length} حيوان محتاج استضافة • 27 محافظة في كل مصر — سجّل وكن أول من يبدأ.`
             : "جارٍ تحميل أرقام المنصة..."}
@@ -181,7 +181,7 @@ export default function HomePage() {
       <section className="mt-12">
         <div className="flex items-end justify-between gap-3">
           <h2 className="font-display text-2xl font-black text-ink sm:text-3xl">مضيفون موثّقون</h2>
-          <Link href="/hosts" className="text-sm font-bold text-emerald-600 hover:underline">شوف كل المضيفين ←</Link>
+          <Link href="/hosts" className="text-base font-bold text-emerald-600 hover:underline">شوف كل المضيفين ←</Link>
         </div>
         <div className="mt-5">
           {!loaded ? (
@@ -206,7 +206,7 @@ export default function HomePage() {
       <section className="mt-12">
         <div className="flex items-end justify-between gap-3">
           <h2 className="font-display text-2xl font-black text-ink sm:text-3xl">حيوانات محتاجة استضافة</h2>
-          <Link href="/pets" className="text-sm font-bold text-emerald-600 hover:underline">شوف كل الحيوانات ←</Link>
+          <Link href="/pets" className="text-base font-bold text-emerald-600 hover:underline">شوف كل الحيوانات ←</Link>
         </div>
         <div className="mt-5">
           {!loaded ? (
@@ -230,19 +230,19 @@ export default function HomePage() {
       {/* ===== (ج) إزاي تشتغل؟ — 3 خطوات مرقّمة ===== */}
       <section className="mt-12">
         <h2 className="font-display text-2xl font-black text-ink sm:text-3xl">إزاي رفيق بيشتغل؟</h2>
-        <p className="mt-1 text-sm font-bold text-muted">ثلاث خطوات بس، وتبدأ.</p>
+        <p className="mt-1 text-base font-bold text-muted">ثلاث خطوات بس، وتبدأ.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {STEPS.map((s) => (
             <div key={s.n} className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-cream-200">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-600 font-display text-lg font-black text-white">{s.n}</span>
               <p className="mt-4 font-display text-lg font-black text-ink">{s.t}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted">{s.d}</p>
+              <p className="mt-1 text-base leading-relaxed text-muted">{s.d}</p>
             </div>
           ))}
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-mint-50 p-5 ring-1 ring-mint-100">
           <p className="font-extrabold text-ink">بتحب الحيوانات وعايز تكسب من الاستضافة من غير التزام دائم؟</p>
-          <Link href="/become-host" className="rounded-full bg-emerald-600 px-6 py-3 text-sm font-extrabold text-white hover:bg-emerald-700">
+          <Link href="/become-host" className="rounded-full bg-emerald-600 px-6 py-3 text-base font-extrabold text-white hover:bg-emerald-700">
             ابقى مضيف
           </Link>
         </div>
@@ -252,14 +252,14 @@ export default function HomePage() {
       <section className="mt-12">
         <div className="flex items-end justify-between gap-3">
           <h2 className="font-display text-2xl font-black text-ink sm:text-3xl">الضمانات — أساس رفيق</h2>
-          <Link href="/guarantees" className="text-sm font-bold text-emerald-600 hover:underline">اعرف التفاصيل ←</Link>
+          <Link href="/guarantees" className="text-base font-bold text-emerald-600 hover:underline">اعرف التفاصيل ←</Link>
         </div>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {GUARANTEES.map((g) => (
             <div key={g.t} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-cream-200">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-mint-100 font-display text-base font-black text-emerald-700">✓</span>
               <p className="mt-3 font-display font-black text-ink">{g.t}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted">{g.d}</p>
+              <p className="mt-1 text-base leading-relaxed text-muted">{g.d}</p>
             </div>
           ))}
         </div>
@@ -268,12 +268,12 @@ export default function HomePage() {
       {/* ===== (هـ) دعوة أخيرة ===== */}
       <section className="mt-12 overflow-hidden rounded-[2rem] bg-gradient-to-b from-emerald-600 to-emerald-800 px-6 py-10 text-center text-white shadow-xl sm:px-10">
         <h2 className="font-display text-2xl font-black text-white! sm:text-3xl">حيوانك يستاهل بيت تاني آمن وانت مسافر</h2>
-        <p className="mx-auto mt-2 max-w-xl text-sm font-bold leading-relaxed text-white">
+        <p className="mx-auto mt-2 max-w-xl text-base font-bold leading-relaxed text-white">
           سجّل كعميل في دقيقة، وبعدها اعرض حيوانك أو ابقى مضيف — كل حجز محمي بالبطاقة والعنوان والعقد والدفع الآمن.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/register" className="rounded-full bg-sunny-500 px-7 py-3 text-sm font-black text-ink shadow-lg hover:bg-sunny-200">سجّل كعميل</Link>
-          <Link href="/guarantees" className="rounded-full border-2 border-white/70 px-7 py-3 text-sm font-black text-white hover:bg-white/10">اقرأ الضمانات</Link>
+          <Link href="/register" className="rounded-full bg-sunny-500 px-7 py-3 text-base font-black text-ink shadow-lg hover:bg-sunny-200">سجّل كعميل</Link>
+          <Link href="/guarantees" className="rounded-full border-2 border-white/70 px-7 py-3 text-base font-black text-white hover:bg-white/10">اقرأ الضمانات</Link>
         </div>
       </section>
     </div>

@@ -1,20 +1,28 @@
 @import "tailwindcss";
 
-/* الخط: VOXO Bold — مستضاف محلياً في public/fonts/voxo-bold.woff2
-   (من rtlfonts.com، النسخة العادية غير المائلة؛ Cairo بديل فقط للحروف
-   اللاتينية غير العربية لأن VOXO لا يحوي حروفاً لاتينية) */
+/* الخط: Amiri — مستضاف محلياً في public/fonts/amiri-regular.woff2
+   وamiri-bold.woff2 (من الملفات التي أرسلها أحمد، رخصة OFL المجانية)؛
+   Cairo بديل احتياطي فقط */
 @font-face {
-  font-family: "VOXO";
-  src: url("/fonts/voxo-bold.woff2") format("woff2");
+  font-family: "Amiri";
+  src: url("/fonts/amiri-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amiri";
+  src: url("/fonts/amiri-bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @theme {
-  /* الخط: VOXO Bold أولاً، وCairo بديل */
-  --font-display: "VOXO", "Cairo", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "VOXO", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  /* الخط: Amiri أولاً، وCairo بديل */
+  --font-display: "Amiri", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Amiri", "Cairo", ui-sans-serif, system-ui, sans-serif;
 
   /* رفيق — ألوان قوية مشبعة وعالية التباين، مش باهتة: أبيض دافئ + برتقالي مرجاني حي + أخضر نعناعي عميق + أصفر ذهبي + وردي حي */
   --color-cream-50: #fffdf8;
@@ -75,6 +83,7 @@ html {
     background-color: var(--color-cream-50);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: 1.125rem;
     font-weight: 700;
   }
 

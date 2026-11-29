@@ -13,7 +13,7 @@ export default function PetCard({ pet }: { pet: Pet }) {
       <div className="relative">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img} alt={pet.name} className="h-48 w-full object-cover" loading="lazy" />
-        <span className="absolute right-3 top-3 rounded-full bg-pink-100 px-3 py-1 text-sm font-extrabold text-ink shadow ring-1 ring-pink-500/40">
+        <span className="absolute right-3 top-3 rounded-full bg-pink-100 px-3 py-1 text-base font-extrabold text-ink shadow ring-1 ring-pink-500/40">
           {typeLabel(pet.type)} — {pet.breed}
         </span>
       </div>
@@ -21,19 +21,19 @@ export default function PetCard({ pet }: { pet: Pet }) {
         <div className="flex items-start justify-between gap-2">
           <div>
             <h3 className="text-lg font-extrabold text-ink">{pet.name}</h3>
-            <p className="text-sm text-muted">
+            <p className="text-base text-muted">
               {pet.governorate} — {pet.city} • {pet.age} • {pet.gender}
             </p>
           </div>
-          <span className="shrink-0 rounded-full bg-coral-50 px-2 py-1 text-sm font-extrabold text-coral-700 ring-1 ring-coral-100">
+          <span className="shrink-0 rounded-full bg-coral-50 px-2 py-1 text-base font-extrabold text-coral-700 ring-1 ring-coral-100">
             {pet.dailyBudget} ج.م / اليوم
           </span>
         </div>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{pet.about}</p>
-        <p className="mt-3 text-sm font-bold text-ink">
+        <p className="mt-2 line-clamp-2 text-base leading-relaxed text-muted">{pet.about}</p>
+        <p className="mt-3 text-base font-bold text-ink">
           من {formatDate(pet.from)} إلى {formatDate(pet.to)}
         </p>
-        <p className="mt-2 text-xs font-bold text-muted">صاحب الحيوان: {pet.ownerName}</p>
+        <p className="mt-2 text-sm font-bold text-muted">صاحب الحيوان: {pet.ownerName}</p>
       </div>
     </Link>
   );

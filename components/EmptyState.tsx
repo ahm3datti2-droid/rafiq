@@ -26,11 +26,11 @@ export default function EmptyState({
           </svg>
         </p>
         <h3 className="mt-4 text-xl font-extrabold text-ink">{title}</h3>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">{text}</p>
+        <p className="mx-auto mt-2 max-w-md text-base leading-relaxed text-muted">{text}</p>
         {ctaLabel && ctaHref && (
           <Link
             href={ctaHref}
-            className="mt-5 inline-block rounded-full bg-coral-500 px-6 py-3 text-sm font-extrabold text-white shadow hover:bg-coral-600"
+            className="mt-5 inline-block rounded-full bg-coral-500 px-6 py-3 text-base font-extrabold text-white shadow hover:bg-coral-600"
           >
             {ctaLabel}
           </Link>

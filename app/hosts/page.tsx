@@ -8,7 +8,7 @@ import { GOVERNORATES } from "@/lib/data";
 import { getHostsAsync } from "@/lib/store";
 import { PHOTOS } from "@/lib/photos";
 
-const inputCls = "mt-1 w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-ink";
+const inputCls = "mt-1 w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-base text-ink";
 
 export default function HostsPage() {
   const [hosts, setHosts] = useState<Host[]>([]);
@@ -44,20 +44,20 @@ export default function HostsPage() {
   return (
     <div>
       <h1 className="font-display text-3xl font-black text-ink">المضيفون الموثّقون</h1>
-      <p className="mt-1 text-sm text-muted">
+      <p className="mt-1 text-base text-muted">
         مضيفون في كل محافظات مصر، موثّقين بالبطاقة والعنوان. اختار الأقرب ليك والأنسب لحيوانك.
       </p>
 
       <div className="mt-5 grid gap-3 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-cream-200 sm:grid-cols-2 lg:grid-cols-4">
         <label className="block">
-          <span className="text-xs font-bold text-muted">المحافظة</span>
+          <span className="text-sm font-bold text-muted">المحافظة</span>
           <select value={gov} onChange={(e) => setGov(e.target.value)} className={inputCls}>
             <option value="">كل المحافظات</option>
             {GOVERNORATES.map((g) => <option key={g} value={g}>{g}</option>)}
           </select>
         </label>
         <label className="block">
-          <span className="text-xs font-bold text-muted">نوع الحيوان</span>
+          <span className="text-sm font-bold text-muted">نوع الحيوان</span>
           <select value={type} onChange={(e) => setType(e.target.value as "" | PetType)} className={inputCls}>
             <option value="">قطط وكلاب</option>
             <option value="cat">قطط</option>
@@ -65,16 +65,16 @@ export default function HostsPage() {
           </select>
         </label>
         <label className="block">
-          <span className="text-xs font-bold text-muted">أقصى سعر في اليوم (ج.م)</span>
+          <span className="text-sm font-bold text-muted">أقصى سعر في اليوم (ج.م)</span>
           <input type="number" min={0} value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="مثال: 150" className={inputCls} />
         </label>
-        <label className="mt-5 flex cursor-pointer items-center gap-2 text-sm font-bold text-ink">
+        <label className="mt-5 flex cursor-pointer items-center gap-2 text-base font-bold text-ink">
           <input type="checkbox" checked={verifiedOnly} onChange={(e) => setVerifiedOnly(e.target.checked)} className="h-4 w-4 accent-[#FF7A59]" />
           موثّق بطاقة وعنوان فقط
         </label>
       </div>
 
-      <p className="mt-4 text-sm font-bold text-muted">{loaded ? `${filtered.length} مضيف متاح` : "جارٍ التحميل..."}</p>
+      <p className="mt-4 text-base font-bold text-muted">{loaded ? `${filtered.length} مضيف متاح` : "جارٍ التحميل..."}</p>
       {loaded && filtered.length === 0 && (
         <div className="mt-4">
           <EmptyState
