@@ -48,7 +48,21 @@ export default function BookingsPage() {
     setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status } : b)));
   }
 
-  if (loading || !customer) return <p className="py-10 text-center text-muted">جارٍ تحميل الحجوزات...</p>;
+  if (loading) return <p className="py-10 text-center text-muted">جارٍ تحميل الحجوزات...</p>;
+  // مسجّل دخول بلا صف عميل (مثلاً فشل حفظ البيانات): لا تعليق أبدي
+  // على شاشة التحميل — وضّح المشكلة ووجّهه للتسجيل.
+  if (!customer)
+    return (
+      <div className="mx-auto max-w-xl rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-ice-200">
+        <h1 className="font-display text-2xl font-bold text-ink">حسابك موجود بس بيانات العميل مش مربوطة</h1>
+        <p className="mt-2 text-base leading-relaxed text-muted">
+          سجّل دخولك تم، لكن مفيش بيانات عميل مربوطة بالحساب ده. كمّل التسجيل كعميل من صفحة التسجيل.
+        </p>
+        <Link href="/register" className="mt-4 inline-block rounded-full bg-blue-600 px-5 py-3 text-base font-semibold text-white">
+          كمّل التسجيل كعميل
+        </Link>
+      </div>
+    );
   if (!loaded) return <p className="py-10 text-center text-muted">جارٍ تحميل الحجوزات...</p>;
 
   return (

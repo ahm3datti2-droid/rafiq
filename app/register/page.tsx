@@ -19,11 +19,16 @@ export default function RegisterPage() {
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  // منع التحويل التلقائي أثناء إرسال النموذج: الجلسة تُنشأ فور signUp
+  // قبل اكتمال حفظ صف العميل، فالتحويل الفوري كان يغادر الصفحة
+  // قبل انتهاء الإدخال فيفشل حفظ البيانات بصمت.
+  const [submitted, setSubmitted] = useState(false);
 
-  // من سجّل دخوله أصلاً لا يحتاج التسجيل من جديد.
+  // من سجّل دخوله أصلاً لا يحتاج التسجيل من جديد — ما لم يكن هو من
+  // أرسل النموذج للتو (عندها يبقى ليرى شاشة النجاح).
   useEffect(() => {
-    if (!loading && user) router.replace("/");
-  }, [loading, user, router]);
+    if (!loading && user && !submitted) router.replace("/");
+  }, [loading, user, submitted, router]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -41,6 +46,7 @@ export default function RegisterPage() {
       return;
     }
     setBusy(true);
+    setSubmitted(true);
     const res = await signUpWithAccount({ ...form, password });
     setBusy(false);
     if ("error" in res) {
