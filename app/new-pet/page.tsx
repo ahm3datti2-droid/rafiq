@@ -8,6 +8,7 @@ import PhotoUpload from "@/components/PhotoUpload";
 import { addPetAsync, newId } from "@/lib/store";
 import { useRequireLogin } from "@/lib/auth";
 import { isSupabaseConfigured } from "@/lib/supabase";
+import { formatDate } from "@/lib/data";
 import type { Pet, PetType } from "@/lib/types";
 
 const inputCls = "mt-1 w-full rounded-xl border border-ice-200 bg-white px-3 py-2.5 text-base text-ink";
@@ -134,10 +135,12 @@ export default function NewPetPage() {
             <label className="block">
               <span className="text-sm font-bold text-muted">من تاريخ *</span>
               <input required type="date" value={from} onChange={(e) => setFrom(e.target.value)} className={inputCls} />
+              {from && <span className="mt-1 block text-sm text-muted">{formatDate(from)}</span>}
             </label>
             <label className="block">
               <span className="text-sm font-bold text-muted">إلى تاريخ *</span>
               <input required type="date" value={to} onChange={(e) => setTo(e.target.value)} className={inputCls} />
+              {to && <span className="mt-1 block text-sm text-muted">{formatDate(to)}</span>}
             </label>
             <label className="col-span-2 block">
               <span className="text-sm font-bold text-muted">التطعيمات *</span>

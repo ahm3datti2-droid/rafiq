@@ -8,7 +8,7 @@ import EmptyState from "@/components/EmptyState";
 import type { Booking, BookingStatus } from "@/lib/types";
 import { formatDate, typeLabel } from "@/lib/data";
 import { useRequireLogin } from "@/lib/auth";
-import { fetchMyBookingsFromSupabase, updateRecordInSupabase } from "@/lib/supabase";
+import { fetchBookingsForHostFromSupabase, fetchMyBookingsFromSupabase, updateRecordInSupabase } from "@/lib/supabase";
 import { PHOTOS } from "@/lib/photos";
 
 const STATUS_LABEL: Record<BookingStatus, string> = {
@@ -28,13 +28,18 @@ const STATUS_STYLE: Record<BookingStatus, string> = {
 export default function BookingsPage() {
   const { customer, loading } = useRequireLogin("/bookings");
   const [bookings, setBookings] = useState<Booking[]>([]);
+  const [hostBookings, setHostBookings] = useState<Booking[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
     if (!customer) return;
-    fetchMyBookingsFromSupabase(customer.id).then((list) => {
-      setBookings(list || []);
+    Promise.all([
+      fetchMyBookingsFromSupabase(customer.id),
+      fetchBookingsForHostFromSupabase(customer.id),
+    ]).then(([mine, incoming]) => {
+      setBookings(mine || []);
+      setHostBookings(incoming || []);
       setLoaded(true);
     });
   }, [customer]);
@@ -46,6 +51,7 @@ export default function BookingsPage() {
       return;
     }
     setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status } : b)));
+    setHostBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status } : b)));
   }
 
   if (loading) return <p className="py-10 text-center text-muted">جارٍ تحميل الحجوزات...</p>;
@@ -72,7 +78,7 @@ export default function BookingsPage() {
         طلبات الاستضافة الخاصة بحسابك ({customer.fullName}). الفلوس بتتحجز عند رفيق ومبتوصلش للمضيف غير بعد انتهاء الاستضافة سليمة.
       </p>
       {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-base font-bold text-red-700 ring-1 ring-red-200">{error}</p>}
-      {bookings.length === 0 ? (
+      {bookings.length === 0 && hostBookings.length === 0 ? (
         <div className="mt-6">
           <EmptyState
             title="لسه مفيش حجوزات"
@@ -84,49 +90,75 @@ export default function BookingsPage() {
           />
         </div>
       ) : (
-        <div className="mt-5 space-y-4">
-          {bookings.map((b) => (
-            <div key={b.id} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ice-200">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h2 className="font-display text-lg font-bold text-ink">
-                    {b.petName} ({typeLabel(b.petType)}) عند {b.hostName}
-                  </h2>
-                  <p className="text-base text-muted">
-                    من {formatDate(b.from)} إلى {formatDate(b.to)} • {b.days} يوم • {b.pricePerDay} ج.م / اليوم
-                  </p>
-                  <p className="mt-1 text-base text-muted">صاحب الحيوان: {b.ownerName} • <span dir="ltr">{b.ownerPhone}</span></p>
-                  {b.notes && <p className="mt-1 text-base text-muted">ملاحظات: {b.notes}</p>}
-                </div>
-                <span className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${STATUS_STYLE[b.status]}`}>
-                  {STATUS_LABEL[b.status]}
-                </span>
+        <>
+          {bookings.length > 0 && (
+            <section className="mt-6">
+              <h2 className="font-display text-xl font-bold text-ink">حجوزاتي كصاحب حيوان</h2>
+              <div className="mt-3 space-y-4">
+                {bookings.map((b) => (
+                  <BookingCard key={b.id} b={b} asHost={false} onChange={change} />
+                ))}
               </div>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-ice-100 pt-3">
-                <p className="text-base">
-                  الإجمالي: <b>{b.total} ج.م</b> <span className="text-muted">(شامل عمولة رفيق {b.commission} ج.م)</span>
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {b.status === "pending" && (
-                    <>
-                      <button onClick={() => change(b.id, "confirmed")} className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">تأكيد الحجز</button>
-                      <button onClick={() => change(b.id, "cancelled")} className="rounded-full bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 ring-1 ring-red-200 hover:bg-red-100">إلغاء</button>
-                    </>
-                  )}
-                  {b.status === "confirmed" && (
-                    <button onClick={() => change(b.id, "completed")} className="rounded-full bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700">
-                      الاستضافة خلصت — الحيوان بخير
-                    </button>
-                  )}
-                  <Link href={`/hosts/${b.hostId}`} className="rounded-full bg-ice-100 px-4 py-2 text-sm font-semibold text-ink hover:bg-ice-200">
-                    صفحة المضيف
-                  </Link>
-                </div>
+            </section>
+          )}
+          {hostBookings.length > 0 && (
+            <section className="mt-8">
+              <h2 className="font-display text-xl font-bold text-ink">طلبات استضافة جاية عليّ</h2>
+              <p className="mt-1 text-base text-muted">حيوانات أصحابها طلبوا تستضيفها عندك — أكّد الطلب أو الغيه من هنا.</p>
+              <div className="mt-3 space-y-4">
+                {hostBookings.map((b) => (
+                  <BookingCard key={b.id} b={b} asHost onChange={change} />
+                ))}
               </div>
-            </div>
-          ))}
-        </div>
+            </section>
+          )}
+        </>
       )}
+    </div>
+  );
+}
+
+function BookingCard({ b, asHost, onChange }: { b: Booking; asHost: boolean; onChange: (id: string, status: BookingStatus) => void }) {
+  return (
+    <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ice-200">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="font-display text-lg font-bold text-ink">
+            {asHost
+              ? `${b.petName} (${typeLabel(b.petType)}) — طلب من ${b.ownerName}`
+              : `${b.petName} (${typeLabel(b.petType)}) عند ${b.hostName}`}
+          </h2>
+          <p className="text-base text-muted">
+            من {formatDate(b.from)} إلى {formatDate(b.to)} • {b.days} يوم • {b.pricePerDay} ج.م / اليوم
+          </p>
+          <p className="mt-1 text-base text-muted">صاحب الحيوان: {b.ownerName} • <span dir="ltr">{b.ownerPhone}</span></p>
+          {b.notes && <p className="mt-1 text-base text-muted">ملاحظات: {b.notes}</p>}
+        </div>
+        <span className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${STATUS_STYLE[b.status]}`}>
+          {STATUS_LABEL[b.status]}
+        </span>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-ice-100 pt-3">
+        <p className="text-base">
+          الإجمالي: <b>{b.total} ج.م</b> <span className="text-muted">(شامل عمولة رفيق {b.commission} ج.م)</span>
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {b.status === "pending" && (
+            <>
+              <button onClick={() => onChange(b.id, "confirmed")} className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">تأكيد الحجز</button>
+              <button onClick={() => onChange(b.id, "cancelled")} className="rounded-full bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 ring-1 ring-red-200 hover:bg-red-100">إلغاء</button>
+            </>
+          )}
+          {b.status === "confirmed" && (
+            <button onClick={() => onChange(b.id, "completed")} className="rounded-full bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700">
+              الاستضافة خلصت — الحيوان بخير
+            </button>
+          )}
+          <Link href={`/hosts/${b.hostId}`} className="rounded-full bg-ice-100 px-4 py-2 text-sm font-semibold text-ink hover:bg-ice-200">
+            صفحة المضيف
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

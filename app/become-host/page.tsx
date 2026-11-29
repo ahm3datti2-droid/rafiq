@@ -8,6 +8,7 @@ import PhotoUpload from "@/components/PhotoUpload";
 import { addHostAsync, newId } from "@/lib/store";
 import { useRequireLogin } from "@/lib/auth";
 import { isSupabaseConfigured, updateRecordInSupabase } from "@/lib/supabase";
+import { formatDate } from "@/lib/data";
 import type { Host } from "@/lib/types";
 
 const inputCls = "mt-1 w-full rounded-xl border border-ice-200 bg-white px-3 py-2.5 text-base text-ink";
@@ -127,10 +128,12 @@ export default function BecomeHostPage() {
             <label className="block">
               <span className="text-sm font-bold text-muted">متاح من تاريخ *</span>
               <input required type="date" value={from} onChange={(e) => setFrom(e.target.value)} className={inputCls} />
+              {from && <span className="mt-1 block text-sm text-muted">{formatDate(from)}</span>}
             </label>
             <label className="block">
               <span className="text-sm font-bold text-muted">متاح إلى تاريخ *</span>
               <input required type="date" value={to} onChange={(e) => setTo(e.target.value)} className={inputCls} />
+              {to && <span className="mt-1 block text-sm text-muted">{formatDate(to)}</span>}
             </label>
             <div className="col-span-2">
               <PhotoUpload label="صورة شخصية (اختياري)" folder="hosts" value={photoUrl} onChange={setPhotoUrl} />

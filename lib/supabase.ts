@@ -233,15 +233,30 @@ export async function findCustomerByAuthId(authUserId: string): Promise<Customer
   return fetchCustomerByAuthId(authUserId);
 }
 
+// طلبات جارية لجلب صف عميل — تُدمج حتى لا تتكرر عند تحميل الصفحة.
+const customerFetchInFlight = new Map<string, Promise<Customer | null>>();
+
 export async function fetchCustomerByAuthId(authUserId: string): Promise<Customer | null> {
-  if (!supabase) return null;
-  try {
-    const { data, error } = await supabase.from("customers").select("*").eq("auth_user_id", authUserId).maybeSingle();
-    if (error || !data) return null;
-    return customerRowToCustomer(data as CustomerRow);
-  } catch {
-    return null;
-  }
+  const client = supabase;
+  if (!client) return null;
+  // طلب واحد مشترك لكل النداءات المتزامنة: الهيدر والفوتر والقائمة
+  // والصفحة كلها تنادي هذا الهوك معاً، فبدون الدمج يصل 4 طلبات مكررة
+  // لنفس الصف عند كل تحميل — من أسباب البطء الملحوظ.
+  const pending = customerFetchInFlight.get(authUserId);
+  if (pending) return pending;
+  const p = (async (): Promise<Customer | null> => {
+    try {
+      const { data, error } = await client.from("customers").select("*").eq("auth_user_id", authUserId).maybeSingle();
+      if (error || !data) return null;
+      return customerRowToCustomer(data as CustomerRow);
+    } catch {
+      return null;
+    } finally {
+      customerFetchInFlight.delete(authUserId);
+    }
+  })();
+  customerFetchInFlight.set(authUserId, p);
+  return p;
 }
 
 export async function insertCustomerToSupabase(
@@ -340,8 +355,39 @@ export async function fetchMyBookingsFromSupabase(customerId: string): Promise<B
       .eq("customer_id", customerId)
       .order("created_at", { ascending: false });
     if (error || !data) return null;
-    const hosts = await fetchHostsFromSupabase();
-    const names = new Map((hosts || []).map((h) => [h.id, h.name]));
+    const names = await fetchHostNamesFromSupabase();
+    return (data as BookingRow[]).map((b) => bookingRowToBooking(b, names.get(b.host_id || "") || ""));
+  } catch {
+    return null;
+  }
+}
+
+// أسماء المضيفين فقط (id + name) — أخف بكثير من جلب كل المضيفين
+// وتقييماتهم، وتكفي لعرض اسم المضيف في قوائم الحجوزات.
+export async function fetchHostNamesFromSupabase(): Promise<Map<string, string>> {
+  const names = new Map<string, string>();
+  if (!supabase) return names;
+  try {
+    const { data, error } = await supabase.from("hosts").select("id,name");
+    if (error || !data) return names;
+    for (const h of data as { id: string; name: string }[]) names.set(h.id, h.name);
+  } catch {
+    // تجاهل — الأسماء تظهر فارغة بدل فشل القائمة كلها
+  }
+  return names;
+}
+
+// حجوزات جاية على مضيفين يملكهم هذا العميل (كدوره كمضيف، لا كصاحب
+// حيوان). سياسة RLS تسمح للمضيف برؤية هذه الحجوزات وتأكيدها.
+export async function fetchBookingsForHostFromSupabase(customerId: string): Promise<Booking[] | null> {
+  if (!supabase) return null;
+  try {
+    const { data: hosts, error: hErr } = await supabase.from("hosts").select("id,name").eq("customer_id", customerId);
+    if (hErr || !hosts || hosts.length === 0) return [];
+    const ids = (hosts as { id: string }[]).map((h) => h.id);
+    const names = new Map((hosts as { id: string; name: string }[]).map((h) => [h.id, h.name]));
+    const { data, error } = await supabase.from("bookings").select("*").in("host_id", ids).order("created_at", { ascending: false });
+    if (error || !data) return null;
     return (data as BookingRow[]).map((b) => bookingRowToBooking(b, names.get(b.host_id || "") || ""));
   } catch {
     return null;

@@ -7,6 +7,7 @@ import Link from "next/link";
 import type { Host } from "@/lib/types";
 import { addBookingAsync, newId } from "@/lib/store";
 import { useCurrentCustomer } from "@/lib/auth";
+import { formatDate } from "@/lib/data";
 
 const inputCls = "mt-1 w-full rounded-xl border border-ice-200 bg-white px-3 py-2.5 text-base text-ink";
 
@@ -114,10 +115,12 @@ export default function BookingForm({ host }: { host: Host }) {
           <label className="block">
             <span className="text-sm font-bold text-muted">من تاريخ *</span>
             <input required type="date" value={from} onChange={(e) => setFrom(e.target.value)} className={inputCls} />
+            {from && <span className="mt-1 block text-sm text-muted">{formatDate(from)}</span>}
           </label>
           <label className="block">
             <span className="text-sm font-bold text-muted">إلى تاريخ *</span>
             <input required type="date" value={to} onChange={(e) => setTo(e.target.value)} className={inputCls} />
+            {to && <span className="mt-1 block text-sm text-muted">{formatDate(to)}</span>}
           </label>
         </div>
         <label className="block">

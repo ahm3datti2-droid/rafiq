@@ -10,14 +10,25 @@ import { saveLocalCustomer } from "./store";
 import type { Customer } from "./types";
 import type { CustomerFormState } from "@/components/CustomerFields";
 
+let authUserInFlight: Promise<User | null> | null = null;
+
 export async function getAuthUser(): Promise<User | null> {
   if (!supabase) return null;
-  try {
-    const { data } = await supabase.auth.getUser();
-    return data.user ?? null;
-  } catch {
-    return null;
-  }
+  // طلب واحد مشترك للنداءات المتزامنة (الهيدر والفوتر والقائمة
+  // والصفحة تناديه معاً عند كل تحميل).
+  if (authUserInFlight) return authUserInFlight;
+  const client = supabase;
+  authUserInFlight = (async (): Promise<User | null> => {
+    try {
+      const { data } = await client.auth.getUser();
+      return data.user ?? null;
+    } catch {
+      return null;
+    } finally {
+      authUserInFlight = null;
+    }
+  })();
+  return authUserInFlight;
 }
 
 export async function getCurrentCustomer(): Promise<Customer | null> {
@@ -35,7 +46,7 @@ export function useCurrentCustomer() {
 
   useEffect(() => {
     let alive = true;
-    async function load(u: User | null) {
+    async function load(u: User | null, validated: boolean) {
       if (!supabase) return;
       if (!u) {
         if (alive) {
@@ -45,19 +56,22 @@ export function useCurrentCustomer() {
         }
         return;
       }
-      // تحقق من الجلسة لدى الخادم: جلسة محلية لحساب محذوف (أو رمز
-      // منتهٍ غير قابل للتجديد) تبدو مسجّلة محلياً لكن getUser يرفضها.
-      // بدون هذا التحقق يبقى المستخدم عالقاً: صفحتا الدخول والتسجيل
-      // تحوّلانه للرئيسية بينما الهيدر يراه ضيفاً ولا زر خروج يظهر.
-      const { data: checked } = await supabase.auth.getUser();
-      if (!checked.user || checked.user.id !== u.id) {
-        await supabase.auth.signOut();
-        if (alive) {
-          setUser(null);
-          setCustomer(null);
-          setLoading(false);
+      // تحقق من الجلسة لدى الخادم — فقط عندما لم تُتحقق بعد: الجلسة
+      // المحلية لحساب محذوف (أو رمز منتهٍ غير قابل للتجديد) تبدو مسجّلة
+      // محلياً لكن getUser يرفضها. بدون هذا التحقق يبقى المستخدم عالقاً:
+      // صفحتا الدخول والتسجيل تحوّلانه للرئيسية بينما الهيدر يراه ضيفاً.
+      // مسار getUser الأولي يمرّر validated=true فلا يتكرر الفحص.
+      if (!validated) {
+        const { data: checked } = await supabase.auth.getUser();
+        if (!checked.user || checked.user.id !== u.id) {
+          await supabase.auth.signOut();
+          if (alive) {
+            setUser(null);
+            setCustomer(null);
+            setLoading(false);
+          }
+          return;
         }
-        return;
       }
       const c = await fetchCustomerByAuthId(u.id);
       if (!alive) return;
@@ -69,8 +83,12 @@ export function useCurrentCustomer() {
       setLoading(false);
       return;
     }
-    supabase.auth.getUser().then(({ data }) => load(data.user ?? null));
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => load(session?.user ?? null));
+    supabase.auth.getUser().then(({ data }) => load(data.user ?? null, true));
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      // الحالة الأولية يغطيها getUser أعلاه — لا نعيد فحصها هنا.
+      if (event === "INITIAL_SESSION") return;
+      load(session?.user ?? null, false);
+    });
     return () => {
       alive = false;
       sub.subscription.unsubscribe();
